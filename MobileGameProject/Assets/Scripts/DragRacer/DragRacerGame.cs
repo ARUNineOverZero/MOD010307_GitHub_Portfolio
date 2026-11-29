@@ -21,10 +21,10 @@ namespace MobileGameProject.DragRacer
         public override void EndGame()
         {
             _leaderboardManager.StopWatch();
-
+            _leaderboardManager.UpdateLeaderboardDisplay();
             if (_leaderboardManager.IsCurrentTimePlaced())
             {
-                
+                _leaderboardManager.ShowWinNameEntry();
                 Win();
             }
             else

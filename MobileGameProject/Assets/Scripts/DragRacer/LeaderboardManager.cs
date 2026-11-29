@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Text;
 using TMPro;
 using UnityEngine;
 
@@ -27,24 +28,24 @@ namespace MobileGameProject.DragRacer
                 entries[i] = new LeaderboardEntry();
         }
     }
-    
+
     public class LeaderboardManager : MonoBehaviour
     {
         [Header("Scene Reference")]
-        [SerializeField] private TextMeshProUGUI _text; 
-        [SerializeField] private TextMeshProUGUI _winTimeText; 
-        [SerializeField] private TextMeshProUGUI _leaderBoardLeft; 
-        [SerializeField] private TextMeshProUGUI _leaderBoardRight; 
-        [SerializeField] private GameObject _winNameEntry; 
-        [SerializeField] private TMP_InputField _leaderBoardInput; 
-        
+        [SerializeField] private TextMeshProUGUI _text;
+        [SerializeField] private TextMeshProUGUI _winTimeText;
+        [SerializeField] private TextMeshProUGUI _leaderBoardLeft;
+        [SerializeField] private TextMeshProUGUI _leaderBoardRight;
+        [SerializeField] private GameObject _winNameEntry;
+        [SerializeField] private TMP_InputField _leaderBoardInput;
+
         private Stopwatch _stopwatch;
         public Stopwatch Stopwatch => _stopwatch;
 
         private LeaderboardData _data;
         private string _directoryPath;
         private string _fileName = "leaderboard.json";
-
+        private string FilePath => Path.Combine(_directoryPath, _fileName);
 
         public void Awake()
         {
@@ -56,30 +57,21 @@ namespace MobileGameProject.DragRacer
 
         private void Load()
         {
-            var filePath = Path.Combine(_directoryPath, _fileName);
-            _data = File.Exists(filePath) 
-                ? JsonUtility.FromJson<LeaderboardData>(File.ReadAllText(filePath))
+            _data = File.Exists(FilePath)
+                ? JsonUtility.FromJson<LeaderboardData>(File.ReadAllText(FilePath))
                 : new LeaderboardData();
 
-            foreach (var entry in _data.entries)
-                entry.time = new TimeSpan(entry.timeTicks);
+            SyncTicksToTime();
         }
 
         public void StartWatch()
         {
             _stopwatch.Restart();
-            var entries = _data.entries.Where(x => x.hasRecord).ToArray();
-            if (entries.Length > 0)
-            {
-                var slowestEntry = entries
-                    .OrderByDescending(x => x.time)
-                    .First();
-                
-                _winTimeText.text = @$"To Beat: {slowestEntry.time.ToString(@"hh\:mm\:ss\.fff")}";
-            }
-            else 
-                _winTimeText.text = @"To Beat: --\:--\:--\.---";
-            
+
+            var slowest = GetSlowestRecord();
+            _winTimeText.text = slowest != null
+                ? $"To Beat: {FormatTime(slowest.time)}"
+                : "To Beat: --:--:--.---";
         }
 
         public void StopWatch()
@@ -93,30 +85,24 @@ namespace MobileGameProject.DragRacer
             if (_stopwatch.IsRunning)
                 UpdateText();
         }
-        
-        public void UpdateText() => _text.text = _stopwatch.Elapsed.ToString(@"hh\:mm\:ss\.fff");
-        
+
+        public void UpdateText() => _text.text = FormatTime(_stopwatch.Elapsed);
+
         public void Save()
         {
-            var filePath = Path.Combine(_directoryPath, _fileName);
-
-            foreach (var entry in _data.entries)
-                entry.timeTicks = entry.time.Ticks;
-            
-            string json = JsonUtility.ToJson(_data, true);
-            File.WriteAllText(filePath, json);
+            SyncTimeToTicks();
+            File.WriteAllText(FilePath, JsonUtility.ToJson(_data, true));
         }
 
         public bool IsCurrentTimePlaced() => IsTimePlaced(_stopwatch.Elapsed);
 
         public bool IsTimePlaced(TimeSpan time)
         {
-            var records = _data.entries.Where(x => x.hasRecord).ToArray();
-
-            if (records.Length < 10)
+            int recordCount = _data.entries.Count(x => x.hasRecord);
+            if (recordCount < 10)
                 return true;
 
-            return records.Any(x => x.time > time);
+            return _data.entries.Any(x => x.hasRecord && x.time > time);
         }
 
         public void SaveCurrentEntry()
@@ -124,30 +110,135 @@ namespace MobileGameProject.DragRacer
             if (!IsCurrentTimePlaced())
                 return;
 
-            TimeSpan currentTime = _stopwatch.Elapsed;
+            int slotIndex = FindSlotIndex();
+            var entry = _data.entries[slotIndex];
 
-            int slotIndex = -1;
-            TimeSpan slowestTime = TimeSpan.MinValue;
+            entry.hasRecord = true;
+            entry.name = string.IsNullOrWhiteSpace(_leaderBoardInput.text)
+                ? "   "
+                : _leaderBoardInput.text.Substring(0, Math.Min(3, _leaderBoardInput.text.Length)).ToUpper().PadRight(3);
+            entry.time = _stopwatch.Elapsed;
 
+            SortEntries();
+            Save();
+        }
+
+        public void ShowWinNameEntry() => _winNameEntry.SetActive(true);
+
+        public int GetCurrentTimeIndex() => GetTimeIndex(_stopwatch.Elapsed);
+
+        public int GetTimeIndex(TimeSpan time)
+        {
+            if (!IsTimePlaced(time))
+                return -1;
+
+            int betterCount = 0;
             for (int i = 0; i < _data.entries.Length; i++)
             {
                 if (!_data.entries[i].hasRecord)
-                {
-                    slotIndex = i;
                     break;
-                }
 
-                if (_data.entries[i].time > slowestTime)
-                {
-                    slowestTime = _data.entries[i].time;
-                    slotIndex = i;
-                }
+                if (_data.entries[i].time < time)
+                    betterCount++;
+                else
+                    break;
             }
 
-            _data.entries[slotIndex].hasRecord = true;
-            _data.entries[slotIndex].name = string.IsNullOrWhiteSpace(_leaderBoardInput.text) ? "   " : _leaderBoardInput.text.Substring(0, 3).ToUpper();
-            _data.entries[slotIndex].time = currentTime;
+            return betterCount;
+        }
 
+        public void UpdateLeaderboardDisplay()
+        {
+            if (_leaderBoardInput != null)
+                _leaderBoardInput.text = "";
+
+            var displayEntries = new System.Collections.Generic.List<(string name, TimeSpan time, bool isPlayer)>();
+
+            foreach (var entry in _data.entries)
+            {
+                if (entry.hasRecord)
+                    displayEntries.Add((entry.name, entry.time, false));
+            }
+
+            TimeSpan currentTime = _stopwatch.Elapsed;
+            if (IsTimePlaced(currentTime))
+            {
+                int insertAt = 0;
+                while (insertAt < displayEntries.Count && displayEntries[insertAt].time < currentTime)
+                    insertAt++;
+
+                displayEntries.Insert(insertAt, ("   ", currentTime, true));
+            }
+
+            while (displayEntries.Count < 10)
+                displayEntries.Add(("---", TimeSpan.Zero, false));
+
+            var sbLeft = new StringBuilder();
+            var sbRight = new StringBuilder();
+
+            for (int i = 0; i < 10; i++)
+            {
+                var e = displayEntries[i];
+                string line = FormatLeaderboardLine(i, e.name, e.time, e.isPlayer);
+
+                if (i < 5)
+                    sbLeft.AppendLine(line);
+                else
+                    sbRight.AppendLine(line);
+            }
+
+            if (_leaderBoardLeft != null)
+                _leaderBoardLeft.text = sbLeft.ToString();
+
+            if (_leaderBoardRight != null)
+                _leaderBoardRight.text = sbRight.ToString();
+        }
+
+        private string FormatLeaderboardLine(int index, string name, TimeSpan time, bool isPlayer)
+        {
+            string rank = (index + 1).ToString();
+            string displayName = string.IsNullOrEmpty(name) ? "---" : name.PadRight(3);
+            string content = $"{rank}.{(rank.Length == 1 ? "  " : " ")}{displayName} - {FormatTime(time)}";
+
+            return isPlayer ? $"<color=#FF0000>{content}</color>" : content;
+        }
+
+        private void SyncTicksToTime()
+        {
+            foreach (var entry in _data.entries)
+                entry.time = new TimeSpan(entry.timeTicks);
+        }
+
+        private void SyncTimeToTicks()
+        {
+            foreach (var entry in _data.entries)
+                entry.timeTicks = entry.time.Ticks;
+        }
+
+        private LeaderboardEntry GetSlowestRecord()
+        {
+            return _data.entries
+                .Where(x => x.hasRecord)
+                .OrderByDescending(x => x.time)
+                .FirstOrDefault();
+        }
+
+        private int FindSlotIndex()
+        {
+            for (int i = 0; i < _data.entries.Length; i++)
+                if (!_data.entries[i].hasRecord)
+                    return i;
+
+            int worstIndex = 0;
+            for (int i = 1; i < _data.entries.Length; i++)
+                if (_data.entries[i].time > _data.entries[worstIndex].time)
+                    worstIndex = i;
+
+            return worstIndex;
+        }
+
+        private void SortEntries()
+        {
             Array.Sort(_data.entries, (x, y) =>
             {
                 if (!x.hasRecord && !y.hasRecord) return 0;
@@ -155,10 +246,8 @@ namespace MobileGameProject.DragRacer
                 if (!y.hasRecord) return -1;
                 return x.time.CompareTo(y.time);
             });
-
-            Save();
         }
 
-        public void ShowWinNameEntry() => _winNameEntry.SetActive(true);
+        private string FormatTime(TimeSpan time) => time.ToString(@"hh\:mm\:ss\.fff");
     }
 }
