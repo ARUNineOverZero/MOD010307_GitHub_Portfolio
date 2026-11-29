@@ -633,9 +633,7 @@ MonoBehaviour:
   _playArea: {fileID: 6473593431493740295}
   _uiPlayArea: {fileID: 2297588461469671416}
   _resultPanel: {fileID: 5816791867532760862}
-  _timerText: {fileID: 1245967324850905820}
   _resultText: {fileID: 2641537084221709427}
-  _durationSeconds: 10
 --- !u!1 &4090457655719440787
 GameObject:
   m_ObjectHideFlags: 0
@@ -1869,10 +1867,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7149089777615767484}
+  - {fileID: 6932583319360940763}
   - {fileID: 320487394781652550}
   - {fileID: 1553388989406047545}
   - {fileID: 6305383982774211539}
-  - {fileID: 6932583319360940763}
   m_Father: {fileID: 8127788136328838391}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

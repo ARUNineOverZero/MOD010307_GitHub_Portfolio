@@ -21,9 +21,12 @@ namespace MobileGameProject.DragRacer
         public override void EndGame()
         {
             _leaderboardManager.StopWatch();
-            
+
             if (_leaderboardManager.IsCurrentTimePlaced())
+            {
+                
                 Win();
+            }
             else
                 Lose();
         }
