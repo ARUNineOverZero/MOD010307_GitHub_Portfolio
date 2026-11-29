@@ -132,6 +132,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 733480801771847532, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3485518674154197593, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -172,17 +176,50 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3763748025786693531, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+    - target: {fileID: 5018309199017836617, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 4844070368774996897, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+    - target: {fileID: 5791649837832593685, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_text
+      value: Drive to the end using the clutch, brake, accelerator and gears to make
+        it on the leaderboard
+      objectReference: {fileID: 0}
+    - target: {fileID: 5791649837832593685, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_fontSize
+      value: 58.9
       objectReference: {fileID: 0}
     - target: {fileID: 6328974987856663339, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: m_Name
       value: DragRacerFramework
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.9292208
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1.2753409
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.0707792
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1.1300126
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742846988256981658, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
