@@ -15,12 +15,14 @@ namespace MobileGameProject.DragRacer
         public override void Begin(MicrogameSession session)
         {
             base.Begin(session);
-            _leaderboardManager.StartRace();
+            _leaderboardManager.StartWatch();
         }
 
         public override void EndGame()
         {
-            if (true)
+            _leaderboardManager.StopWatch();
+            
+            if (_leaderboardManager.IsCurrentTimePlaced())
                 Win();
             else
                 Lose();

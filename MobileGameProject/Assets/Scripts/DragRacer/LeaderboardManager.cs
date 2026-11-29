@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -54,9 +55,12 @@ namespace MobileGameProject.DragRacer
                 : new LeaderboardData();
         }
 
-        public void StartRace() => _stopwatch.Restart();
-        
-        public void StopRace()
+        public void StartWatch()
+        {
+            _stopwatch.Restart();
+        }
+
+        public void StopWatch()
         {
             _stopwatch.Stop();
             UpdateText();
@@ -68,17 +72,25 @@ namespace MobileGameProject.DragRacer
                 UpdateText();
         }
         
-        
-
         public void UpdateText() => _text.text = _stopwatch.Elapsed.ToString(@"hh\:mm\:ss\.fff");
         
-        private void Save()
+        public void Save()
         {
             var filePath = Path.Combine(_directoryPath, _fileName);
             string json = JsonUtility.ToJson(_data, true);
             File.WriteAllText(filePath, json);
         }
-    }
 
-    
+        public bool IsCurrentTimePlaced() => IsTimePlaced(_stopwatch.Elapsed);
+
+        public bool IsTimePlaced(TimeSpan time)
+        {
+            var records = _data.entries.Where(x => x.hasRecord).ToArray();
+
+            if (records.Length < 10)
+                return true;
+
+            return records.Any(x => x.time > time);
+        }
+    }
 }
