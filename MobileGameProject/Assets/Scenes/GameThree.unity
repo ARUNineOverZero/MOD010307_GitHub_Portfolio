@@ -515006,10 +515006,31 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1377543219}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8103839546360973477, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2063344168129466815}
     - targetCorrespondingSourceObject: {fileID: 733480801771847532, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1075382587}
   m_SourcePrefab: {fileID: 100100000, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+--- !u!1 &2063344168129466814 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8103839546360973477, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+  m_PrefabInstance: {fileID: 2063344168129466813}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2063344168129466815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2063344168129466814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8685ecb5f417455a8953cbac8eff6196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.DragRacer.LeaderboardManager
+  _text: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
