@@ -172,9 +172,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5791649837832593685, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_text
+      value: 'Drive to the finish using the clutch, brake, and accelerator. Tap and
+        drag upward on each to control how much pressure you apply.
+
+        To change
+        gears, drag the gear stick while the clutch is held down more than 75%.
+
+        Beat
+        the score shown on the left to reach the leaderboard and win.'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5791649837832593685, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: m_fontSize
+      value: 29.55
+      objectReference: {fileID: 0}
     - target: {fileID: 6328974987856663339, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: m_Name
       value: DragRacerFramework
+      objectReference: {fileID: 0}
+    - target: {fileID: 8402216986640721924, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
+      propertyPath: _haptics
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

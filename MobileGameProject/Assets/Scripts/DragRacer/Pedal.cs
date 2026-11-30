@@ -10,6 +10,9 @@ namespace MobileGameProject.DragRacer
 
         [Header("Settings")]
         [SerializeField] private bool _returnToZero = true;
+        [SerializeField] private bool _haptics = false;
+        [SerializeField] private bool _hapticsTriggered = false;
+        [SerializeField] private float _hapticsLimit = .75f;
 
         private float _value;
         public float Value => _value;
@@ -26,6 +29,17 @@ namespace MobileGameProject.DragRacer
         public void SetValue(float value)
         {
             _value = Mathf.Clamp01(value);
+
+            if (_haptics)
+            {
+                if (_value >= _hapticsLimit)
+                    TriggerHaptic();
+                else if (_value < _hapticsLimit)
+                    _hapticsTriggered = false;
+            }
+
+
+
             UpdateBar();
         }
 
@@ -66,6 +80,22 @@ namespace MobileGameProject.DragRacer
             _bar.anchorMax = new Vector2(0.9014599f, _value * 0.9423077f);
             _bar.offsetMin = Vector2.zero;
             _bar.offsetMax = Vector2.zero;
+        }
+
+        private void TriggerHaptic()
+        {
+            if (!_hapticsTriggered)
+            {
+#if UNITY_IOS || UNITY_ANDROID
+                Handheld.Vibrate();
+#endif
+#if UNITY_EDITOR
+                Debug.Log("!!!HAPTIC!!!");
+#endif
+                _hapticsTriggered = true;
+            }
+
+
         }
     }
 }
