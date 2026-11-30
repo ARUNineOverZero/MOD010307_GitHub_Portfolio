@@ -1,6 +1,7 @@
 ﻿using DragRacer.UI;
 using MobileGameProject.MGPInputSystem.DragRacer;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace MobileGameProject.DragRacer
 {
@@ -89,10 +90,12 @@ namespace MobileGameProject.DragRacer
         public ShiftingState ShiftingState => _shiftingState;
 
         private VehicleState _currentState;
-        
+
         [Header("Gauges")]
         [SerializeField] private Gauge rpmGauge;
         [SerializeField] private Gauge speedGauge;
+
+        public UnityEvent OnShiftRejected;
 
         private void Awake()
         {
@@ -237,6 +240,8 @@ namespace MobileGameProject.DragRacer
         {
             if (ClutchValue > 0.75f)
                 _gearSelector.RequestGear(gear);
+            else
+                OnShiftRejected?.Invoke();
         }
 
         public void UpdateAccelerator(float value) => _accelerator.SetValue(value);
