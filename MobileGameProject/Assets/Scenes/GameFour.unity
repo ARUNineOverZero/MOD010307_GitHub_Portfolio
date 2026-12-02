@@ -202,7 +202,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.122641504, g: 0.122641504, b: 0.122641504, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -224,7 +224,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Minotaur.ScreenBackground
   _camera: {fileID: 734210833}
-  _scaleMultiplier: 1.05
+  _scaleMultiplier: 1
+  _margin: 0.4
 --- !u!1 &391086157
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,7 +275,7 @@ MonoBehaviour:
   _sprite: {fileID: 7482667652216324306, guid: 83e82e319fa2d6346b14d6510d801b59, type: 3}
   _rows: 35
   _sortingOrder: 1
-  _minBuffer: 0.4
+  _minMargin: 0.4
   _cellGap: 0.03
   _emptyColor: {r: 0, g: 0, b: 0, a: 0}
   _red: {r: 1, g: 0, b: 0, a: 1}

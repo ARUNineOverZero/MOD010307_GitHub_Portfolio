@@ -4,23 +4,22 @@ namespace MobileGameProject.Minotaur
 {
     public class MazeGridView : MonoBehaviour
     {
-        [Header("Scene Reference")] 
-        [SerializeField] private Camera _camera;
-        [SerializeField] private Transform _blockRoot;
-        
-        [Header("Prefab Reference")] 
-        [SerializeField] private Sprite _sprite;
+        [Header("Scene Reference")] [SerializeField]
+        private Camera _camera;
 
-        [Header("Settings")] 
-        [SerializeField] private int _rows = 10;
+        [SerializeField] private Transform _blockRoot;
+
+        [Header("Prefab Reference")] [SerializeField]
+        private Sprite _sprite;
+
+        [Header("Settings")] [SerializeField] private int _rows = 10;
         private int _columns = -1;
         [SerializeField] private int _sortingOrder = 1;
-        
-        [SerializeField] private float _minBuffer = 0.4f;
+
+        [SerializeField] private float _minMargin = 0.4f;
         [SerializeField] private float _cellGap = 0.03f;
-        
-        [Header("Colours")]
-        [SerializeField] private Color _emptyColor = new Color(0f,0f,0f,0f);
+
+        [Header("Colours")] [SerializeField] private Color _emptyColor = new Color(0f, 0f, 0f, 0f);
         [SerializeField] private Color _red = Color.red;
         [SerializeField] private Color _green = Color.green;
         [SerializeField] private Color _blue = Color.blue;
@@ -31,6 +30,8 @@ namespace MobileGameProject.Minotaur
         private float _cellSize;
         private Vector2 _pivot;
         private SpriteRenderer[,] _renderers;
+
+        public GridBlock gridBlock;
 
         private void Awake()
         {
@@ -43,16 +44,48 @@ namespace MobileGameProject.Minotaur
             CreateCellSprites();
         }
 
+        private int _blockCounter = 0;
+
+        private void Update()
+        {
+            if (gridBlock == null)
+            {
+                gridBlock = new GridBlock(new bool[,]
+                    {
+                        {false, true, false},
+                        {true, true, true},
+                        {false, false, false},
+                    },
+                    MazeBlockColor.Red);
+
+                gridBlock.x = _columns / 2 - gridBlock.Columns / 2;
+                gridBlock.y = _rows + gridBlock.Rows / 2;
+
+                gridBlock.orientation = (Orientation) (_blockCounter % 4);
+                gridBlock.orientation = (Orientation) (_blockCounter % 4);
+                _blockCounter++;
+            }
+            
+            RefreshCellColor();
+
+            gridBlock.x++;
+            gridBlock.ClampX(_columns);
+
+            gridBlock.y--;
+            if (gridBlock.y < 0 - gridBlock.Rows / 2)
+                gridBlock = null;
+        }
+
         private void CalculateRenderLayout()
         {
             float worldHeight = _camera.orthographicSize * 2f;
             float worldWidth = worldHeight * _camera.aspect;
 
-            worldHeight -= _minBuffer * 2;
-            worldWidth -= _minBuffer * 2;
-            
+            worldHeight -= _minMargin * 2;
+            worldWidth -= _minMargin * 2;
+
             _cellSize = Mathf.Min(worldWidth / _columns, worldHeight / _rows);
-            
+
             float gridWidth = _cellSize * _columns;
             float gridHeight = _cellSize * _rows;
 
@@ -80,13 +113,51 @@ namespace MobileGameProject.Minotaur
                     SpriteRenderer sr = cellObj.AddComponent<SpriteRenderer>();
                     sr.sortingOrder = _sortingOrder;
                     sr.sprite = _sprite;
-                    sr.color = _blue;
-                    
-                    _renderers[x,y] = sr;
+
+                    _renderers[x, y] = sr;
                 }
             }
         }
-        
+
+        private void RefreshCellColor()
+        {
+            for (int x = 0; x < _columns; x++)
+                for (int y = 0; y < _rows; y++)
+                    _renderers[x, y].color = CellToColor(x, y);
+        }
+
+        private Color CellToColor(int x, int y)
+        {
+            if (gridBlock != null)
+            {
+                int localX = x - gridBlock.x;
+                int localY = y - gridBlock.y;
+
+                if (localX >= 0 && localX < gridBlock.Columns &&
+                    localY >= 0 && localY < gridBlock.Rows)
+                {
+                    MazeBlockColor pieceColor = gridBlock[localX, localY];
+                    if (pieceColor != MazeBlockColor.Empty)
+                        return ColorFromEnum(pieceColor);
+                }
+            }
+
+            return ColorFromEnum(_mazeGrid[x, y]);
+        }
+
+        private Color ColorFromEnum(MazeBlockColor color)
+        {
+            switch (color)
+            {
+                case MazeBlockColor.Red:    return _red;
+                case MazeBlockColor.Green:  return _green;
+                case MazeBlockColor.Blue:   return _blue;
+                case MazeBlockColor.Yellow: return _yellow;
+                case MazeBlockColor.Purple: return _purple;
+                default:                    return _emptyColor;
+            }
+        }
+
         private void ClearGrid()
         {
             for (int i = _blockRoot.childCount - 1; i >= 0; i--)

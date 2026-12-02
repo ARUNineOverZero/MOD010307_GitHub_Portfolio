@@ -7,7 +7,9 @@ namespace MobileGameProject.Minotaur
         [Header("Scene References")] [SerializeField]
         private Camera _camera;
 
+        [Header("Settings")]
         [SerializeField] private float _scaleMultiplier = 1.05f;
+        [SerializeField] private float _margin = 0.4f;
 
         private SpriteRenderer sr;
 
@@ -21,6 +23,10 @@ namespace MobileGameProject.Minotaur
         {
             float worldHeight = _camera.orthographicSize * 2f;
             float worldWidth = worldHeight * _camera.aspect;
+            
+            worldHeight -= _margin * 2;
+            worldWidth -= _margin * 2;
+            
             Vector2 spriteSize = sr.sprite.bounds.size;
 
             float scaleX = worldWidth / spriteSize.x;
