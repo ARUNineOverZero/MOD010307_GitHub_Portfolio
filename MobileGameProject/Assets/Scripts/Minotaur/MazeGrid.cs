@@ -31,6 +31,9 @@ namespace MobileGameProject.Minotaur
             for (int i = 0; i < _columns; i++)
                 for (int j = 0; j < _rows; j++)
                     _grid[i, j] = MazeBlockColor.Empty;
+
+            _grid[0, 0] = MazeBlockColor.Red;
+            _grid[_columns-1, _rows-1] = MazeBlockColor.Blue;
         }
     }
 }
