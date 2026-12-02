@@ -143,5 +143,99 @@ namespace MobileGameProject.Minotaur
             int column = Mathf.RoundToInt(localX / _cellSize);
             return column;
         }
+        
+        public bool HasBlockBelow()
+        {
+            if (gridBlock == null)
+                return false;
+
+            for (int x = 0; x < gridBlock.Columns; x++)
+            {
+                for (int y = 0; y < gridBlock.Rows; y++)
+                {
+                    if (gridBlock[x, y] == MazeBlockColor.Empty)
+                        continue;
+
+                    int gridX = gridBlock.x + x;
+                    int gridY = gridBlock.y + y - 1;
+
+                    if (gridY >= _mazeGrid.Rows)
+                        continue;
+                    
+                    if (gridY < 0 || gridX < 0 || gridX >= _mazeGrid.Columns || _mazeGrid[gridX, gridY] != MazeBlockColor.Empty)
+                        return true;
+                }
+            }
+
+            return false;
+        }
+        
+        public int GetClosestValidX(int desiredX)
+        {
+            int currentX = gridBlock.x;
+            if (desiredX == currentX)
+                return currentX;
+
+            int step = desiredX > currentX ? 1 : -1;
+            int bestX = currentX;
+
+            for (int x = currentX + step; x != desiredX + step; x += step)
+            {
+                if (!CanBePlacedAt(gridBlock, x, gridBlock.y))
+                    break;
+
+                bestX = x;
+            }
+
+            return bestX;
+        }
+        
+        private bool CanBePlacedAt(GridBlock block, int testX, int testY)
+        {
+            for (int x = 0; x < block.Columns; x++)
+            {
+                for (int y = 0; y < block.Rows; y++)
+                {
+                    if (block[x, y] == MazeBlockColor.Empty)
+                        continue;
+
+                    int gridX = testX + x;
+                    int gridY = testY + y;
+                    
+                    if (gridY >= _mazeGrid.Rows)
+                        continue;
+                    
+                    if (gridY < 0 || gridX < 0 || gridX >= _mazeGrid.Columns)
+                        return false;
+
+                    if ( _mazeGrid[gridX, gridY] != MazeBlockColor.Empty)
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public void PrintBlock()
+        {
+            for (int localX = 0; localX < gridBlock.Columns; localX++)
+            {
+                for (int localY = 0; localY < gridBlock.Rows; localY++)
+                {
+                    MazeBlockColor color = gridBlock[localX, localY];
+                    if (color == MazeBlockColor.Empty)
+                        continue;
+
+                    int gridX = gridBlock.x + localX;
+                    int gridY = gridBlock.y + localY;
+
+                    if (gridY >= 0 && gridY < _mazeGrid.Rows &&
+                        gridX >= 0 && gridX < _mazeGrid.Columns)
+                    {
+                        _mazeGrid[gridX, gridY] = color;
+                    }
+                }
+            }
+        }
     }
 }
