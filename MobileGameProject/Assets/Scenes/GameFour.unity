@@ -271,7 +271,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Minotaur.MazeGridView
   _camera: {fileID: 734210833}
   _blockRoot: {fileID: 391086158}
-  _columns: 10
+  _sprite: {fileID: 7482667652216324306, guid: 83e82e319fa2d6346b14d6510d801b59, type: 3}
+  _rows: 35
   _sortingOrder: 1
   _minBuffer: 0.4
   _cellGap: 0.03

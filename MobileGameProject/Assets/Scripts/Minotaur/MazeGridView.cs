@@ -7,10 +7,13 @@ namespace MobileGameProject.Minotaur
         [Header("Scene Reference")] 
         [SerializeField] private Camera _camera;
         [SerializeField] private Transform _blockRoot;
+        
+        [Header("Prefab Reference")] 
+        [SerializeField] private Sprite _sprite;
 
         [Header("Settings")] 
-        private int _rows = -1;
-        [SerializeField] private int _columns = 10;
+        [SerializeField] private int _rows = 10;
+        private int _columns = -1;
         [SerializeField] private int _sortingOrder = 1;
         
         [SerializeField] private float _minBuffer = 0.4f;
@@ -31,7 +34,7 @@ namespace MobileGameProject.Minotaur
 
         private void Awake()
         {
-            _rows = Mathf.FloorToInt(_columns * _camera.aspect);
+            _columns = Mathf.FloorToInt(_rows * _camera.aspect);
             _mazeGrid = new MazeGrid();
             _mazeGrid.CreateGrid(_columns, _rows);
 
@@ -45,13 +48,13 @@ namespace MobileGameProject.Minotaur
             float worldHeight = _camera.orthographicSize * 2f;
             float worldWidth = worldHeight * _camera.aspect;
 
-            worldHeight -= _minBuffer;
-            worldWidth -= _minBuffer;
+            worldHeight -= _minBuffer * 2;
+            worldWidth -= _minBuffer * 2;
             
-            _cellSize = Mathf.Min(worldWidth / _rows, worldHeight / _columns);
+            _cellSize = Mathf.Min(worldWidth / _columns, worldHeight / _rows);
             
-            float gridWidth = _cellSize * _mazeGrid.Columns;
-            float gridHeight = _cellSize * _mazeGrid.Rows;
+            float gridWidth = _cellSize * _columns;
+            float gridHeight = _cellSize * _rows;
 
             float startX = _camera.transform.position.x - gridWidth * 0.5f;
             float startY = _camera.transform.position.y - gridHeight * 0.5f;
@@ -62,15 +65,12 @@ namespace MobileGameProject.Minotaur
 
         private void CreateCellSprites()
         {
-            int cols = _mazeGrid.Columns;
-            int rows = _mazeGrid.Rows;
-
-            _renderers = new SpriteRenderer[cols, rows];
+            _renderers = new SpriteRenderer[_columns, _rows];
             float visualSize = _cellSize - _cellGap;
 
-            for (int x = 0; x < cols; x++)
+            for (int x = 0; x < _columns; x++)
             {
-                for (int y = 0; y < rows; y++)
+                for (int y = 0; y < _rows; y++)
                 {
                     GameObject cellObj = new GameObject($"Cell_{x}_{y}");
                     cellObj.transform.SetParent(_blockRoot, false);
@@ -79,11 +79,10 @@ namespace MobileGameProject.Minotaur
 
                     SpriteRenderer sr = cellObj.AddComponent<SpriteRenderer>();
                     sr.sortingOrder = _sortingOrder;
-
+                    sr.sprite = _sprite;
                     sr.color = _blue;
                     
-
-                    _renderers[x, y] = sr;
+                    _renderers[x,y] = sr;
                 }
             }
         }
@@ -91,8 +90,7 @@ namespace MobileGameProject.Minotaur
         private void ClearGrid()
         {
             for (int i = _blockRoot.childCount - 1; i >= 0; i--)
-                Destroy(transform.GetChild(i).gameObject);
+                Destroy(_blockRoot.GetChild(i).gameObject);
         }
-
     }
 }

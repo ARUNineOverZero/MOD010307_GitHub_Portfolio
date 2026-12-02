@@ -26,9 +26,7 @@ namespace MobileGameProject.Minotaur
             float scaleX = worldWidth / spriteSize.x;
             float scaleY = worldHeight / spriteSize.y;
 
-            float scale = Mathf.Max(scaleX, scaleY) * _scaleMultiplier;
-
-            transform.localScale = new Vector3(scale, scale, 1f);
+            transform.localScale = new Vector3(scaleX * _scaleMultiplier, scaleY * _scaleMultiplier, 1f);
             transform.position = new Vector3(_camera.transform.position.x,
                 _camera.transform.position.y,
                 transform.position.z);
