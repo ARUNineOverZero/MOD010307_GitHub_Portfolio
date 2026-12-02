@@ -192,11 +192,19 @@ namespace MobileGameProject.Minotaur
         
         private bool CanBePlacedAt(GridBlock block, int testX, int testY)
         {
+            int originalX = block.x;
+            int originalY = block.y;
+            block.x = testX;
+            block.y = testY;
+
+            bool canPlace = true;
+
             for (int x = 0; x < block.Columns; x++)
             {
                 for (int y = 0; y < block.Rows; y++)
                 {
-                    if (block[x, y] == MazeBlockColor.Empty)
+                    MazeBlockColor color = block[x, y];
+                    if (color == MazeBlockColor.Empty)
                         continue;
 
                     int gridX = testX + x;
@@ -205,15 +213,20 @@ namespace MobileGameProject.Minotaur
                     if (gridY >= _mazeGrid.Rows)
                         continue;
                     
-                    if (gridY < 0 || gridX < 0 || gridX >= _mazeGrid.Columns)
-                        return false;
-
-                    if ( _mazeGrid[gridX, gridY] != MazeBlockColor.Empty)
-                        return false;
+                    if (gridY < 0 || gridX < 0 || gridX >= _mazeGrid.Columns || _mazeGrid[gridX, gridY] != MazeBlockColor.Empty)
+                    {
+                        canPlace = false;
+                        break;
+                    }
                 }
+
+                if (!canPlace)
+                    break;
             }
 
-            return true;
+            block.x = originalX;
+            block.y = originalY;
+            return canPlace;
         }
 
         public void PrintBlock()

@@ -14,6 +14,7 @@ namespace MobileGameProject.Minotaur
         [SerializeField] private PlayerInputHandler _inputHandler;
 
         [Header("Settings")] [SerializeField] private float _speed = 1;
+        [Header("Settings")] [SerializeField] private float _speedMultiplier = .05f;
 
         private GridBlock[] _blocks;
         private GridBlock _activeBlock;
@@ -62,7 +63,11 @@ namespace MobileGameProject.Minotaur
         {
             UpdateXMovement();
             UpdateYMovement();
+
+            _speed += _speed *_speedMultiplier * Time.deltaTime;
         }
+        
+        
 
         private void UpdateXMovement()
         {
@@ -72,8 +77,17 @@ namespace MobileGameProject.Minotaur
 
             int desiredColumn = _mazeGridView.GetColumnFromWorldX(worldPosition.x);
             int desiredX = desiredColumn - _activeBlock.Columns / 2;
+
+
+            int originalX = _activeBlock.x;
+            _activeBlock.x = desiredX;
+            _activeBlock.ClampX(_mazeGridView.Columns);
             
-            _activeBlock.x = _mazeGridView.GetClosestValidX(desiredX);
+            desiredX = _activeBlock.x;
+            _activeBlock.x = originalX;
+            
+            int validX = _mazeGridView.GetClosestValidX(desiredX);
+            _activeBlock.x = validX;
         }
 
         private void UpdateYMovement()
@@ -84,6 +98,9 @@ namespace MobileGameProject.Minotaur
             {
                 if (_mazeGridView.HasBlockBelow())
                 {
+                    if(IsLockingAboveTop())
+                        Lose();
+                    
                     _mazeGridView.PrintBlock();
                     SetBlock();
                 }
@@ -95,11 +112,30 @@ namespace MobileGameProject.Minotaur
 
             }
         }
+        
+        private bool IsLockingAboveTop()
+        {
+            for (int x = 0; x < _activeBlock.Columns; x++)
+            {
+                for (int y = 0; y < _activeBlock.Rows; y++)
+                {
+                    if (_activeBlock[x, y] == MazeBlockColor.Empty)
+                        continue;
+
+                    int gridY = _activeBlock.y + y;
+                    if (gridY >= _mazeGridView.Rows)
+                        return true;
+                }
+            }
+
+            return false;
+        }
 
         private void SetBlock()
         {
             _activeBlock = _blocks[Random.Range(0, _blocks.Length)];
             _activeBlock.color = (MazeBlockColor) Random.Range(1, 6);
+            _activeBlock.x = _mazeGridView.Columns / 2 + _activeBlock.Columns / 2;
             _activeBlock.y = _mazeGridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
             _activeBlock.orientation = (Orientation)Random.Range(0, 4);
             _mazeGridView.gridBlock = _activeBlock;
