@@ -130,6 +130,10 @@ namespace MobileGameProject.Minotaur
                         Lose();
                     
                     _mazeGridView.PrintBlock();
+                    
+                    if(_mazeGridView.HasAFullLine())
+                        Win();
+                    
                     SetBlock();
                 }
                 else

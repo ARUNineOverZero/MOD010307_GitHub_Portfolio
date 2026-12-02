@@ -262,5 +262,14 @@ namespace MobileGameProject.Minotaur
                 }
             }
         }
+
+        public bool HasAFullLine()
+        {
+            for (int y = 0; y < _rows; y++)
+                if (_mazeGrid.IsRowFull(y))
+                    return true;
+
+            return false;
+        }
     }
 }

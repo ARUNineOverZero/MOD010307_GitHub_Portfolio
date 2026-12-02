@@ -37,6 +37,16 @@ namespace MobileGameProject.Minotaur
             for (int j = 0; j < _rows; j++)
                 _grid[i, j] = MazeBlockColor.Empty;
         }
+        
+        
+        public bool IsRowFull(int y)
+        {
+            for (int x = 0; x < _grid.GetLength(0); x++)
+                if (_grid[x, y] == MazeBlockColor.Empty)
+                    return false;
+            
+            return true;
+        }
     }
 
     public enum Orientation
@@ -139,6 +149,7 @@ namespace MobileGameProject.Minotaur
 
             x = Mathf.Clamp(x, minX, maxX);
         }
+        
 
         public void RotateClockwise() => orientation = (Orientation) (((int) orientation + 1) % 4);
         public void RotateCounterClockwise() => orientation = (Orientation) (((int) orientation + 3) % 4);
