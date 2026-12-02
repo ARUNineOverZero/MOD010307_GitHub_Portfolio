@@ -4,12 +4,13 @@ namespace MobileGameProject.Minotaur
 {
     public class ScreenBackground : MonoBehaviour
     {
-        [Header("Scene References")]
-        [SerializeField] private Camera _targetCamera;
+        [Header("Scene References")] [SerializeField]
+        private Camera _targetCamera;
+
         [SerializeField] private float _scaleMultiplier = 1.05f;
-        
+
         private SpriteRenderer sr;
-        
+
         private void Awake()
         {
             sr = GetComponent<SpriteRenderer>();
@@ -24,7 +25,7 @@ namespace MobileGameProject.Minotaur
 
             float scaleX = worldWidth / spriteSize.x;
             float scaleY = worldHeight / spriteSize.y;
-            
+
             float scale = Mathf.Max(scaleX, scaleY) * _scaleMultiplier;
 
             transform.localScale = new Vector3(scale, scale, 1f);
