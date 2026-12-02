@@ -313,6 +313,34 @@ namespace MobileGameProject.MGPInputSystem
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""Minotaur"",
+            ""id"": ""45b5dd51-5e79-4091-9acb-fc9df2bdb719"",
+            ""actions"": [
+                {
+                    ""name"": ""Position"",
+                    ""type"": ""Value"",
+                    ""id"": ""dc1942ea-9617-4cae-9494-a0be2aff44f0"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""f790c3b9-8c83-45d7-96d4-687f00b54d2f"",
+                    ""path"": ""<Pointer>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Position"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -333,6 +361,9 @@ namespace MobileGameProject.MGPInputSystem
             m_DragRacer_Clutch = m_DragRacer.FindAction("Clutch", throwIfNotFound: true);
             m_DragRacer_GearUp = m_DragRacer.FindAction("GearUp", throwIfNotFound: true);
             m_DragRacer_GearDown = m_DragRacer.FindAction("GearDown", throwIfNotFound: true);
+            // Minotaur
+            m_Minotaur = asset.FindActionMap("Minotaur", throwIfNotFound: true);
+            m_Minotaur_Position = m_Minotaur.FindAction("Position", throwIfNotFound: true);
         }
 
         ~@InputSystem()
@@ -340,6 +371,7 @@ namespace MobileGameProject.MGPInputSystem
             UnityEngine.Debug.Assert(!m_KitchenWaiter.enabled, "This will cause a leak and performance issues, InputSystem.KitchenWaiter.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_Pinball.enabled, "This will cause a leak and performance issues, InputSystem.Pinball.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_DragRacer.enabled, "This will cause a leak and performance issues, InputSystem.DragRacer.Disable() has not been called.");
+            UnityEngine.Debug.Assert(!m_Minotaur.enabled, "This will cause a leak and performance issues, InputSystem.Minotaur.Disable() has not been called.");
         }
 
         /// <summary>
@@ -776,6 +808,102 @@ namespace MobileGameProject.MGPInputSystem
         /// Provides a new <see cref="DragRacerActions" /> instance referencing this action map.
         /// </summary>
         public DragRacerActions @DragRacer => new DragRacerActions(this);
+
+        // Minotaur
+        private readonly InputActionMap m_Minotaur;
+        private List<IMinotaurActions> m_MinotaurActionsCallbackInterfaces = new List<IMinotaurActions>();
+        private readonly InputAction m_Minotaur_Position;
+        /// <summary>
+        /// Provides access to input actions defined in input action map "Minotaur".
+        /// </summary>
+        public struct MinotaurActions
+        {
+            private @InputSystem m_Wrapper;
+
+            /// <summary>
+            /// Construct a new instance of the input action map wrapper class.
+            /// </summary>
+            public MinotaurActions(@InputSystem wrapper) { m_Wrapper = wrapper; }
+            /// <summary>
+            /// Provides access to the underlying input action "Minotaur/Position".
+            /// </summary>
+            public InputAction @Position => m_Wrapper.m_Minotaur_Position;
+            /// <summary>
+            /// Provides access to the underlying input action map instance.
+            /// </summary>
+            public InputActionMap Get() { return m_Wrapper.m_Minotaur; }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+            public void Enable() { Get().Enable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+            public void Disable() { Get().Disable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+            public bool enabled => Get().enabled;
+            /// <summary>
+            /// Implicitly converts an <see ref="MinotaurActions" /> to an <see ref="InputActionMap" /> instance.
+            /// </summary>
+            public static implicit operator InputActionMap(MinotaurActions set) { return set.Get(); }
+            /// <summary>
+            /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <param name="instance">Callback instance.</param>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+            /// </remarks>
+            /// <seealso cref="MinotaurActions" />
+            public void AddCallbacks(IMinotaurActions instance)
+            {
+                if (instance == null || m_Wrapper.m_MinotaurActionsCallbackInterfaces.Contains(instance)) return;
+                m_Wrapper.m_MinotaurActionsCallbackInterfaces.Add(instance);
+                @Position.started += instance.OnPosition;
+                @Position.performed += instance.OnPosition;
+                @Position.canceled += instance.OnPosition;
+            }
+
+            /// <summary>
+            /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <remarks>
+            /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+            /// </remarks>
+            /// <seealso cref="MinotaurActions" />
+            private void UnregisterCallbacks(IMinotaurActions instance)
+            {
+                @Position.started -= instance.OnPosition;
+                @Position.performed -= instance.OnPosition;
+                @Position.canceled -= instance.OnPosition;
+            }
+
+            /// <summary>
+            /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="MinotaurActions.UnregisterCallbacks(IMinotaurActions)" />.
+            /// </summary>
+            /// <seealso cref="MinotaurActions.UnregisterCallbacks(IMinotaurActions)" />
+            public void RemoveCallbacks(IMinotaurActions instance)
+            {
+                if (m_Wrapper.m_MinotaurActionsCallbackInterfaces.Remove(instance))
+                    UnregisterCallbacks(instance);
+            }
+
+            /// <summary>
+            /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+            /// </summary>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+            /// </remarks>
+            /// <seealso cref="MinotaurActions.AddCallbacks(IMinotaurActions)" />
+            /// <seealso cref="MinotaurActions.RemoveCallbacks(IMinotaurActions)" />
+            /// <seealso cref="MinotaurActions.UnregisterCallbacks(IMinotaurActions)" />
+            public void SetCallbacks(IMinotaurActions instance)
+            {
+                foreach (var item in m_Wrapper.m_MinotaurActionsCallbackInterfaces)
+                    UnregisterCallbacks(item);
+                m_Wrapper.m_MinotaurActionsCallbackInterfaces.Clear();
+                AddCallbacks(instance);
+            }
+        }
+        /// <summary>
+        /// Provides a new <see cref="MinotaurActions" /> instance referencing this action map.
+        /// </summary>
+        public MinotaurActions @Minotaur => new MinotaurActions(this);
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "KitchenWaiter" which allows adding and removing callbacks.
         /// </summary>
@@ -869,6 +997,21 @@ namespace MobileGameProject.MGPInputSystem
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnGearDown(InputAction.CallbackContext context);
+        }
+        /// <summary>
+        /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Minotaur" which allows adding and removing callbacks.
+        /// </summary>
+        /// <seealso cref="MinotaurActions.AddCallbacks(IMinotaurActions)" />
+        /// <seealso cref="MinotaurActions.RemoveCallbacks(IMinotaurActions)" />
+        public interface IMinotaurActions
+        {
+            /// <summary>
+            /// Method invoked when associated input action "Position" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPosition(InputAction.CallbackContext context);
         }
     }
 }

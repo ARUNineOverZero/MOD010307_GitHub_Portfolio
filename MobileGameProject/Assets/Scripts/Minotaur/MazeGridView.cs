@@ -14,6 +14,9 @@ namespace MobileGameProject.Minotaur
 
         [Header("Settings")] [SerializeField] private int _rows = 10;
         private int _columns = -1;
+
+        public int Columns => _columns;
+        public int Rows => _rows;
         [SerializeField] private int _sortingOrder = 1;
 
         [SerializeField] private float _minMargin = 0.4f;
@@ -44,37 +47,7 @@ namespace MobileGameProject.Minotaur
             CreateCellSprites();
         }
 
-        private int _blockCounter = 0;
-
-        private void Update()
-        {
-            if (gridBlock == null)
-            {
-                gridBlock = new GridBlock(new bool[,]
-                    {
-                        {false, true, false},
-                        {true, true, true},
-                        {false, false, false},
-                    },
-                    MazeBlockColor.Red);
-
-                gridBlock.x = _columns / 2 - gridBlock.Columns / 2;
-                gridBlock.y = _rows + gridBlock.Rows / 2;
-
-                gridBlock.orientation = (Orientation) (_blockCounter % 4);
-                gridBlock.orientation = (Orientation) (_blockCounter % 4);
-                _blockCounter++;
-            }
-            
-            RefreshCellColor();
-
-            gridBlock.x++;
-            gridBlock.ClampX(_columns);
-
-            gridBlock.y--;
-            if (gridBlock.y < 0 - gridBlock.Rows / 2)
-                gridBlock = null;
-        }
+        private void Update() => RefreshCellColor();
 
         private void CalculateRenderLayout()
         {
@@ -162,6 +135,13 @@ namespace MobileGameProject.Minotaur
         {
             for (int i = _blockRoot.childCount - 1; i >= 0; i--)
                 Destroy(_blockRoot.GetChild(i).gameObject);
+        }
+
+        public int GetColumnFromWorldX(float worldPositionX)
+        {
+            var localX = worldPositionX - _pivot.x;
+            int column = Mathf.RoundToInt(localX / _cellSize);
+            return column;
         }
     }
 }

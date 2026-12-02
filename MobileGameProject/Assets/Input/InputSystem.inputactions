@@ -225,6 +225,34 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Minotaur",
+            "id": "45b5dd51-5e79-4091-9acb-fc9df2bdb719",
+            "actions": [
+                {
+                    "name": "Position",
+                    "type": "Value",
+                    "id": "dc1942ea-9617-4cae-9494-a0be2aff44f0",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f790c3b9-8c83-45d7-96d4-687f00b54d2f",
+                    "path": "<Pointer>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Position",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

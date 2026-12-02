@@ -53,7 +53,7 @@ namespace MobileGameProject.Minotaur
     public class GridBlock
     {
         private bool[,] _shape;
-        private MazeBlockColor _color;
+        public MazeBlockColor color;
 
         public int x;
         public int y;
@@ -65,7 +65,7 @@ namespace MobileGameProject.Minotaur
         public GridBlock(bool[,] shape, MazeBlockColor color)
         {
             _shape = shape;
-            _color = color;
+            this.color = color;
         }
 
         public MazeBlockColor this[int column, int row]
@@ -75,7 +75,7 @@ namespace MobileGameProject.Minotaur
                 if (!TryGetLocal(column, row, out int x, out int y))
                     return MazeBlockColor.Empty;
 
-                return _shape[x, y] ? _color : MazeBlockColor.Empty;
+                return _shape[x, y] ? color : MazeBlockColor.Empty;
             }
         }
 
