@@ -337,7 +337,7 @@ namespace MobileGameProject.MGPInputSystem
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""RotateAntiClockwise"",
+                    ""name"": ""RotateCounterClockwise"",
                     ""type"": ""Button"",
                     ""id"": ""f5a8becc-0cc6-4de0-878d-c352f64dfc82"",
                     ""expectedControlType"": """",
@@ -376,7 +376,7 @@ namespace MobileGameProject.MGPInputSystem
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""RotateAntiClockwise"",
+                    ""action"": ""RotateCounterClockwise"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -405,7 +405,7 @@ namespace MobileGameProject.MGPInputSystem
             m_Minotaur = asset.FindActionMap("Minotaur", throwIfNotFound: true);
             m_Minotaur_Position = m_Minotaur.FindAction("Position", throwIfNotFound: true);
             m_Minotaur_RotateClockwise = m_Minotaur.FindAction("RotateClockwise", throwIfNotFound: true);
-            m_Minotaur_RotateAntiClockwise = m_Minotaur.FindAction("RotateAntiClockwise", throwIfNotFound: true);
+            m_Minotaur_RotateCounterClockwise = m_Minotaur.FindAction("RotateCounterClockwise", throwIfNotFound: true);
         }
 
         ~@InputSystem()
@@ -856,7 +856,7 @@ namespace MobileGameProject.MGPInputSystem
         private List<IMinotaurActions> m_MinotaurActionsCallbackInterfaces = new List<IMinotaurActions>();
         private readonly InputAction m_Minotaur_Position;
         private readonly InputAction m_Minotaur_RotateClockwise;
-        private readonly InputAction m_Minotaur_RotateAntiClockwise;
+        private readonly InputAction m_Minotaur_RotateCounterClockwise;
         /// <summary>
         /// Provides access to input actions defined in input action map "Minotaur".
         /// </summary>
@@ -877,9 +877,9 @@ namespace MobileGameProject.MGPInputSystem
             /// </summary>
             public InputAction @RotateClockwise => m_Wrapper.m_Minotaur_RotateClockwise;
             /// <summary>
-            /// Provides access to the underlying input action "Minotaur/RotateAntiClockwise".
+            /// Provides access to the underlying input action "Minotaur/RotateCounterClockwise".
             /// </summary>
-            public InputAction @RotateAntiClockwise => m_Wrapper.m_Minotaur_RotateAntiClockwise;
+            public InputAction @RotateCounterClockwise => m_Wrapper.m_Minotaur_RotateCounterClockwise;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -912,9 +912,9 @@ namespace MobileGameProject.MGPInputSystem
                 @RotateClockwise.started += instance.OnRotateClockwise;
                 @RotateClockwise.performed += instance.OnRotateClockwise;
                 @RotateClockwise.canceled += instance.OnRotateClockwise;
-                @RotateAntiClockwise.started += instance.OnRotateAntiClockwise;
-                @RotateAntiClockwise.performed += instance.OnRotateAntiClockwise;
-                @RotateAntiClockwise.canceled += instance.OnRotateAntiClockwise;
+                @RotateCounterClockwise.started += instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.performed += instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.canceled += instance.OnRotateCounterClockwise;
             }
 
             /// <summary>
@@ -932,9 +932,9 @@ namespace MobileGameProject.MGPInputSystem
                 @RotateClockwise.started -= instance.OnRotateClockwise;
                 @RotateClockwise.performed -= instance.OnRotateClockwise;
                 @RotateClockwise.canceled -= instance.OnRotateClockwise;
-                @RotateAntiClockwise.started -= instance.OnRotateAntiClockwise;
-                @RotateAntiClockwise.performed -= instance.OnRotateAntiClockwise;
-                @RotateAntiClockwise.canceled -= instance.OnRotateAntiClockwise;
+                @RotateCounterClockwise.started -= instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.performed -= instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.canceled -= instance.OnRotateCounterClockwise;
             }
 
             /// <summary>
@@ -1084,12 +1084,12 @@ namespace MobileGameProject.MGPInputSystem
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnRotateClockwise(InputAction.CallbackContext context);
             /// <summary>
-            /// Method invoked when associated input action "RotateAntiClockwise" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// Method invoked when associated input action "RotateCounterClockwise" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>
             /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-            void OnRotateAntiClockwise(InputAction.CallbackContext context);
+            void OnRotateCounterClockwise(InputAction.CallbackContext context);
         }
     }
 }

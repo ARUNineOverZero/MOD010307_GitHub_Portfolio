@@ -181,7 +181,7 @@ namespace MobileGameProject.Minotaur
 
             for (int x = currentX + step; x != desiredX + step; x += step)
             {
-                if (!CanBePlacedAt(gridBlock, x, gridBlock.y))
+                if (!CanBePlacedAt(x, gridBlock.y))
                     break;
 
                 bestX = x;
@@ -190,20 +190,20 @@ namespace MobileGameProject.Minotaur
             return bestX;
         }
         
-        private bool CanBePlacedAt(GridBlock block, int testX, int testY)
+        private bool CanBePlacedAt(int testX, int testY)
         {
-            int originalX = block.x;
-            int originalY = block.y;
-            block.x = testX;
-            block.y = testY;
+            int originalX = gridBlock.x;
+            int originalY = gridBlock.y;
+            gridBlock.x = testX;
+            gridBlock.y = testY;
 
             bool canPlace = true;
 
-            for (int x = 0; x < block.Columns; x++)
+            for (int x = 0; x < gridBlock.Columns; x++)
             {
-                for (int y = 0; y < block.Rows; y++)
+                for (int y = 0; y < gridBlock.Rows; y++)
                 {
-                    MazeBlockColor color = block[x, y];
+                    MazeBlockColor color = gridBlock[x, y];
                     if (color == MazeBlockColor.Empty)
                         continue;
 
@@ -224,9 +224,21 @@ namespace MobileGameProject.Minotaur
                     break;
             }
 
-            block.x = originalX;
-            block.y = originalY;
+            gridBlock.x = originalX;
+            gridBlock.y = originalY;
             return canPlace;
+        }
+        
+        public bool CanRotate(bool clockwise)
+        {
+            Orientation original = gridBlock.orientation;
+            int dir = clockwise ? 1 : -1;
+            gridBlock.orientation = (Orientation)(((int)original + dir + 4) % 4);
+
+            bool canRotate = CanBePlacedAt(gridBlock.x, gridBlock.y);
+
+            gridBlock.orientation = original;
+            return canRotate;
         }
 
         public void PrintBlock()

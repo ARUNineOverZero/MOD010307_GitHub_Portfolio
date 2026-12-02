@@ -249,7 +249,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "RotateAntiClockwise",
+                    "name": "RotateCounterClockwise",
                     "type": "Button",
                     "id": "f5a8becc-0cc6-4de0-878d-c352f64dfc82",
                     "expectedControlType": "",
@@ -288,7 +288,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "RotateAntiClockwise",
+                    "action": "RotateCounterClockwise",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

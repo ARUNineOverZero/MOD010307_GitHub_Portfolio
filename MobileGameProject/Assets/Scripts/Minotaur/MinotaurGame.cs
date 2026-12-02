@@ -54,7 +54,19 @@ namespace MobileGameProject.Minotaur
                         {false, false, false, false},
                     },
                     MazeBlockColor.Red),
+                new GridBlock(new bool[,]
+                    {
+                        {false, false, true, false, false},
+                        {false, false, true, false, false},
+                        {false, false, true, false, false},
+                        {false, false, true, false, false},
+                        {false, false, true, false, false},
+                    },
+                    MazeBlockColor.Red)
             };
+            
+            _inputHandler.OnRotateClockwise.AddListener(TryRotateClockwise);
+            _inputHandler.OnRotateCounterClockwise.AddListener(TryRotateCounterClockwise);
             
             SetBlock();
         }
@@ -65,6 +77,22 @@ namespace MobileGameProject.Minotaur
             UpdateYMovement();
 
             _speed += _speed *_speedMultiplier * Time.deltaTime;
+        }
+
+        private void TryRotateClockwise()
+        {
+            if (!_mazeGridView.CanRotate(true))
+                return;
+
+            _activeBlock.RotateClockwise();
+        }
+
+        private void TryRotateCounterClockwise()
+        {
+            if (!_mazeGridView.CanRotate(false))
+                return;
+
+            _activeBlock.RotateCounterClockwise();
         }
         
         

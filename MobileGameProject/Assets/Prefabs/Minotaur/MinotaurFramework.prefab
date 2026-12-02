@@ -286,7 +286,8 @@ MonoBehaviour:
   _orientation: 1
   _mazeGridView: {fileID: 7861764384824758804}
   _inputHandler: {fileID: 1827739710344603889}
-  _speed: 1
+  _speed: 3
+  _speedMultiplier: 0.01
 --- !u!20 &1538469595588861298 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
@@ -309,6 +310,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 586c807937794faa925df5aa92bd4c82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Minotaur.PlayerInputHandler
+  OnRotateClockwise:
+    m_PersistentCalls:
+      m_Calls: []
+  OnRotateCounterClockwise:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &8933381150396224408 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5024799456151852095, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
