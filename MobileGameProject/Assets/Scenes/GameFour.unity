@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 76742881}
   - component: {fileID: 76742882}
+  - component: {fileID: 76742883}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -210,6 +211,81 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &76742883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76742880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd1a21fea1e34bf88fa1315ca575e132, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Minotaur.ScreenBackground
+  _camera: {fileID: 734210833}
+  _scaleMultiplier: 1.05
+--- !u!1 &391086157
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 391086158}
+  - component: {fileID: 391086159}
+  m_Layer: 0
+  m_Name: BlockRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &391086158
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391086157}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2045118578}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &391086159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391086157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d6256afcd074b9d88eafd50f32c2b62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Minotaur.MazeGridView
+  _camera: {fileID: 734210833}
+  _blockRoot: {fileID: 391086158}
+  _columns: 10
+  _sortingOrder: 1
+  _minBuffer: 0.4
+  _cellGap: 0.03
+  _emptyColor: {r: 0, g: 0, b: 0, a: 0}
+  _red: {r: 1, g: 0, b: 0, a: 1}
+  _green: {r: 0, g: 1, b: 0, a: 1}
+  _blue: {r: 0, g: 0, b: 1, a: 1}
+  _yellow: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  _purple: {r: 0.6, g: 0.2, b: 0.8, a: 1}
+--- !u!20 &734210833 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 1538469595588861298, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+  m_PrefabInstance: {fileID: 1771210912}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1771210912
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -218,6 +294,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1538469595588861298, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538469595588861298, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538469595588861298, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1538469595588861298, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      propertyPath: m_BackGroundColor.r
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2955385463965170210, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
       propertyPath: m_Name
       value: MinotaurFramework
@@ -276,6 +368,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8933381150396224408, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
       insertIndex: -1
       addedObject: {fileID: 76742881}
+    - targetCorrespondingSourceObject: {fileID: 8933381150396224408, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 391086158}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
 --- !u!4 &2045118578 stripped

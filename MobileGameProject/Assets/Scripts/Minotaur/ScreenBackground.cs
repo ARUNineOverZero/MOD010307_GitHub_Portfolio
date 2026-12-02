@@ -5,7 +5,7 @@ namespace MobileGameProject.Minotaur
     public class ScreenBackground : MonoBehaviour
     {
         [Header("Scene References")] [SerializeField]
-        private Camera _targetCamera;
+        private Camera _camera;
 
         [SerializeField] private float _scaleMultiplier = 1.05f;
 
@@ -19,8 +19,8 @@ namespace MobileGameProject.Minotaur
 
         private void FitToScreen()
         {
-            float worldHeight = _targetCamera.orthographicSize * 2f;
-            float worldWidth = worldHeight * _targetCamera.aspect;
+            float worldHeight = _camera.orthographicSize * 2f;
+            float worldWidth = worldHeight * _camera.aspect;
             Vector2 spriteSize = sr.sprite.bounds.size;
 
             float scaleX = worldWidth / spriteSize.x;
@@ -29,8 +29,8 @@ namespace MobileGameProject.Minotaur
             float scale = Mathf.Max(scaleX, scaleY) * _scaleMultiplier;
 
             transform.localScale = new Vector3(scale, scale, 1f);
-            transform.position = new Vector3(_targetCamera.transform.position.x,
-                _targetCamera.transform.position.y,
+            transform.position = new Vector3(_camera.transform.position.x,
+                _camera.transform.position.y,
                 transform.position.z);
         }
     }
