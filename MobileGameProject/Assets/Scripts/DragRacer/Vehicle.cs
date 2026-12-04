@@ -240,8 +240,9 @@ namespace MobileGameProject.DragRacer
         {
             if (ClutchValue > 0.75f)
                 _gearSelector.RequestGear(gear);
-            else
+            else if (gear != Gear.Neutral) 
                 OnShiftRejected?.Invoke();
+            
         }
 
         public void UpdateAccelerator(float value) => _accelerator.SetValue(value);

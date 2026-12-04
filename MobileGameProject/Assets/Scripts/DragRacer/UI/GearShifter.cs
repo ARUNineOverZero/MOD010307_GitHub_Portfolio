@@ -96,7 +96,15 @@ namespace DragRacer.UI
 
         public void ResetToNeutral()
         {
-            SetGear(Gear.Neutral);
+            _currentGear = Gear.Neutral;
+            SnapToGear(Gear.Neutral);
+        }
+
+        public void SetGear(Gear gear)
+        {
+            _currentGear = gear;
+            SnapToGear(gear);
+            OnGearChanged?.Invoke(_currentGear);
         }
 
         private void TriggerHaptic()
@@ -178,13 +186,6 @@ namespace DragRacer.UI
                 : _gearPositions[GearToIndex(gear)];
 
             _stick.anchoredPosition = target;
-        }
-
-        public void SetGear(Gear gear)
-        {
-            _currentGear = gear;
-            SnapToGear(gear);
-            OnGearChanged?.Invoke(_currentGear);
         }
 
         private int GearToIndex(Gear gear)
