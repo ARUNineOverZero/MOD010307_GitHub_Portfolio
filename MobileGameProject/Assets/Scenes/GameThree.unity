@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1620344988383520399, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: OnShiftRejected.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1620344988383520399, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: OnShiftRejected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -229,7 +229,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5791649837832593685, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: m_fontSize
-      value: 10.05
+      value: 10.55
       objectReference: {fileID: 0}
     - target: {fileID: 6328974987856663339, guid: 9a34982a6b9ad904fb8de30bd3900351, type: 3}
       propertyPath: m_Name

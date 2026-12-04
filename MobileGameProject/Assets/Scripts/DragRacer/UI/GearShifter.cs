@@ -94,10 +94,11 @@ namespace DragRacer.UI
             OnGearChanged?.Invoke(_currentGear);
         }
 
-        public void ResetToNeutral()
+        public void ResetToNeutral(Vehicle vehicle)
         {
             _currentGear = Gear.Neutral;
             SnapToGear(Gear.Neutral);
+            vehicle.TryShiftGear(Gear.Neutral);
         }
 
         public void SetGear(Gear gear)
