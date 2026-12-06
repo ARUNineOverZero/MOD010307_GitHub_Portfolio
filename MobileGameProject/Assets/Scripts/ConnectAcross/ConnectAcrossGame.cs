@@ -16,8 +16,8 @@ namespace MobileGameProject.ConnectAcross
         [Header("Settings")] [SerializeField] private float _speed = 1;
         [Header("Settings")] [SerializeField] private float _speedMultiplier = .05f;
 
-        private GridBlock[] _blocks;
-        private GridBlock _activeBlock;
+        private FallingBlock[] _blocks;
+        private FallingBlock _activeBlock;
 
         private float _currentDrop;
 
@@ -26,27 +26,27 @@ namespace MobileGameProject.ConnectAcross
             base.Awake();
             _blocks = new[]
             {
-                new GridBlock(new bool[,]
+                new FallingBlock(new bool[,]
                     {
                         {false, true, false},
                         {true, true, true},
                         {false, false, false},
                     },
                     BlockColor.Red),
-                new GridBlock(new bool[,]
+                new FallingBlock(new bool[,]
                     {
                         {false, true, false},
                         {true, true, true},
                         {false, true, false},
                     },
                     BlockColor.Red),
-                new GridBlock(new bool[,]
+                new FallingBlock(new bool[,]
                     {
                         {true, true},
                         {true, true}
                     },
                     BlockColor.Red),
-                new GridBlock(new bool[,]
+                new FallingBlock(new bool[,]
                     {
                         {false, false, false, false},
                         {true, false, false, false},
@@ -54,7 +54,7 @@ namespace MobileGameProject.ConnectAcross
                         {false, false, false, false},
                     },
                     BlockColor.Red),
-                new GridBlock(new bool[,]
+                new FallingBlock(new bool[,]
                     {
                         {false, false, true, false, false},
                         {false, false, true, false, false},
@@ -170,7 +170,7 @@ namespace MobileGameProject.ConnectAcross
             _activeBlock.x = gridView.Columns / 2 + _activeBlock.Columns / 2;
             _activeBlock.y = gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
             _activeBlock.orientation = (Orientation)Random.Range(0, 4);
-            gridView.gridBlock = _activeBlock;
+            gridView.FallingBlock = _activeBlock;
         }
 
 

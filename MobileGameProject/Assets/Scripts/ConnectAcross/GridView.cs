@@ -34,7 +34,7 @@ namespace MobileGameProject.ConnectAcross
         private Vector2 _pivot;
         private SpriteRenderer[,] _renderers;
 
-        public GridBlock gridBlock;
+        public FallingBlock FallingBlock;
 
         private void Awake()
         {
@@ -101,15 +101,15 @@ namespace MobileGameProject.ConnectAcross
 
         private Color CellToColor(int x, int y)
         {
-            if (gridBlock != null)
+            if (FallingBlock != null)
             {
-                int localX = x - gridBlock.x;
-                int localY = y - gridBlock.y;
+                int localX = x - FallingBlock.x;
+                int localY = y - FallingBlock.y;
 
-                if (localX >= 0 && localX < gridBlock.Columns &&
-                    localY >= 0 && localY < gridBlock.Rows)
+                if (localX >= 0 && localX < FallingBlock.Columns &&
+                    localY >= 0 && localY < FallingBlock.Rows)
                 {
-                    BlockColor pieceColor = gridBlock[localX, localY];
+                    BlockColor pieceColor = FallingBlock[localX, localY];
                     if (pieceColor != BlockColor.Empty)
                         return ColorFromEnum(pieceColor);
                 }
@@ -146,18 +146,18 @@ namespace MobileGameProject.ConnectAcross
         
         public bool HasBlockBelow()
         {
-            if (gridBlock == null)
+            if (FallingBlock == null)
                 return false;
 
-            for (int x = 0; x < gridBlock.Columns; x++)
+            for (int x = 0; x < FallingBlock.Columns; x++)
             {
-                for (int y = 0; y < gridBlock.Rows; y++)
+                for (int y = 0; y < FallingBlock.Rows; y++)
                 {
-                    if (gridBlock[x, y] == BlockColor.Empty)
+                    if (FallingBlock[x, y] == BlockColor.Empty)
                         continue;
 
-                    int gridX = gridBlock.x + x;
-                    int gridY = gridBlock.y + y - 1;
+                    int gridX = FallingBlock.x + x;
+                    int gridY = FallingBlock.y + y - 1;
 
                     if (gridY >= _grid.Rows)
                         continue;
@@ -172,7 +172,7 @@ namespace MobileGameProject.ConnectAcross
         
         public int GetClosestValidX(int desiredX)
         {
-            int currentX = gridBlock.x;
+            int currentX = FallingBlock.x;
             if (desiredX == currentX)
                 return currentX;
 
@@ -181,7 +181,7 @@ namespace MobileGameProject.ConnectAcross
 
             for (int x = currentX + step; x != desiredX + step; x += step)
             {
-                if (!CanBePlacedAt(x, gridBlock.y))
+                if (!CanBePlacedAt(x, FallingBlock.y))
                     break;
 
                 bestX = x;
@@ -192,18 +192,18 @@ namespace MobileGameProject.ConnectAcross
         
         private bool CanBePlacedAt(int testX, int testY)
         {
-            int originalX = gridBlock.x;
-            int originalY = gridBlock.y;
-            gridBlock.x = testX;
-            gridBlock.y = testY;
+            int originalX = FallingBlock.x;
+            int originalY = FallingBlock.y;
+            FallingBlock.x = testX;
+            FallingBlock.y = testY;
 
             bool canPlace = true;
 
-            for (int x = 0; x < gridBlock.Columns; x++)
+            for (int x = 0; x < FallingBlock.Columns; x++)
             {
-                for (int y = 0; y < gridBlock.Rows; y++)
+                for (int y = 0; y < FallingBlock.Rows; y++)
                 {
-                    BlockColor color = gridBlock[x, y];
+                    BlockColor color = FallingBlock[x, y];
                     if (color == BlockColor.Empty)
                         continue;
 
@@ -224,35 +224,35 @@ namespace MobileGameProject.ConnectAcross
                     break;
             }
 
-            gridBlock.x = originalX;
-            gridBlock.y = originalY;
+            FallingBlock.x = originalX;
+            FallingBlock.y = originalY;
             return canPlace;
         }
         
         public bool CanRotate(bool clockwise)
         {
-            Orientation original = gridBlock.orientation;
+            Orientation original = FallingBlock.orientation;
             int dir = clockwise ? 1 : -1;
-            gridBlock.orientation = (Orientation)(((int)original + dir + 4) % 4);
+            FallingBlock.orientation = (Orientation)(((int)original + dir + 4) % 4);
 
-            bool canRotate = CanBePlacedAt(gridBlock.x, gridBlock.y);
+            bool canRotate = CanBePlacedAt(FallingBlock.x, FallingBlock.y);
 
-            gridBlock.orientation = original;
+            FallingBlock.orientation = original;
             return canRotate;
         }
 
         public void PrintBlock()
         {
-            for (int localX = 0; localX < gridBlock.Columns; localX++)
+            for (int localX = 0; localX < FallingBlock.Columns; localX++)
             {
-                for (int localY = 0; localY < gridBlock.Rows; localY++)
+                for (int localY = 0; localY < FallingBlock.Rows; localY++)
                 {
-                    BlockColor color = gridBlock[localX, localY];
+                    BlockColor color = FallingBlock[localX, localY];
                     if (color == BlockColor.Empty)
                         continue;
 
-                    int gridX = gridBlock.x + localX;
-                    int gridY = gridBlock.y + localY;
+                    int gridX = FallingBlock.x + localX;
+                    int gridY = FallingBlock.y + localY;
 
                     if (gridY >= 0 && gridY < _grid.Rows &&
                         gridX >= 0 && gridX < _grid.Columns)
