@@ -16,15 +16,15 @@ namespace MobileGameProject.ConnectAcross
         [Header("Settings")] [SerializeField] private float _speed = 1;
         [Header("Settings")] [SerializeField] private float _speedMultiplier = .05f;
 
-        private FallingBlock[] _blocks;
-        private FallingBlock _activeBlock;
+        private AFallingBlock[] _blocks;
+        private AFallingBlock _activeBlock;
 
         private float _currentDrop;
 
         public override void Awake()
         {
             base.Awake();
-            _blocks = new[]
+            _blocks = new AFallingBlock[]
             {
                 new FallingBlock(new bool[,]
                     {
@@ -62,7 +62,8 @@ namespace MobileGameProject.ConnectAcross
                         {false, false, true, false, false},
                         {false, false, true, false, false},
                     },
-                    BlockColor.Red)
+                    BlockColor.Red),
+                new DestructionBlock(new [,] {{true}})
             };
             
             _inputHandler.OnRotateClockwise.AddListener(TryRotateClockwise);
@@ -166,7 +167,9 @@ namespace MobileGameProject.ConnectAcross
         private void SetBlock()
         {
             _activeBlock = _blocks[Random.Range(0, _blocks.Length)];
-            _activeBlock.color = (BlockColor) Random.Range(1, 6);
+            if (_activeBlock is FallingBlock fb)
+                fb.SetColor((BlockColor) Random.Range(1, 6));
+            
             _activeBlock.x = gridView.Columns / 2 + _activeBlock.Columns / 2;
             _activeBlock.y = gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
             _activeBlock.orientation = (Orientation)Random.Range(0, 4);

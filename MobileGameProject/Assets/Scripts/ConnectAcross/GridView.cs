@@ -34,7 +34,7 @@ namespace MobileGameProject.ConnectAcross
         private Vector2 _pivot;
         private SpriteRenderer[,] _renderers;
 
-        public FallingBlock FallingBlock;
+        public AFallingBlock FallingBlock;
 
         private void Awake()
         {

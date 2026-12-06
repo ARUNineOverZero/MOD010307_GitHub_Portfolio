@@ -7,45 +7,69 @@ namespace MobileGameProject.ConnectAcross
         North = 0,
         East = 1,
         South = 2,
-        West = 3 
+        West = 3
     }
 
     public abstract class AFallingBlock
     {
         protected bool[,] _shape;
-        
-        public abstract BlockColor this[int column, int row] { get; }
-    }
-    
-    public class FallingBlock : AFallingBlock
-    {
-        public BlockColor color;
+        public abstract BlockColor Color { get; }
 
         public int x;
         public int y;
+
         public Orientation orientation = Orientation.North;
 
-        public int Columns => _shape.GetLength(0);
-        public int Rows => _shape.GetLength(1);
-
-        public FallingBlock(bool[,] shape, BlockColor color)
-        {
-            _shape = shape;
-            this.color = color;
-        }
-
-        public override BlockColor this[int column, int row]
+        public virtual BlockColor this[int column, int row]
         {
             get
             {
                 if (!TryGetLocal(column, row, out int x, out int y))
                     return BlockColor.Empty;
 
-                return _shape[x, y] ? color : BlockColor.Empty;
+                return _shape[x, y] ? Color : BlockColor.Empty;
             }
         }
 
-        private bool TryGetLocal(int column, int row, out int x, out int y)
+        public int Columns => _shape.GetLength(0);
+        public int Rows => _shape.GetLength(1);
+
+        public int GetLeftSolidOffset()
+        {
+            for (int col = 0; col < Columns; col++)
+            for (int row = 0; row < Rows; row++)
+                if (this[col, row] != BlockColor.Empty)
+                    return col;
+
+            return 0;
+        }
+
+        public int GetRightSolidOffset()
+        {
+            for (int col = Columns - 1; col >= 0; col--)
+            for (int row = 0; row < Rows; row++)
+                if (this[col, row] != BlockColor.Empty)
+                    return Columns - 1 - col;
+
+            return 0;
+        }
+
+        public void ClampX(int gridColumns)
+        {
+            int leftPad = GetLeftSolidOffset();
+            int rightPad = GetRightSolidOffset();
+
+            int minX = -leftPad;
+            int maxX = gridColumns - Columns + rightPad;
+
+            x = Mathf.Clamp(x, minX, maxX);
+        }
+
+
+        public void RotateClockwise() => orientation = (Orientation) (((int) orientation + 1) % 4);
+        public void RotateCounterClockwise() => orientation = (Orientation) (((int) orientation + 3) % 4);
+
+        protected bool TryGetLocal(int column, int row, out int x, out int y)
         {
             x = 0;
             y = 0;
@@ -77,50 +101,28 @@ namespace MobileGameProject.ConnectAcross
 
             return x >= 0 && x < columns && y >= 0 && y < rows;
         }
-        
-        public int GetLeftSolidOffset()
-        {
-            for (int col = 0; col < Columns; col++)
-            for (int row = 0; row < Rows; row++)
-                if (this[col, row] != BlockColor.Empty)
-                    return col;
-            
-            return 0;
-        }
-
-        public int GetRightSolidOffset()
-        {
-            for (int col = Columns - 1; col >= 0; col--)
-            for (int row = 0; row < Rows; row++)
-                if (this[col, row] != BlockColor.Empty)
-                    return Columns - 1 - col;
-            
-            return 0;
-        }
-        
-        public void ClampX(int gridColumns)
-        {
-            int leftPad  = GetLeftSolidOffset();
-            int rightPad = GetRightSolidOffset();
-
-            int minX = -leftPad;
-            int maxX = gridColumns - Columns + rightPad;
-
-            x = Mathf.Clamp(x, minX, maxX);
-        }
-        
-
-        public void RotateClockwise() => orientation = (Orientation) (((int) orientation + 1) % 4);
-        public void RotateCounterClockwise() => orientation = (Orientation) (((int) orientation + 3) % 4);
     }
-    
+
+    public class FallingBlock : AFallingBlock
+    {
+        private BlockColor _color;
+
+        public override BlockColor Color => _color;
+
+        public FallingBlock(bool[,] shape, BlockColor color)
+        {
+            _shape = shape;
+            _color = color;
+        }
+
+        public void SetColor(BlockColor color) => _color = color;
+    }
+
     public class DestructionBlock : AFallingBlock
     {
+        public override BlockColor Color => (BlockColor)Random.Range(1, 6);
         public override BlockColor this[int column, int row] => throw new System.NotImplementedException();
 
-        public DestructionBlock()
-        {
-            
-        }
+        public DestructionBlock(bool[,] shape) => shape = shape;
     }
 }
