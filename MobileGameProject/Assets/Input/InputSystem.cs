@@ -344,6 +344,15 @@ namespace MobileGameProject.MGPInputSystem
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Accelerometer"",
+                    ""type"": ""Value"",
+                    ""id"": ""f8b26035-fd72-4d3f-a08d-d7773ab78c41"",
+                    ""expectedControlType"": ""Vector3"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -379,6 +388,17 @@ namespace MobileGameProject.MGPInputSystem
                     ""action"": ""RotateCounterClockwise"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""22a53815-3c77-4581-8c3c-9cc6a92bdd2e"",
+                    ""path"": ""<Accelerometer>/acceleration"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Accelerometer"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -406,6 +426,7 @@ namespace MobileGameProject.MGPInputSystem
             m_ConnectAcross_Position = m_ConnectAcross.FindAction("Position", throwIfNotFound: true);
             m_ConnectAcross_RotateClockwise = m_ConnectAcross.FindAction("RotateClockwise", throwIfNotFound: true);
             m_ConnectAcross_RotateCounterClockwise = m_ConnectAcross.FindAction("RotateCounterClockwise", throwIfNotFound: true);
+            m_ConnectAcross_Accelerometer = m_ConnectAcross.FindAction("Accelerometer", throwIfNotFound: true);
         }
 
         ~@InputSystem()
@@ -857,6 +878,7 @@ namespace MobileGameProject.MGPInputSystem
         private readonly InputAction m_ConnectAcross_Position;
         private readonly InputAction m_ConnectAcross_RotateClockwise;
         private readonly InputAction m_ConnectAcross_RotateCounterClockwise;
+        private readonly InputAction m_ConnectAcross_Accelerometer;
         /// <summary>
         /// Provides access to input actions defined in input action map "ConnectAcross".
         /// </summary>
@@ -880,6 +902,10 @@ namespace MobileGameProject.MGPInputSystem
             /// Provides access to the underlying input action "ConnectAcross/RotateCounterClockwise".
             /// </summary>
             public InputAction @RotateCounterClockwise => m_Wrapper.m_ConnectAcross_RotateCounterClockwise;
+            /// <summary>
+            /// Provides access to the underlying input action "ConnectAcross/Accelerometer".
+            /// </summary>
+            public InputAction @Accelerometer => m_Wrapper.m_ConnectAcross_Accelerometer;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -915,6 +941,9 @@ namespace MobileGameProject.MGPInputSystem
                 @RotateCounterClockwise.started += instance.OnRotateCounterClockwise;
                 @RotateCounterClockwise.performed += instance.OnRotateCounterClockwise;
                 @RotateCounterClockwise.canceled += instance.OnRotateCounterClockwise;
+                @Accelerometer.started += instance.OnAccelerometer;
+                @Accelerometer.performed += instance.OnAccelerometer;
+                @Accelerometer.canceled += instance.OnAccelerometer;
             }
 
             /// <summary>
@@ -935,6 +964,9 @@ namespace MobileGameProject.MGPInputSystem
                 @RotateCounterClockwise.started -= instance.OnRotateCounterClockwise;
                 @RotateCounterClockwise.performed -= instance.OnRotateCounterClockwise;
                 @RotateCounterClockwise.canceled -= instance.OnRotateCounterClockwise;
+                @Accelerometer.started -= instance.OnAccelerometer;
+                @Accelerometer.performed -= instance.OnAccelerometer;
+                @Accelerometer.canceled -= instance.OnAccelerometer;
             }
 
             /// <summary>
@@ -1090,6 +1122,13 @@ namespace MobileGameProject.MGPInputSystem
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnRotateCounterClockwise(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Accelerometer" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAccelerometer(InputAction.CallbackContext context);
         }
     }
 }
