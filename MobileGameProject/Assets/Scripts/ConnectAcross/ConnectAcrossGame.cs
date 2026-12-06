@@ -130,7 +130,10 @@ namespace MobileGameProject.ConnectAcross
                     if(IsLockingAboveTop())
                         Lose();
                     
-                    gridView.PrintBlock();
+                    if (_activeBlock is DestructionBlock)
+                        gridView.DestroyBlocksBelow();
+                    else
+                        gridView.PrintBlock();
                     
                     if(gridView.HasAFullLine())
                         Win();

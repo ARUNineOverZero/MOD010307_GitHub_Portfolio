@@ -271,5 +271,30 @@ namespace MobileGameProject.ConnectAcross
 
             return false;
         }
+
+        public void DestroyBlocksBelow()
+        {
+            if (FallingBlock == null)
+                return;
+
+            for (int x = 0; x < FallingBlock.Columns; x++)
+            {
+                for (int y = 0; y < FallingBlock.Rows; y++)
+                {
+                    if (FallingBlock[x, y] == BlockColor.Empty)
+                        continue;
+
+                    int gridX = FallingBlock.x + x;
+                    int gridY = FallingBlock.y + y - 1;
+
+                    if (gridY < 0 || gridY >= _grid.Rows ||
+                        gridX < 0 || gridX >= _grid.Columns)
+                        continue;
+                    
+                    if (_grid[gridX, gridY] != BlockColor.Empty)
+                        _grid[gridX, gridY] = BlockColor.Empty;
+                }
+            }
+        }
     }
 }
