@@ -315,7 +315,7 @@ namespace MobileGameProject.MGPInputSystem
             ]
         },
         {
-            ""name"": ""Minotaur"",
+            ""name"": ""ConnectAcross"",
             ""id"": ""45b5dd51-5e79-4091-9acb-fc9df2bdb719"",
             ""actions"": [
                 {
@@ -401,11 +401,11 @@ namespace MobileGameProject.MGPInputSystem
             m_DragRacer_Clutch = m_DragRacer.FindAction("Clutch", throwIfNotFound: true);
             m_DragRacer_GearUp = m_DragRacer.FindAction("GearUp", throwIfNotFound: true);
             m_DragRacer_GearDown = m_DragRacer.FindAction("GearDown", throwIfNotFound: true);
-            // Minotaur
-            m_Minotaur = asset.FindActionMap("Minotaur", throwIfNotFound: true);
-            m_Minotaur_Position = m_Minotaur.FindAction("Position", throwIfNotFound: true);
-            m_Minotaur_RotateClockwise = m_Minotaur.FindAction("RotateClockwise", throwIfNotFound: true);
-            m_Minotaur_RotateCounterClockwise = m_Minotaur.FindAction("RotateCounterClockwise", throwIfNotFound: true);
+            // ConnectAcross
+            m_ConnectAcross = asset.FindActionMap("ConnectAcross", throwIfNotFound: true);
+            m_ConnectAcross_Position = m_ConnectAcross.FindAction("Position", throwIfNotFound: true);
+            m_ConnectAcross_RotateClockwise = m_ConnectAcross.FindAction("RotateClockwise", throwIfNotFound: true);
+            m_ConnectAcross_RotateCounterClockwise = m_ConnectAcross.FindAction("RotateCounterClockwise", throwIfNotFound: true);
         }
 
         ~@InputSystem()
@@ -413,7 +413,7 @@ namespace MobileGameProject.MGPInputSystem
             UnityEngine.Debug.Assert(!m_KitchenWaiter.enabled, "This will cause a leak and performance issues, InputSystem.KitchenWaiter.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_Pinball.enabled, "This will cause a leak and performance issues, InputSystem.Pinball.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_DragRacer.enabled, "This will cause a leak and performance issues, InputSystem.DragRacer.Disable() has not been called.");
-            UnityEngine.Debug.Assert(!m_Minotaur.enabled, "This will cause a leak and performance issues, InputSystem.Minotaur.Disable() has not been called.");
+            UnityEngine.Debug.Assert(!m_ConnectAcross.enabled, "This will cause a leak and performance issues, InputSystem.ConnectAcross.Disable() has not been called.");
         }
 
         /// <summary>
@@ -851,39 +851,39 @@ namespace MobileGameProject.MGPInputSystem
         /// </summary>
         public DragRacerActions @DragRacer => new DragRacerActions(this);
 
-        // Minotaur
-        private readonly InputActionMap m_Minotaur;
-        private List<IMinotaurActions> m_MinotaurActionsCallbackInterfaces = new List<IMinotaurActions>();
-        private readonly InputAction m_Minotaur_Position;
-        private readonly InputAction m_Minotaur_RotateClockwise;
-        private readonly InputAction m_Minotaur_RotateCounterClockwise;
+        // ConnectAcross
+        private readonly InputActionMap m_ConnectAcross;
+        private List<IConnectAcrossActions> m_ConnectAcrossActionsCallbackInterfaces = new List<IConnectAcrossActions>();
+        private readonly InputAction m_ConnectAcross_Position;
+        private readonly InputAction m_ConnectAcross_RotateClockwise;
+        private readonly InputAction m_ConnectAcross_RotateCounterClockwise;
         /// <summary>
-        /// Provides access to input actions defined in input action map "Minotaur".
+        /// Provides access to input actions defined in input action map "ConnectAcross".
         /// </summary>
-        public struct MinotaurActions
+        public struct ConnectAcrossActions
         {
             private @InputSystem m_Wrapper;
 
             /// <summary>
             /// Construct a new instance of the input action map wrapper class.
             /// </summary>
-            public MinotaurActions(@InputSystem wrapper) { m_Wrapper = wrapper; }
+            public ConnectAcrossActions(@InputSystem wrapper) { m_Wrapper = wrapper; }
             /// <summary>
-            /// Provides access to the underlying input action "Minotaur/Position".
+            /// Provides access to the underlying input action "ConnectAcross/Position".
             /// </summary>
-            public InputAction @Position => m_Wrapper.m_Minotaur_Position;
+            public InputAction @Position => m_Wrapper.m_ConnectAcross_Position;
             /// <summary>
-            /// Provides access to the underlying input action "Minotaur/RotateClockwise".
+            /// Provides access to the underlying input action "ConnectAcross/RotateClockwise".
             /// </summary>
-            public InputAction @RotateClockwise => m_Wrapper.m_Minotaur_RotateClockwise;
+            public InputAction @RotateClockwise => m_Wrapper.m_ConnectAcross_RotateClockwise;
             /// <summary>
-            /// Provides access to the underlying input action "Minotaur/RotateCounterClockwise".
+            /// Provides access to the underlying input action "ConnectAcross/RotateCounterClockwise".
             /// </summary>
-            public InputAction @RotateCounterClockwise => m_Wrapper.m_Minotaur_RotateCounterClockwise;
+            public InputAction @RotateCounterClockwise => m_Wrapper.m_ConnectAcross_RotateCounterClockwise;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
-            public InputActionMap Get() { return m_Wrapper.m_Minotaur; }
+            public InputActionMap Get() { return m_Wrapper.m_ConnectAcross; }
             /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
             public void Enable() { Get().Enable(); }
             /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
@@ -891,9 +891,9 @@ namespace MobileGameProject.MGPInputSystem
             /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
             public bool enabled => Get().enabled;
             /// <summary>
-            /// Implicitly converts an <see ref="MinotaurActions" /> to an <see ref="InputActionMap" /> instance.
+            /// Implicitly converts an <see ref="ConnectAcrossActions" /> to an <see ref="InputActionMap" /> instance.
             /// </summary>
-            public static implicit operator InputActionMap(MinotaurActions set) { return set.Get(); }
+            public static implicit operator InputActionMap(ConnectAcrossActions set) { return set.Get(); }
             /// <summary>
             /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
             /// </summary>
@@ -901,11 +901,11 @@ namespace MobileGameProject.MGPInputSystem
             /// <remarks>
             /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
             /// </remarks>
-            /// <seealso cref="MinotaurActions" />
-            public void AddCallbacks(IMinotaurActions instance)
+            /// <seealso cref="ConnectAcrossActions" />
+            public void AddCallbacks(IConnectAcrossActions instance)
             {
-                if (instance == null || m_Wrapper.m_MinotaurActionsCallbackInterfaces.Contains(instance)) return;
-                m_Wrapper.m_MinotaurActionsCallbackInterfaces.Add(instance);
+                if (instance == null || m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Contains(instance)) return;
+                m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Add(instance);
                 @Position.started += instance.OnPosition;
                 @Position.performed += instance.OnPosition;
                 @Position.canceled += instance.OnPosition;
@@ -923,8 +923,8 @@ namespace MobileGameProject.MGPInputSystem
             /// <remarks>
             /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
             /// </remarks>
-            /// <seealso cref="MinotaurActions" />
-            private void UnregisterCallbacks(IMinotaurActions instance)
+            /// <seealso cref="ConnectAcrossActions" />
+            private void UnregisterCallbacks(IConnectAcrossActions instance)
             {
                 @Position.started -= instance.OnPosition;
                 @Position.performed -= instance.OnPosition;
@@ -938,12 +938,12 @@ namespace MobileGameProject.MGPInputSystem
             }
 
             /// <summary>
-            /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="MinotaurActions.UnregisterCallbacks(IMinotaurActions)" />.
+            /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="ConnectAcrossActions.UnregisterCallbacks(IConnectAcrossActions)" />.
             /// </summary>
-            /// <seealso cref="MinotaurActions.UnregisterCallbacks(IMinotaurActions)" />
-            public void RemoveCallbacks(IMinotaurActions instance)
+            /// <seealso cref="ConnectAcrossActions.UnregisterCallbacks(IConnectAcrossActions)" />
+            public void RemoveCallbacks(IConnectAcrossActions instance)
             {
-                if (m_Wrapper.m_MinotaurActionsCallbackInterfaces.Remove(instance))
+                if (m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Remove(instance))
                     UnregisterCallbacks(instance);
             }
 
@@ -953,21 +953,21 @@ namespace MobileGameProject.MGPInputSystem
             /// <remarks>
             /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
             /// </remarks>
-            /// <seealso cref="MinotaurActions.AddCallbacks(IMinotaurActions)" />
-            /// <seealso cref="MinotaurActions.RemoveCallbacks(IMinotaurActions)" />
-            /// <seealso cref="MinotaurActions.UnregisterCallbacks(IMinotaurActions)" />
-            public void SetCallbacks(IMinotaurActions instance)
+            /// <seealso cref="ConnectAcrossActions.AddCallbacks(IConnectAcrossActions)" />
+            /// <seealso cref="ConnectAcrossActions.RemoveCallbacks(IConnectAcrossActions)" />
+            /// <seealso cref="ConnectAcrossActions.UnregisterCallbacks(IConnectAcrossActions)" />
+            public void SetCallbacks(IConnectAcrossActions instance)
             {
-                foreach (var item in m_Wrapper.m_MinotaurActionsCallbackInterfaces)
+                foreach (var item in m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces)
                     UnregisterCallbacks(item);
-                m_Wrapper.m_MinotaurActionsCallbackInterfaces.Clear();
+                m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Clear();
                 AddCallbacks(instance);
             }
         }
         /// <summary>
-        /// Provides a new <see cref="MinotaurActions" /> instance referencing this action map.
+        /// Provides a new <see cref="ConnectAcrossActions" /> instance referencing this action map.
         /// </summary>
-        public MinotaurActions @Minotaur => new MinotaurActions(this);
+        public ConnectAcrossActions @ConnectAcross => new ConnectAcrossActions(this);
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "KitchenWaiter" which allows adding and removing callbacks.
         /// </summary>
@@ -1063,11 +1063,11 @@ namespace MobileGameProject.MGPInputSystem
             void OnGearDown(InputAction.CallbackContext context);
         }
         /// <summary>
-        /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Minotaur" which allows adding and removing callbacks.
+        /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "ConnectAcross" which allows adding and removing callbacks.
         /// </summary>
-        /// <seealso cref="MinotaurActions.AddCallbacks(IMinotaurActions)" />
-        /// <seealso cref="MinotaurActions.RemoveCallbacks(IMinotaurActions)" />
-        public interface IMinotaurActions
+        /// <seealso cref="ConnectAcrossActions.AddCallbacks(IConnectAcrossActions)" />
+        /// <seealso cref="ConnectAcrossActions.RemoveCallbacks(IConnectAcrossActions)" />
+        public interface IConnectAcrossActions
         {
             /// <summary>
             /// Method invoked when associated input action "Position" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.

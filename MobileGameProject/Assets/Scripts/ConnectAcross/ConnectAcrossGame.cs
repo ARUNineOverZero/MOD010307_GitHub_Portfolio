@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 namespace MobileGameProject.ConnectAcross
 {
-    public class MinotaurGame : AMicrogameBehaviour
+    public class ConnectAcrossGame : AMicrogameBehaviour
     {
         [Header("Scene References")] [SerializeField]
         private GridView gridView;

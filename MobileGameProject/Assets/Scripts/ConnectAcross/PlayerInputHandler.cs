@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-namespace MobileGameProject.Minotaur
+namespace MobileGameProject.ConnectAcross
 {
     public sealed class PlayerInputHandler : APlayerInputHandler
     {
@@ -16,24 +16,27 @@ namespace MobileGameProject.Minotaur
 
         protected override void RegisterActions()
         {
-            _inputSystem.Minotaur.Position.performed += OnPositionMove;
-            _inputSystem.Minotaur.RotateClockwise.performed += OnRotateClockwisePerformed;
-            _inputSystem.Minotaur.RotateCounterClockwise.performed += OnRotateAntiClockwisePerformed;
+            var input = _inputSystem.ConnectAcross;
+            
+            input.Position.performed += OnPositionMove;
+            input.RotateClockwise.performed += OnRotateClockwisePerformed;
+            input.RotateCounterClockwise.performed += OnRotateAntiClockwisePerformed;
         }
-
-       
+        
         protected override void DeregisterActions()
         {
-            _inputSystem.Minotaur.Position.performed -= OnPositionMove;
-            _inputSystem.Minotaur.RotateClockwise.performed -= OnRotateClockwisePerformed;
-            _inputSystem.Minotaur.RotateCounterClockwise.performed -= OnRotateAntiClockwisePerformed;
+            var input = _inputSystem.ConnectAcross;
+            
+            input.Position.performed -= OnPositionMove;
+            input.RotateClockwise.performed -= OnRotateClockwisePerformed;
+            input.RotateCounterClockwise.performed -= OnRotateAntiClockwisePerformed;
         }
 
         public void Awake() => SetInputSystem(GameManager.Instance.InputSystem);
 
-        protected override void DisableActions() => _inputSystem.Minotaur.Disable();
+        protected override void DisableActions() => _inputSystem.ConnectAcross.Disable();
 
-        protected override void EnableActions() => _inputSystem.Minotaur.Enable();
+        protected override void EnableActions() => _inputSystem.ConnectAcross.Enable();
 
         private void OnPositionMove(InputAction.CallbackContext context) => _position = context.ReadValue<Vector2>();
         

@@ -12,7 +12,7 @@ namespace MobileGameProject.ConnectAcross
         Purple = 5
     }
 
-    public class MazeGrid
+    public class Grid
     {
         private int _columns = 10;
         public int Columns => _columns;

@@ -2,7 +2,7 @@
 
 namespace MobileGameProject.ConnectAcross
 {
-    public class MazeGridView : MonoBehaviour
+    public class GridView : MonoBehaviour
     {
         [Header("Scene Reference")] [SerializeField]
         private Camera _camera;
@@ -29,7 +29,7 @@ namespace MobileGameProject.ConnectAcross
         [SerializeField] private Color _yellow = Color.yellow;
         [SerializeField] private Color _purple = new Color(0.6f, 0.2f, 0.8f);
 
-        private MazeGrid _mazeGrid;
+        private Grid _grid;
         private float _cellSize;
         private Vector2 _pivot;
         private SpriteRenderer[,] _renderers;
@@ -39,8 +39,8 @@ namespace MobileGameProject.ConnectAcross
         private void Awake()
         {
             _columns = Mathf.FloorToInt(_rows * _camera.aspect);
-            _mazeGrid = new MazeGrid();
-            _mazeGrid.CreateGrid(_columns, _rows);
+            _grid = new Grid();
+            _grid.CreateGrid(_columns, _rows);
 
             ClearGrid();
             CalculateRenderLayout();
@@ -109,24 +109,24 @@ namespace MobileGameProject.ConnectAcross
                 if (localX >= 0 && localX < gridBlock.Columns &&
                     localY >= 0 && localY < gridBlock.Rows)
                 {
-                    MazeBlockColor pieceColor = gridBlock[localX, localY];
-                    if (pieceColor != MazeBlockColor.Empty)
+                    BlockColor pieceColor = gridBlock[localX, localY];
+                    if (pieceColor != BlockColor.Empty)
                         return ColorFromEnum(pieceColor);
                 }
             }
 
-            return ColorFromEnum(_mazeGrid[x, y]);
+            return ColorFromEnum(_grid[x, y]);
         }
 
-        private Color ColorFromEnum(MazeBlockColor color)
+        private Color ColorFromEnum(BlockColor color)
         {
             switch (color)
             {
-                case MazeBlockColor.Red:    return _red;
-                case MazeBlockColor.Green:  return _green;
-                case MazeBlockColor.Blue:   return _blue;
-                case MazeBlockColor.Yellow: return _yellow;
-                case MazeBlockColor.Purple: return _purple;
+                case BlockColor.Red:    return _red;
+                case BlockColor.Green:  return _green;
+                case BlockColor.Blue:   return _blue;
+                case BlockColor.Yellow: return _yellow;
+                case BlockColor.Purple: return _purple;
                 default:                    return _emptyColor;
             }
         }
@@ -153,16 +153,16 @@ namespace MobileGameProject.ConnectAcross
             {
                 for (int y = 0; y < gridBlock.Rows; y++)
                 {
-                    if (gridBlock[x, y] == MazeBlockColor.Empty)
+                    if (gridBlock[x, y] == BlockColor.Empty)
                         continue;
 
                     int gridX = gridBlock.x + x;
                     int gridY = gridBlock.y + y - 1;
 
-                    if (gridY >= _mazeGrid.Rows)
+                    if (gridY >= _grid.Rows)
                         continue;
                     
-                    if (gridY < 0 || gridX < 0 || gridX >= _mazeGrid.Columns || _mazeGrid[gridX, gridY] != MazeBlockColor.Empty)
+                    if (gridY < 0 || gridX < 0 || gridX >= _grid.Columns || _grid[gridX, gridY] != BlockColor.Empty)
                         return true;
                 }
             }
@@ -203,17 +203,17 @@ namespace MobileGameProject.ConnectAcross
             {
                 for (int y = 0; y < gridBlock.Rows; y++)
                 {
-                    MazeBlockColor color = gridBlock[x, y];
-                    if (color == MazeBlockColor.Empty)
+                    BlockColor color = gridBlock[x, y];
+                    if (color == BlockColor.Empty)
                         continue;
 
                     int gridX = testX + x;
                     int gridY = testY + y;
                     
-                    if (gridY >= _mazeGrid.Rows)
+                    if (gridY >= _grid.Rows)
                         continue;
                     
-                    if (gridY < 0 || gridX < 0 || gridX >= _mazeGrid.Columns || _mazeGrid[gridX, gridY] != MazeBlockColor.Empty)
+                    if (gridY < 0 || gridX < 0 || gridX >= _grid.Columns || _grid[gridX, gridY] != BlockColor.Empty)
                     {
                         canPlace = false;
                         break;
@@ -247,17 +247,17 @@ namespace MobileGameProject.ConnectAcross
             {
                 for (int localY = 0; localY < gridBlock.Rows; localY++)
                 {
-                    MazeBlockColor color = gridBlock[localX, localY];
-                    if (color == MazeBlockColor.Empty)
+                    BlockColor color = gridBlock[localX, localY];
+                    if (color == BlockColor.Empty)
                         continue;
 
                     int gridX = gridBlock.x + localX;
                     int gridY = gridBlock.y + localY;
 
-                    if (gridY >= 0 && gridY < _mazeGrid.Rows &&
-                        gridX >= 0 && gridX < _mazeGrid.Columns)
+                    if (gridY >= 0 && gridY < _grid.Rows &&
+                        gridX >= 0 && gridX < _grid.Columns)
                     {
-                        _mazeGrid[gridX, gridY] = color;
+                        _grid[gridX, gridY] = color;
                     }
                 }
             }
@@ -266,7 +266,7 @@ namespace MobileGameProject.ConnectAcross
         public bool HasAFullLine()
         {
             for (int y = 0; y < _rows; y++)
-                if (_mazeGrid.IsRowFull(y))
+                if (_grid.IsRowFull(y))
                     return true;
 
             return false;

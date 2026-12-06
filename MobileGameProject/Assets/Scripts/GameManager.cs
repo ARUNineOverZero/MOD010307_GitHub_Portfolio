@@ -34,7 +34,6 @@ namespace MobileGameProject
         [SerializeField] private Camera _camera;
         public Camera MainCamera => _camera;
 
-
         public void Awake()
         {
             if(!CreateGameManager(this))

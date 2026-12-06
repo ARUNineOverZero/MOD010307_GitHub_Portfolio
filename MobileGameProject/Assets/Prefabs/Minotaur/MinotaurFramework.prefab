@@ -284,7 +284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Minotaur.MinotaurGame
   _mainCamera: {fileID: 1538469595588861298}
   _orientation: 1
-  _mazeGridView: {fileID: 7861764384824758804}
+  gridView: {fileID: 7861764384824758804}
   _inputHandler: {fileID: 1827739710344603889}
   _speed: 3
   _speedMultiplier: 0.01

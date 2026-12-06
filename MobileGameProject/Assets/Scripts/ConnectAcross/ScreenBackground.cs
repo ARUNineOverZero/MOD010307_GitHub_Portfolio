@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace MobileGameProject.Minotaur
+namespace MobileGameProject.ConnectAcross
 {
     public class ScreenBackground : MonoBehaviour
     {
