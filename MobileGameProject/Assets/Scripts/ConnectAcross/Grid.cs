@@ -1,4 +1,6 @@
-﻿namespace MobileGameProject.ConnectAcross
+﻿using Unity.Profiling;
+
+namespace MobileGameProject.ConnectAcross
 {
     public enum BlockColor
     {
@@ -20,6 +22,8 @@
 
         private BlockColor[,] _grid;
 
+        private static readonly ProfilerMarker createGridMarker = new ProfilerMarker("ConnectAcross.Grid.CreateGrid");
+
         public BlockColor this[int column, int row]
         {
             get => _grid[column, row];
@@ -28,13 +32,16 @@
 
         public void CreateGrid(int columnCount, int rowCount)
         {
-            _columns = columnCount;
-            _rows = rowCount;
+            using (createGridMarker.Auto())
+            {
+                _columns = columnCount;
+                _rows = rowCount;
 
-            _grid = new BlockColor[_columns, _rows];
-            for (int i = 0; i < _columns; i++)
-            for (int j = 0; j < _rows; j++)
-                _grid[i, j] = BlockColor.Empty;
+                _grid = new BlockColor[_columns, _rows];
+                for (int i = 0; i < _columns; i++)
+                for (int j = 0; j < _rows; j++)
+                    _grid[i, j] = BlockColor.Empty;
+            }
         }
         
         

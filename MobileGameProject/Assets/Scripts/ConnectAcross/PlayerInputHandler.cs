@@ -1,4 +1,5 @@
 ﻿using MobileGameProject.MGPInputSystem;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -26,6 +27,10 @@ namespace MobileGameProject.ConnectAcross
         private bool _calibrated;
         private Vector3 _gravityBias;
 
+        private static readonly ProfilerMarker updateMarker = new ProfilerMarker("ConnectAcross.PlayerInputHandler.Update");
+        private static readonly ProfilerMarker updateTouchMarker = new ProfilerMarker("ConnectAcross.PlayerInputHandler.UpdateTouch");
+        private static readonly ProfilerMarker updateAccelerometerMarker = new ProfilerMarker("ConnectAcross.PlayerInputHandler.UpdateAccelerometer");
+
 
         protected override void RegisterActions()
         {
@@ -47,40 +52,46 @@ namespace MobileGameProject.ConnectAcross
 
         private void Update()
         {
-            ReadOnlyArray<Touch> touches = Touch.activeTouches;
+            using (updateMarker.Auto())
+            {
+                ReadOnlyArray<Touch> touches = Touch.activeTouches;
 
-            UpdateTouch(touches);
-            UpdateCalibration(touches);
-            UpdateAccelerometer();
+                UpdateTouch(touches);
+                UpdateCalibration(touches);
+                UpdateAccelerometer();
+            }
         }
 
         private void UpdateTouch(ReadOnlyArray<Touch> touches)
         {
-            if (touches.Count == 0)
+            using (updateTouchMarker.Auto())
             {
-                _hasPrimary = false;
-                _primaryTouchId = -1;
-                return;
-            }
-
-            var primary = touches[0];
-            if (!_hasPrimary || primary.touchId != _primaryTouchId)
-            {
-                _primaryTouchId = primary.touchId;
-                _hasPrimary = true;
-                _calibrated = false;
-            }
-
-            _position = primary.screenPosition;
-            if (touches.Count >= 2)
-            {
-                var secondary = touches[1];
-                if (secondary.phase == UnityEngine.InputSystem.TouchPhase.Began)
+                if (touches.Count == 0)
                 {
-                    if (secondary.screenPosition.x < _position.x)
-                        OnRotateCounterClockwise?.Invoke();
-                    else
-                        OnRotateClockwise?.Invoke();
+                    _hasPrimary = false;
+                    _primaryTouchId = -1;
+                    return;
+                }
+
+                var primary = touches[0];
+                if (!_hasPrimary || primary.touchId != _primaryTouchId)
+                {
+                    _primaryTouchId = primary.touchId;
+                    _hasPrimary = true;
+                    _calibrated = false;
+                }
+
+                _position = primary.screenPosition;
+                if (touches.Count >= 2)
+                {
+                    var secondary = touches[1];
+                    if (secondary.phase == UnityEngine.InputSystem.TouchPhase.Began)
+                    {
+                        if (secondary.screenPosition.x < _position.x)
+                            OnRotateCounterClockwise?.Invoke();
+                        else
+                            OnRotateClockwise?.Invoke();
+                    }
                 }
             }
         }
@@ -96,27 +107,30 @@ namespace MobileGameProject.ConnectAcross
 
         private void UpdateAccelerometer()
         {
-            if (!_inputSystem.ConnectAcross.Accelerometer.enabled || !_calibrated)
-                return;
-
-            Vector3 acc = _inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>() - _gravityBias;
-            Vector3 delta = acc - _previousAccel;
-
-            if (Time.time > _lastJerkTime + _jerkCooldown)
+            using (updateAccelerometerMarker.Auto())
             {
-                if (delta.x > _jerkThreshold)
-                {
-                    OnRotateClockwise?.Invoke();
-                    _lastJerkTime = Time.time;
-                }
-                else if (delta.x < -_jerkThreshold)
-                {
-                    OnRotateCounterClockwise?.Invoke();
-                    _lastJerkTime = Time.time;
-                }
-            }
+                if (!_inputSystem.ConnectAcross.Accelerometer.enabled || !_calibrated)
+                    return;
 
-            _previousAccel = acc;
+                Vector3 acc = _inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>() - _gravityBias;
+                Vector3 delta = acc - _previousAccel;
+
+                if (Time.time > _lastJerkTime + _jerkCooldown)
+                {
+                    if (delta.x > _jerkThreshold)
+                    {
+                        OnRotateClockwise?.Invoke();
+                        _lastJerkTime = Time.time;
+                    }
+                    else if (delta.x < -_jerkThreshold)
+                    {
+                        OnRotateCounterClockwise?.Invoke();
+                        _lastJerkTime = Time.time;
+                    }
+                }
+
+                _previousAccel = acc;
+            }
         }
 
         public void Awake()

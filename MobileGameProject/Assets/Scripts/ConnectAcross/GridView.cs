@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Unity.Profiling;
 using UnityEngine;
 
 namespace MobileGameProject.ConnectAcross
@@ -37,15 +38,31 @@ namespace MobileGameProject.ConnectAcross
 
         public AFallingBlock fallingBlock;
 
+        private static readonly ProfilerMarker awakeMarker = new ProfilerMarker("ConnectAcross.GridView.Awake");
+        private static readonly ProfilerMarker createCellSpritesMarker = new ProfilerMarker("ConnectAcross.GridView.CreateCellSprites");
+        private static readonly ProfilerMarker refreshCellColorMarker = new ProfilerMarker("ConnectAcross.GridView.RefreshCellColor");
+        private static readonly ProfilerMarker hasBlockBelowMarker = new ProfilerMarker("ConnectAcross.GridView.HasBlockBelow");
+        private static readonly ProfilerMarker getClosestValidXMarker = new ProfilerMarker("ConnectAcross.GridView.GetClosestValidX");
+        private static readonly ProfilerMarker canRotateMarker = new ProfilerMarker("ConnectAcross.GridView.CanRotate");
+        private static readonly ProfilerMarker printBlockMarker = new ProfilerMarker("ConnectAcross.GridView.PrintBlock");
+        private static readonly ProfilerMarker destroyBlocksBelowMarker = new ProfilerMarker("ConnectAcross.GridView.DestroyBlocksBelow");
+        private static readonly ProfilerMarker floodFillClearMarker = new ProfilerMarker("ConnectAcross.GridView.FloodFillClear");
+        private static readonly ProfilerMarker applyGroupGravityMarker = new ProfilerMarker("ConnectAcross.GridView.ApplyGroupGravity");
+        private static readonly ProfilerMarker getMaxDropDistanceMarker = new ProfilerMarker("ConnectAcross.GridView.GetMaxDropDistance");
+        private static readonly ProfilerMarker clearFullLinesMarker = new ProfilerMarker("ConnectAcross.GridView.ClearFullLines");
+
         private void Awake()
         {
-            _columns = Mathf.FloorToInt(_rows * _camera.aspect);
-            _grid = new Grid();
-            _grid.CreateGrid(_columns, _rows);
+            using (awakeMarker.Auto())
+            {
+                _columns = Mathf.FloorToInt(_rows * _camera.aspect);
+                _grid = new Grid();
+                _grid.CreateGrid(_columns, _rows);
 
-            ClearGrid();
-            CalculateRenderLayout();
-            CreateCellSprites();
+                ClearGrid();
+                CalculateRenderLayout();
+                CreateCellSprites();
+            }
         }
 
         private void Update() => RefreshCellColor();
@@ -72,32 +89,38 @@ namespace MobileGameProject.ConnectAcross
 
         private void CreateCellSprites()
         {
-            _renderers = new SpriteRenderer[_columns, _rows];
-            float visualSize = _cellSize - _cellGap;
-
-            for (int x = 0; x < _columns; x++)
+            using (createCellSpritesMarker.Auto())
             {
-                for (int y = 0; y < _rows; y++)
+                _renderers = new SpriteRenderer[_columns, _rows];
+                float visualSize = _cellSize - _cellGap;
+
+                for (int x = 0; x < _columns; x++)
                 {
-                    GameObject cellObj = new GameObject($"Cell_{x}_{y}");
-                    cellObj.transform.SetParent(_blockRoot, false);
-                    cellObj.transform.localPosition = new Vector3((x + 0.5f) * _cellSize, (y + 0.5f) * _cellSize, 0f);
-                    cellObj.transform.localScale = Vector3.one * visualSize;
+                    for (int y = 0; y < _rows; y++)
+                    {
+                        GameObject cellObj = new GameObject($"Cell_{x}_{y}");
+                        cellObj.transform.SetParent(_blockRoot, false);
+                        cellObj.transform.localPosition = new Vector3((x + 0.5f) * _cellSize, (y + 0.5f) * _cellSize, 0f);
+                        cellObj.transform.localScale = Vector3.one * visualSize;
 
-                    SpriteRenderer sr = cellObj.AddComponent<SpriteRenderer>();
-                    sr.sortingOrder = _sortingOrder;
-                    sr.sprite = _sprite;
+                        SpriteRenderer sr = cellObj.AddComponent<SpriteRenderer>();
+                        sr.sortingOrder = _sortingOrder;
+                        sr.sprite = _sprite;
 
-                    _renderers[x, y] = sr;
+                        _renderers[x, y] = sr;
+                    }
                 }
             }
         }
 
         private void RefreshCellColor()
         {
-            for (int x = 0; x < _columns; x++)
-            for (int y = 0; y < _rows; y++)
-                _renderers[x, y].color = CellToColor(x, y);
+            using (refreshCellColorMarker.Auto())
+            {
+                for (int x = 0; x < _columns; x++)
+                for (int y = 0; y < _rows; y++)
+                    _renderers[x, y].color = CellToColor(x, y);
+            }
         }
 
         private Color CellToColor(int x, int y)
@@ -147,48 +170,54 @@ namespace MobileGameProject.ConnectAcross
 
         public bool HasBlockBelow()
         {
-            if (fallingBlock == null)
-                return false;
-
-            for (int x = 0; x < fallingBlock.Columns; x++)
+            using (hasBlockBelowMarker.Auto())
             {
-                for (int y = 0; y < fallingBlock.Rows; y++)
+                if (fallingBlock == null)
+                    return false;
+
+                for (int x = 0; x < fallingBlock.Columns; x++)
                 {
-                    if (fallingBlock[x, y] == BlockColor.Empty)
-                        continue;
+                    for (int y = 0; y < fallingBlock.Rows; y++)
+                    {
+                        if (fallingBlock[x, y] == BlockColor.Empty)
+                            continue;
 
-                    int gridX = fallingBlock.x + x;
-                    int gridY = fallingBlock.y + y - 1;
+                        int gridX = fallingBlock.x + x;
+                        int gridY = fallingBlock.y + y - 1;
 
-                    if (gridY >= _grid.Rows)
-                        continue;
+                        if (gridY >= _grid.Rows)
+                            continue;
 
-                    if (gridY < 0 || gridX < 0 || gridX >= _grid.Columns || _grid[gridX, gridY] != BlockColor.Empty)
-                        return true;
+                        if (gridY < 0 || gridX < 0 || gridX >= _grid.Columns || _grid[gridX, gridY] != BlockColor.Empty)
+                            return true;
+                    }
                 }
-            }
 
-            return false;
+                return false;
+            }
         }
 
         public int GetClosestValidX(int desiredX)
         {
-            int currentX = fallingBlock.x;
-            if (desiredX == currentX)
-                return currentX;
-
-            int step = desiredX > currentX ? 1 : -1;
-            int bestX = currentX;
-
-            for (int x = currentX + step; x != desiredX + step; x += step)
+            using (getClosestValidXMarker.Auto())
             {
-                if (!CanBePlacedAt(x, fallingBlock.y))
-                    break;
+                int currentX = fallingBlock.x;
+                if (desiredX == currentX)
+                    return currentX;
 
-                bestX = x;
+                int step = desiredX > currentX ? 1 : -1;
+                int bestX = currentX;
+
+                for (int x = currentX + step; x != desiredX + step; x += step)
+                {
+                    if (!CanBePlacedAt(x, fallingBlock.y))
+                        break;
+
+                    bestX = x;
+                }
+
+                return bestX;
             }
-
-            return bestX;
         }
 
         private bool CanBePlacedAt(int testX, int testY)
@@ -232,33 +261,39 @@ namespace MobileGameProject.ConnectAcross
 
         public bool CanRotate(bool clockwise)
         {
-            Orientation original = fallingBlock.Orientation;
-            int dir = clockwise ? 1 : -1;
-            fallingBlock.SetOrientation((Orientation) (((int) original + dir + 4) % 4));
+            using (canRotateMarker.Auto())
+            {
+                Orientation original = fallingBlock.Orientation;
+                int dir = clockwise ? 1 : -1;
+                fallingBlock.SetOrientation((Orientation) (((int) original + dir + 4) % 4));
 
-            bool canRotate = CanBePlacedAt(fallingBlock.x, fallingBlock.y);
+                bool canRotate = CanBePlacedAt(fallingBlock.x, fallingBlock.y);
 
-            fallingBlock.SetOrientation(original);
-            return canRotate;
+                fallingBlock.SetOrientation(original);
+                return canRotate;
+            }
         }
 
         public void PrintBlock()
         {
-            for (int localX = 0; localX < fallingBlock.Columns; localX++)
+            using (printBlockMarker.Auto())
             {
-                for (int localY = 0; localY < fallingBlock.Rows; localY++)
+                for (int localX = 0; localX < fallingBlock.Columns; localX++)
                 {
-                    BlockColor color = fallingBlock[localX, localY];
-                    if (color == BlockColor.Empty)
-                        continue;
-
-                    int gridX = fallingBlock.x + localX;
-                    int gridY = fallingBlock.y + localY;
-
-                    if (gridY >= 0 && gridY < _grid.Rows &&
-                        gridX >= 0 && gridX < _grid.Columns)
+                    for (int localY = 0; localY < fallingBlock.Rows; localY++)
                     {
-                        _grid[gridX, gridY] = color;
+                        BlockColor color = fallingBlock[localX, localY];
+                        if (color == BlockColor.Empty)
+                            continue;
+
+                        int gridX = fallingBlock.x + localX;
+                        int gridY = fallingBlock.y + localY;
+
+                        if (gridY >= 0 && gridY < _grid.Rows &&
+                            gridX >= 0 && gridX < _grid.Columns)
+                        {
+                            _grid[gridX, gridY] = color;
+                        }
                     }
                 }
             }
@@ -275,38 +310,44 @@ namespace MobileGameProject.ConnectAcross
 
         public void DestroyBlocksBelow()
         {
-            if (fallingBlock == null)
-                return;
-
-            var destroy = new List<(int x, int y)>();
-
-            for (int x = 0; x < fallingBlock.Columns; x++)
+            using (destroyBlocksBelowMarker.Auto())
             {
-                for (int y = 0; y < fallingBlock.Rows; y++)
+                if (fallingBlock == null)
+                    return;
+
+                var destroy = new List<(int x, int y)>();
+
+                for (int x = 0; x < fallingBlock.Columns; x++)
                 {
-                    if (fallingBlock[x, y] == BlockColor.Empty)
-                        continue;
+                    for (int y = 0; y < fallingBlock.Rows; y++)
+                    {
+                        if (fallingBlock[x, y] == BlockColor.Empty)
+                            continue;
 
-                    int gridX = fallingBlock.x + x;
-                    int gridY = fallingBlock.y + y - 1;
+                        int gridX = fallingBlock.x + x;
+                        int gridY = fallingBlock.y + y - 1;
 
-                    if (gridY < 0 || gridY >= _grid.Rows || gridX < 0 || gridX >= _grid.Columns)
-                        continue;
+                        if (gridY < 0 || gridY >= _grid.Rows || gridX < 0 || gridX >= _grid.Columns)
+                            continue;
 
-                    if (_grid[gridX, gridY] != BlockColor.Empty)
-                        destroy.Add((gridX, gridY));
+                        if (_grid[gridX, gridY] != BlockColor.Empty)
+                            destroy.Add((gridX, gridY));
+                    }
                 }
+
+                using (floodFillClearMarker.Auto())
+                {
+                    foreach (var (x, y) in destroy)
+                    {
+                        if (_grid[x, y] == BlockColor.Empty)
+                            continue;
+
+                        FloodFillClear(x, y, _grid[x, y]);
+                    }
+                }
+
+                ApplyGroupGravity();
             }
-
-            foreach (var (x, y) in destroy)
-            {
-                if (_grid[x, y] == BlockColor.Empty)
-                    continue;
-
-                FloodFillClear(x, y, _grid[x, y]);
-            }
-
-            ApplyGroupGravity();
         }
 
         private void FloodFillClear(int x, int y, BlockColor color)
@@ -323,30 +364,33 @@ namespace MobileGameProject.ConnectAcross
 
         private void ApplyGroupGravity()
         {
-            bool moved;
-            do
+            using (applyGroupGravityMarker.Auto())
             {
-                moved = false;
-                var visited = new bool[_grid.Columns, _grid.Rows];
-
-                for (int y = 0; y < _grid.Rows; y++)
+                bool moved;
+                do
                 {
-                    for (int x = 0; x < _grid.Columns; x++)
-                    {
-                        if (visited[x, y] || _grid[x, y] == BlockColor.Empty)
-                            continue;
-                        var group = new List<(int x, int y)>();
-                        CollectGroup(x, y, _grid[x, y], group, visited);
+                    moved = false;
+                    var visited = new bool[_grid.Columns, _grid.Rows];
 
-                        int drop = GetMaxDropDistance(group);
-                        if (drop > 0)
+                    for (int y = 0; y < _grid.Rows; y++)
+                    {
+                        for (int x = 0; x < _grid.Columns; x++)
                         {
-                            MoveGroupDown(group, drop);
-                            moved = true;
+                            if (visited[x, y] || _grid[x, y] == BlockColor.Empty)
+                                continue;
+                            var group = new List<(int x, int y)>();
+                            CollectGroup(x, y, _grid[x, y], group, visited);
+
+                            int drop = GetMaxDropDistance(group);
+                            if (drop > 0)
+                            {
+                                MoveGroupDown(group, drop);
+                                moved = true;
+                            }
                         }
                     }
-                }
-            } while (moved);
+                } while (moved);
+            }
         }
 
         private void CollectGroup(int x, int y, BlockColor color,
@@ -366,38 +410,41 @@ namespace MobileGameProject.ConnectAcross
 
         private int GetMaxDropDistance(List<(int x, int y)> group)
         {
-            if (group.Count == 0) return 0;
-
-            var groupSet = new HashSet<(int, int)>(group);
-            var lowestInColumn = new Dictionary<int, int>();
-            foreach (var (x, y) in group)
-                if (!lowestInColumn.ContainsKey(x) || y < lowestInColumn[x])
-                    lowestInColumn[x] = y;
-
-            int maxDrop = int.MaxValue;
-
-            foreach (var kv in lowestInColumn)
+            using (getMaxDropDistanceMarker.Auto())
             {
-                int col = kv.Key;
-                int lowestY = kv.Value;
-                int drop = 0;
+                if (group.Count == 0) return 0;
 
-                for (int checkY = lowestY - 1; checkY >= 0; checkY--)
+                var groupSet = new HashSet<(int, int)>(group);
+                var lowestInColumn = new Dictionary<int, int>();
+                foreach (var (x, y) in group)
+                    if (!lowestInColumn.ContainsKey(x) || y < lowestInColumn[x])
+                        lowestInColumn[x] = y;
+
+                int maxDrop = int.MaxValue;
+
+                foreach (var kv in lowestInColumn)
                 {
-                    if (groupSet.Contains((col, checkY)))
-                        continue;
+                    int col = kv.Key;
+                    int lowestY = kv.Value;
+                    int drop = 0;
 
-                    if (_grid[col, checkY] != BlockColor.Empty)
-                        break;
+                    for (int checkY = lowestY - 1; checkY >= 0; checkY--)
+                    {
+                        if (groupSet.Contains((col, checkY)))
+                            continue;
 
-                    drop++;
+                        if (_grid[col, checkY] != BlockColor.Empty)
+                            break;
+
+                        drop++;
+                    }
+
+                    if (drop < maxDrop)
+                        maxDrop = drop;
                 }
 
-                if (drop < maxDrop)
-                    maxDrop = drop;
+                return maxDrop == int.MaxValue ? 0 : maxDrop;
             }
-
-            return maxDrop == int.MaxValue ? 0 : maxDrop;
         }
 
         private void MoveGroupDown(List<(int x, int y)> group, int drop)
@@ -415,24 +462,27 @@ namespace MobileGameProject.ConnectAcross
 
         public int ClearFullLines()
         {
-            int theReturn = 0;
-            for (int y = 0; y < _rows; y++)
+            using (clearFullLinesMarker.Auto())
             {
-                if (!_grid.IsRowFull(y))
-                    continue;
+                int theReturn = 0;
+                for (int y = 0; y < _rows; y++)
+                {
+                    if (!_grid.IsRowFull(y))
+                        continue;
 
-                for (int downY = y; downY < _rows - 1; downY++)
-                for (int x = 0; x < _columns; x++)
-                    _grid[x, downY] = _grid[x, downY + 1];
+                    for (int downY = y; downY < _rows - 1; downY++)
+                    for (int x = 0; x < _columns; x++)
+                        _grid[x, downY] = _grid[x, downY + 1];
 
-                for (int x = 0; x < _columns; x++)
-                    _grid[x, _rows - 1] = BlockColor.Empty;
+                    for (int x = 0; x < _columns; x++)
+                        _grid[x, _rows - 1] = BlockColor.Empty;
 
-                theReturn++;
-                y--;
+                    theReturn++;
+                    y--;
+                }
+                
+                return theReturn;
             }
-            
-            return theReturn;
         }
     }
 }
