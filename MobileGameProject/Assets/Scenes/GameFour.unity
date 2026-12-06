@@ -175,6 +175,14 @@ PrefabInstance:
       propertyPath: _speed
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 8228088136884869997, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      propertyPath: _maxSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8228088136884869997, guid: 3f66d763acbe15d42991fa43bf027d44, type: 3}
+      propertyPath: _speedMultiplier
+      value: 0.005
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -96,8 +96,8 @@ namespace MobileGameProject.ConnectAcross
         private void RefreshCellColor()
         {
             for (int x = 0; x < _columns; x++)
-                for (int y = 0; y < _rows; y++)
-                    _renderers[x, y].color = CellToColor(x, y);
+            for (int y = 0; y < _rows; y++)
+                _renderers[x, y].color = CellToColor(x, y);
         }
 
         private Color CellToColor(int x, int y)
@@ -123,12 +123,12 @@ namespace MobileGameProject.ConnectAcross
         {
             switch (color)
             {
-                case BlockColor.Red:    return _red;
-                case BlockColor.Green:  return _green;
-                case BlockColor.Blue:   return _blue;
+                case BlockColor.Red: return _red;
+                case BlockColor.Green: return _green;
+                case BlockColor.Blue: return _blue;
                 case BlockColor.Yellow: return _yellow;
                 case BlockColor.Purple: return _purple;
-                default:                    return _emptyColor;
+                default: return _emptyColor;
             }
         }
 
@@ -144,7 +144,7 @@ namespace MobileGameProject.ConnectAcross
             int column = Mathf.RoundToInt(localX / _cellSize);
             return column;
         }
-        
+
         public bool HasBlockBelow()
         {
             if (fallingBlock == null)
@@ -162,7 +162,7 @@ namespace MobileGameProject.ConnectAcross
 
                     if (gridY >= _grid.Rows)
                         continue;
-                    
+
                     if (gridY < 0 || gridX < 0 || gridX >= _grid.Columns || _grid[gridX, gridY] != BlockColor.Empty)
                         return true;
                 }
@@ -170,7 +170,7 @@ namespace MobileGameProject.ConnectAcross
 
             return false;
         }
-        
+
         public int GetClosestValidX(int desiredX)
         {
             int currentX = fallingBlock.x;
@@ -190,7 +190,7 @@ namespace MobileGameProject.ConnectAcross
 
             return bestX;
         }
-        
+
         private bool CanBePlacedAt(int testX, int testY)
         {
             int originalX = fallingBlock.x;
@@ -210,10 +210,10 @@ namespace MobileGameProject.ConnectAcross
 
                     int gridX = testX + x;
                     int gridY = testY + y;
-                    
+
                     if (gridY >= _grid.Rows)
                         continue;
-                    
+
                     if (gridY < 0 || gridX < 0 || gridX >= _grid.Columns || _grid[gridX, gridY] != BlockColor.Empty)
                     {
                         canPlace = false;
@@ -229,12 +229,12 @@ namespace MobileGameProject.ConnectAcross
             fallingBlock.y = originalY;
             return canPlace;
         }
-        
+
         public bool CanRotate(bool clockwise)
         {
             Orientation original = fallingBlock.Orientation;
             int dir = clockwise ? 1 : -1;
-            fallingBlock.SetOrientation((Orientation)(((int)original + dir + 4) % 4));
+            fallingBlock.SetOrientation((Orientation) (((int) original + dir + 4) % 4));
 
             bool canRotate = CanBePlacedAt(fallingBlock.x, fallingBlock.y);
 
@@ -287,7 +287,7 @@ namespace MobileGameProject.ConnectAcross
                         continue;
 
                     int gridX = fallingBlock.x + x;
-                    int gridY = fallingBlock.y + y - 1; 
+                    int gridY = fallingBlock.y + y - 1;
 
                     if (gridY < 0 || gridY >= _grid.Rows ||
                         gridX < 0 || gridX >= _grid.Columns)
@@ -297,30 +297,97 @@ namespace MobileGameProject.ConnectAcross
                         destroy.Add((gridX, gridY));
                 }
             }
-            
+
             foreach (var (x, y) in destroy)
             {
                 BlockColor color = _grid[x, y];
                 if (color == BlockColor.Empty)
-                    continue;   
+                    continue;
 
                 FloodFillClear(x, y, color);
             }
+            
+            ApplyGroupGravity();
         }
 
         private void FloodFillClear(int x, int y, BlockColor color)
         {
-            if (x < 0 || x >= _grid.Columns || y < 0 || y >= _grid.Rows)
+            if (x < 0 || x >= _grid.Columns || y < 0 || y >= _grid.Rows || _grid[x, y] != color)
                 return;
-            if (_grid[x, y] != color)
-                return;
-            
-            _grid[x, y] = BlockColor.Empty;
 
+            _grid[x, y] = BlockColor.Empty;
             FloodFillClear(x + 1, y, color);
             FloodFillClear(x - 1, y, color);
             FloodFillClear(x, y + 1, color);
             FloodFillClear(x, y - 1, color);
+        }
+
+        private void ApplyGroupGravity()
+        {
+            bool moved;
+            do
+            {
+                moved = false;
+                var visited = new bool[_grid.Columns, _grid.Rows];
+
+                for (int y = 0; y < _grid.Rows; y++)
+                {
+                    for (int x = 0; x < _grid.Columns; x++)
+                    {
+                        if (visited[x, y] || _grid[x, y] == BlockColor.Empty)
+                            continue;
+
+                        var group = new List<(int x, int y)>();
+                        CollectGroup(x, y, _grid[x, y], group, visited);
+                        if (CanGroupFall(group))
+                        {
+                            MoveGroupDown(group);
+                            moved = true;
+                        }
+                    }
+                }
+            } while (moved);
+        }
+
+        private void CollectGroup(int x, int y, BlockColor color, List<(int x, int y)> group, bool[,] visited)
+        {
+            if (x < 0 || x >= _grid.Columns || y < 0 || y >= _grid.Rows || visited[x, y] || _grid[x, y] != color)
+                return;
+
+            visited[x, y] = true;
+            group.Add((x, y));
+            CollectGroup(x + 1, y, color, group, visited);
+            CollectGroup(x - 1, y, color, group, visited);
+            CollectGroup(x, y + 1, color, group, visited);
+            CollectGroup(x, y - 1, color, group, visited);
+        }
+
+        private bool CanGroupFall(List<(int x, int y)> group)
+        {
+            foreach (var (x, y) in group)
+            {
+                int belowY = y - 1;
+                
+                if (belowY < 0)
+                    return false;
+
+                if (_grid[x, belowY] != BlockColor.Empty && !group.Contains((x, belowY)))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private void MoveGroupDown(List<(int x, int y)> group)
+        {
+            if (group.Count == 0) return;
+            BlockColor color = _grid[group[0].x, group[0].y];
+
+            foreach (var (x, y) in group)
+                _grid[x, y] = BlockColor.Empty;
+
+            foreach (var (x, y) in group)
+                _grid[x, y - 1] = color;
         }
 
         public int ClearFullLines()
@@ -332,9 +399,9 @@ namespace MobileGameProject.ConnectAcross
                     continue;
 
                 for (int downY = y; downY < _rows - 1; downY++)
-                    for (int x = 0; x < _columns; x++)
-                        _grid[x, downY] = _grid[x, downY + 1];
-                
+                for (int x = 0; x < _columns; x++)
+                    _grid[x, downY] = _grid[x, downY + 1];
+
                 for (int x = 0; x < _columns; x++)
                     _grid[x, _rows - 1] = BlockColor.Empty;
 
