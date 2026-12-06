@@ -231,13 +231,13 @@ namespace MobileGameProject.ConnectAcross
         
         public bool CanRotate(bool clockwise)
         {
-            Orientation original = FallingBlock.orientation;
+            Orientation original = FallingBlock.Orientation;
             int dir = clockwise ? 1 : -1;
-            FallingBlock.orientation = (Orientation)(((int)original + dir + 4) % 4);
+            FallingBlock.SetOrientation((Orientation)(((int)original + dir + 4) % 4));
 
             bool canRotate = CanBePlacedAt(FallingBlock.x, FallingBlock.y);
 
-            FallingBlock.orientation = original;
+            FallingBlock.SetOrientation(original);
             return canRotate;
         }
 

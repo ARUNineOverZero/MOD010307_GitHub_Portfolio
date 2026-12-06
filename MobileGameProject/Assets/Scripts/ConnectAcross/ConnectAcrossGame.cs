@@ -172,7 +172,7 @@ namespace MobileGameProject.ConnectAcross
             
             _activeBlock.x = gridView.Columns / 2 + _activeBlock.Columns / 2;
             _activeBlock.y = gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
-            _activeBlock.orientation = (Orientation)Random.Range(0, 4);
+            _activeBlock.SetOrientation((Orientation)Random.Range(0, 4));
             gridView.FallingBlock = _activeBlock;
         }
 

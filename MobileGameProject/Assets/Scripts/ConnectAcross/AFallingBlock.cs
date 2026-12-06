@@ -18,8 +18,9 @@ namespace MobileGameProject.ConnectAcross
         public int x;
         public int y;
 
-        public Orientation orientation = Orientation.North;
-
+        protected Orientation _orientation = Orientation.North;
+        public Orientation Orientation => _orientation;
+        
         public virtual BlockColor this[int column, int row]
         {
             get
@@ -64,10 +65,9 @@ namespace MobileGameProject.ConnectAcross
 
             x = Mathf.Clamp(x, minX, maxX);
         }
-
-
-        public void RotateClockwise() => orientation = (Orientation) (((int) orientation + 1) % 4);
-        public void RotateCounterClockwise() => orientation = (Orientation) (((int) orientation + 3) % 4);
+        
+        public virtual void RotateClockwise() => _orientation = (Orientation) (((int) _orientation + 1) % 4);
+        public virtual void RotateCounterClockwise() => _orientation = (Orientation) (((int) _orientation + 3) % 4);
 
         protected bool TryGetLocal(int column, int row, out int x, out int y)
         {
@@ -77,7 +77,7 @@ namespace MobileGameProject.ConnectAcross
             int columns = _shape.GetLength(0);
             int rows = _shape.GetLength(1);
 
-            switch (orientation)
+            switch (_orientation)
             {
                 case Orientation.North:
                     x = column;
@@ -101,6 +101,9 @@ namespace MobileGameProject.ConnectAcross
 
             return x >= 0 && x < columns && y >= 0 && y < rows;
         }
+        
+        public virtual void SetOrientation (Orientation orientation) => _orientation = orientation;
+        
     }
 
     public class FallingBlock : AFallingBlock
@@ -121,8 +124,28 @@ namespace MobileGameProject.ConnectAcross
     public class DestructionBlock : AFallingBlock
     {
         public override BlockColor Color => (BlockColor)Random.Range(1, 6);
-        //public override BlockColor this[int column, int row] => throw new System.NotImplementedException();
 
         public DestructionBlock(bool[,] shape) => _shape = shape;
+        
+        public override void RotateClockwise()
+        {
+            base.RotateClockwise();
+            if (Orientation == Orientation.North)
+                _orientation = Orientation.East;
+        }
+
+        public override void RotateCounterClockwise()
+        {
+            base.RotateCounterClockwise();
+            if (Orientation == Orientation.North)
+                _orientation = Orientation.West;
+        }
+
+        public override void SetOrientation(Orientation orientation)
+        {
+            base.SetOrientation(orientation);
+            if (Orientation == Orientation.North)
+                _orientation = Orientation.East;
+        }
     }
 }
