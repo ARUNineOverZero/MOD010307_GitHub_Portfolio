@@ -322,5 +322,27 @@ namespace MobileGameProject.ConnectAcross
             FloodFillClear(x, y + 1, color);
             FloodFillClear(x, y - 1, color);
         }
+
+        public int ClearFullLines()
+        {
+            int theReturn = 0;
+            for (int y = 0; y < _rows; y++)
+            {
+                if (!_grid.IsRowFull(y))
+                    continue;
+
+                for (int downY = y; downY < _rows - 1; downY++)
+                    for (int x = 0; x < _columns; x++)
+                        _grid[x, downY] = _grid[x, downY + 1];
+                
+                for (int x = 0; x < _columns; x++)
+                    _grid[x, _rows - 1] = BlockColor.Empty;
+
+                theReturn++;
+                y--;
+            }
+
+            return theReturn;
+        }
     }
 }

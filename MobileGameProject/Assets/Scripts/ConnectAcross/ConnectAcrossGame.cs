@@ -17,10 +17,15 @@ namespace MobileGameProject.ConnectAcross
         [SerializeField] private float _maxSpeed = 20;
         [SerializeField] private float _speedMultiplier = .05f;
         [SerializeField] private float _chanceForDestructiveBlock = .25f;
+        [SerializeField] private int _linesToWin = 5;
+        public int LinesToWin => _linesToWin;
 
         private FallingBlock[][] _blocks;
         private DestructionBlock[] _destructionBlocks;
         private AFallingBlock _activeBlock;
+        
+        private int _linesCleared = 0;
+        public int LinesCleared => _linesCleared;
 
         private float _currentDrop;
 
@@ -175,7 +180,10 @@ namespace MobileGameProject.ConnectAcross
                     else
                         gridView.PrintBlock();
 
-                    if (gridView.HasAFullLine())
+                    int cleared = gridView.ClearFullLines();
+                    _linesCleared += cleared;
+
+                    if (_linesCleared >= _linesToWin)
                         Win();
 
                     SetBlock();
