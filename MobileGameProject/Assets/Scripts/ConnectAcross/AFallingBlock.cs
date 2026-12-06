@@ -121,8 +121,8 @@ namespace MobileGameProject.ConnectAcross
     public class DestructionBlock : AFallingBlock
     {
         public override BlockColor Color => (BlockColor)Random.Range(1, 6);
-        public override BlockColor this[int column, int row] => throw new System.NotImplementedException();
+        //public override BlockColor this[int column, int row] => throw new System.NotImplementedException();
 
-        public DestructionBlock(bool[,] shape) => shape = shape;
+        public DestructionBlock(bool[,] shape) => _shape = shape;
     }
 }
