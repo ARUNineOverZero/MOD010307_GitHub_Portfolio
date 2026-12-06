@@ -310,6 +310,7 @@ namespace MobileGameProject.ConnectAcross
 
         public void DestroyBlocksBelow()
         {
+            Debug.Log($"!!! DestroyBlocksBelow ran on frame {Time.frameCount}");
             using (destroyBlocksBelowMarker.Auto())
             {
                 if (fallingBlock == null)
