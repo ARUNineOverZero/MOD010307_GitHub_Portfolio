@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 namespace MobileGameProject.ConnectAcross
 {
@@ -34,7 +35,7 @@ namespace MobileGameProject.ConnectAcross
         private Vector2 _pivot;
         private SpriteRenderer[,] _renderers;
 
-        public AFallingBlock FallingBlock;
+        public AFallingBlock fallingBlock;
 
         private void Awake()
         {
@@ -101,15 +102,15 @@ namespace MobileGameProject.ConnectAcross
 
         private Color CellToColor(int x, int y)
         {
-            if (FallingBlock != null)
+            if (fallingBlock != null)
             {
-                int localX = x - FallingBlock.x;
-                int localY = y - FallingBlock.y;
+                int localX = x - fallingBlock.x;
+                int localY = y - fallingBlock.y;
 
-                if (localX >= 0 && localX < FallingBlock.Columns &&
-                    localY >= 0 && localY < FallingBlock.Rows)
+                if (localX >= 0 && localX < fallingBlock.Columns &&
+                    localY >= 0 && localY < fallingBlock.Rows)
                 {
-                    BlockColor pieceColor = FallingBlock[localX, localY];
+                    BlockColor pieceColor = fallingBlock[localX, localY];
                     if (pieceColor != BlockColor.Empty)
                         return ColorFromEnum(pieceColor);
                 }
@@ -146,18 +147,18 @@ namespace MobileGameProject.ConnectAcross
         
         public bool HasBlockBelow()
         {
-            if (FallingBlock == null)
+            if (fallingBlock == null)
                 return false;
 
-            for (int x = 0; x < FallingBlock.Columns; x++)
+            for (int x = 0; x < fallingBlock.Columns; x++)
             {
-                for (int y = 0; y < FallingBlock.Rows; y++)
+                for (int y = 0; y < fallingBlock.Rows; y++)
                 {
-                    if (FallingBlock[x, y] == BlockColor.Empty)
+                    if (fallingBlock[x, y] == BlockColor.Empty)
                         continue;
 
-                    int gridX = FallingBlock.x + x;
-                    int gridY = FallingBlock.y + y - 1;
+                    int gridX = fallingBlock.x + x;
+                    int gridY = fallingBlock.y + y - 1;
 
                     if (gridY >= _grid.Rows)
                         continue;
@@ -172,7 +173,7 @@ namespace MobileGameProject.ConnectAcross
         
         public int GetClosestValidX(int desiredX)
         {
-            int currentX = FallingBlock.x;
+            int currentX = fallingBlock.x;
             if (desiredX == currentX)
                 return currentX;
 
@@ -181,7 +182,7 @@ namespace MobileGameProject.ConnectAcross
 
             for (int x = currentX + step; x != desiredX + step; x += step)
             {
-                if (!CanBePlacedAt(x, FallingBlock.y))
+                if (!CanBePlacedAt(x, fallingBlock.y))
                     break;
 
                 bestX = x;
@@ -192,18 +193,18 @@ namespace MobileGameProject.ConnectAcross
         
         private bool CanBePlacedAt(int testX, int testY)
         {
-            int originalX = FallingBlock.x;
-            int originalY = FallingBlock.y;
-            FallingBlock.x = testX;
-            FallingBlock.y = testY;
+            int originalX = fallingBlock.x;
+            int originalY = fallingBlock.y;
+            fallingBlock.x = testX;
+            fallingBlock.y = testY;
 
             bool canPlace = true;
 
-            for (int x = 0; x < FallingBlock.Columns; x++)
+            for (int x = 0; x < fallingBlock.Columns; x++)
             {
-                for (int y = 0; y < FallingBlock.Rows; y++)
+                for (int y = 0; y < fallingBlock.Rows; y++)
                 {
-                    BlockColor color = FallingBlock[x, y];
+                    BlockColor color = fallingBlock[x, y];
                     if (color == BlockColor.Empty)
                         continue;
 
@@ -224,35 +225,35 @@ namespace MobileGameProject.ConnectAcross
                     break;
             }
 
-            FallingBlock.x = originalX;
-            FallingBlock.y = originalY;
+            fallingBlock.x = originalX;
+            fallingBlock.y = originalY;
             return canPlace;
         }
         
         public bool CanRotate(bool clockwise)
         {
-            Orientation original = FallingBlock.Orientation;
+            Orientation original = fallingBlock.Orientation;
             int dir = clockwise ? 1 : -1;
-            FallingBlock.SetOrientation((Orientation)(((int)original + dir + 4) % 4));
+            fallingBlock.SetOrientation((Orientation)(((int)original + dir + 4) % 4));
 
-            bool canRotate = CanBePlacedAt(FallingBlock.x, FallingBlock.y);
+            bool canRotate = CanBePlacedAt(fallingBlock.x, fallingBlock.y);
 
-            FallingBlock.SetOrientation(original);
+            fallingBlock.SetOrientation(original);
             return canRotate;
         }
 
         public void PrintBlock()
         {
-            for (int localX = 0; localX < FallingBlock.Columns; localX++)
+            for (int localX = 0; localX < fallingBlock.Columns; localX++)
             {
-                for (int localY = 0; localY < FallingBlock.Rows; localY++)
+                for (int localY = 0; localY < fallingBlock.Rows; localY++)
                 {
-                    BlockColor color = FallingBlock[localX, localY];
+                    BlockColor color = fallingBlock[localX, localY];
                     if (color == BlockColor.Empty)
                         continue;
 
-                    int gridX = FallingBlock.x + localX;
-                    int gridY = FallingBlock.y + localY;
+                    int gridX = fallingBlock.x + localX;
+                    int gridY = fallingBlock.y + localY;
 
                     if (gridY >= 0 && gridY < _grid.Rows &&
                         gridX >= 0 && gridX < _grid.Columns)
@@ -274,27 +275,52 @@ namespace MobileGameProject.ConnectAcross
 
         public void DestroyBlocksBelow()
         {
-            if (FallingBlock == null)
+            if (fallingBlock == null)
                 return;
 
-            for (int x = 0; x < FallingBlock.Columns; x++)
+            var destroy = new List<(int x, int y)>();
+            for (int x = 0; x < fallingBlock.Columns; x++)
             {
-                for (int y = 0; y < FallingBlock.Rows; y++)
+                for (int y = 0; y < fallingBlock.Rows; y++)
                 {
-                    if (FallingBlock[x, y] == BlockColor.Empty)
+                    if (fallingBlock[x, y] == BlockColor.Empty)
                         continue;
 
-                    int gridX = FallingBlock.x + x;
-                    int gridY = FallingBlock.y + y - 1;
+                    int gridX = fallingBlock.x + x;
+                    int gridY = fallingBlock.y + y - 1; 
 
                     if (gridY < 0 || gridY >= _grid.Rows ||
                         gridX < 0 || gridX >= _grid.Columns)
                         continue;
-                    
+
                     if (_grid[gridX, gridY] != BlockColor.Empty)
-                        _grid[gridX, gridY] = BlockColor.Empty;
+                        destroy.Add((gridX, gridY));
                 }
             }
+            
+            foreach (var (x, y) in destroy)
+            {
+                BlockColor color = _grid[x, y];
+                if (color == BlockColor.Empty)
+                    continue;   
+
+                FloodFillClear(x, y, color);
+            }
+        }
+
+        private void FloodFillClear(int x, int y, BlockColor color)
+        {
+            if (x < 0 || x >= _grid.Columns || y < 0 || y >= _grid.Rows)
+                return;
+            if (_grid[x, y] != color)
+                return;
+            
+            _grid[x, y] = BlockColor.Empty;
+
+            FloodFillClear(x + 1, y, color);
+            FloodFillClear(x - 1, y, color);
+            FloodFillClear(x, y + 1, color);
+            FloodFillClear(x, y - 1, color);
         }
     }
 }

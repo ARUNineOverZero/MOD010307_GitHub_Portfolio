@@ -14,9 +14,11 @@ namespace MobileGameProject.ConnectAcross
         [SerializeField] private PlayerInputHandler _inputHandler;
 
         [Header("Settings")] [SerializeField] private float _speed = 1;
+        [Header("Settings")] [SerializeField] private float _maxSpeed = 20;
         [Header("Settings")] [SerializeField] private float _speedMultiplier = .05f;
 
-        private AFallingBlock[] _blocks;
+        private FallingBlock[] _blocks;
+        private DestructionBlock[] _destructionBlocks;
         private AFallingBlock _activeBlock;
 
         private float _currentDrop;
@@ -24,7 +26,7 @@ namespace MobileGameProject.ConnectAcross
         public override void Awake()
         {
             base.Awake();
-            _blocks = new AFallingBlock[]
+            _blocks = new FallingBlock[]
             {
                 new FallingBlock(new bool[,]
                     {
@@ -62,7 +64,9 @@ namespace MobileGameProject.ConnectAcross
                         {false, false, true, false, false},
                         {false, false, true, false, false},
                     },
-                    BlockColor.Red),
+                    BlockColor.Red)
+            };
+            _destructionBlocks = new []{
                 new DestructionBlock(new[,]
                 {
                     {true}
@@ -90,8 +94,13 @@ namespace MobileGameProject.ConnectAcross
         {
             UpdateXMovement();
             UpdateYMovement();
+            UpdateSpeed();
+        }
 
-            _speed += _speed * _speedMultiplier * Time.deltaTime;
+        private void UpdateSpeed()
+        {
+            if (_speed != 20)
+                _speed = Mathf.Min(20, _speed + ( _speed * _speedMultiplier * Time.deltaTime));
         }
 
         private void TryRotateClockwise()
@@ -181,14 +190,21 @@ namespace MobileGameProject.ConnectAcross
 
         private void SetBlock()
         {
-            _activeBlock = _blocks[Random.Range(0, _blocks.Length)];
+            _activeBlock = GetRandomBlock();
             if (_activeBlock is FallingBlock fb)
                 fb.SetColor((BlockColor) Random.Range(1, 6));
 
             _activeBlock.x = gridView.Columns / 2 + _activeBlock.Columns / 2;
             _activeBlock.y = gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
             _activeBlock.SetOrientation((Orientation) Random.Range(0, 4));
-            gridView.FallingBlock = _activeBlock;
+            gridView.fallingBlock = _activeBlock;
+        }
+
+        private AFallingBlock GetRandomBlock()
+        {
+            return Random.Range(0f, 1f) > .25f 
+                ? _blocks[Random.Range(0, _blocks.Length)]
+                : _destructionBlocks[Random.Range(0, _destructionBlocks.Length)];
         }
 
 
