@@ -6,11 +6,8 @@ namespace MobileGameProject.DragRacer
     {
         private Gear _requestedGear = Gear.Neutral;
         public Gear RequestedGear => _requestedGear;
-        
-        public void RequestGear(Gear gear)
-        {
-            _requestedGear = gear;
-        }
+
+        public void RequestGear(Gear gear) => _requestedGear = gear;
     }
     
     public enum Gear

@@ -27,7 +27,7 @@ namespace DragRacer.UI
 
         private Vector2[] _gearPositions;
         private bool _isDragging;
-        
+
         private float _currentRail;
 
         private void Awake()
@@ -41,12 +41,12 @@ namespace DragRacer.UI
         {
             _gearPositions = new Vector2[6];
 
-            _gearPositions[0] = new Vector2(-_horizontalSpacing,  _verticalSpacing);
+            _gearPositions[0] = new Vector2(-_horizontalSpacing, _verticalSpacing);
             _gearPositions[1] = new Vector2(-_horizontalSpacing, -_verticalSpacing);
-            _gearPositions[2] = new Vector2(0f,                   _verticalSpacing);
-            _gearPositions[3] = new Vector2(0f,                  -_verticalSpacing);
-            _gearPositions[4] = new Vector2( _horizontalSpacing,  _verticalSpacing);
-            _gearPositions[5] = new Vector2( _horizontalSpacing, -_verticalSpacing);
+            _gearPositions[2] = new Vector2(0f, _verticalSpacing);
+            _gearPositions[3] = new Vector2(0f, -_verticalSpacing);
+            _gearPositions[4] = new Vector2(_horizontalSpacing, _verticalSpacing);
+            _gearPositions[5] = new Vector2(_horizontalSpacing, -_verticalSpacing);
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -91,6 +91,20 @@ namespace DragRacer.UI
             }
 
             SnapToGear(_currentGear);
+            OnGearChanged?.Invoke(_currentGear);
+        }
+
+        public void ResetToNeutral(Vehicle vehicle)
+        {
+            _currentGear = Gear.Neutral;
+            SnapToGear(Gear.Neutral);
+            vehicle.TryShiftGear(Gear.Neutral);
+        }
+
+        public void SetGear(Gear gear)
+        {
+            _currentGear = gear;
+            SnapToGear(gear);
             OnGearChanged?.Invoke(_currentGear);
         }
 
@@ -140,10 +154,10 @@ namespace DragRacer.UI
         {
             if (position.magnitude <= _centerThreshold)
                 return Gear.Neutral;
-            
+
             const float gearLockDistance = 35f;
 
-            Gear best = _currentGear; 
+            Gear best = _currentGear;
             float bestDist = gearLockDistance;
 
             foreach (Gear gear in System.Enum.GetValues(typeof(Gear)))
@@ -175,24 +189,17 @@ namespace DragRacer.UI
             _stick.anchoredPosition = target;
         }
 
-        public void SetGear(Gear gear)
-        {
-            _currentGear = gear;
-            SnapToGear(gear);
-            OnGearChanged?.Invoke(_currentGear);
-        }
-
         private int GearToIndex(Gear gear)
         {
             return gear switch
             {
-                Gear.First   => 0,
-                Gear.Second  => 1,
-                Gear.Third   => 2,
-                Gear.Fourth  => 3,
-                Gear.Fifth   => 4,
+                Gear.First => 0,
+                Gear.Second => 1,
+                Gear.Third => 2,
+                Gear.Fourth => 3,
+                Gear.Fifth => 4,
                 Gear.Reverse => 5,
-                _            => -1
+                _ => -1
             };
         }
     }
