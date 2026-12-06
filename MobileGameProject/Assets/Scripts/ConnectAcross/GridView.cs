@@ -38,6 +38,10 @@ namespace MobileGameProject.ConnectAcross
 
         public AFallingBlock fallingBlock;
 
+        private readonly List<(int x, int y)> _destroyBuffer = new List<(int x, int y)>(16);
+        private readonly List<(int x, int y)> _groupBuffer = new List<(int x, int y)>(64);
+        private bool[,] _visited;
+
         private static readonly ProfilerMarker awakeMarker = new ProfilerMarker("ConnectAcross.GridView.Awake");
         private static readonly ProfilerMarker createCellSpritesMarker = new ProfilerMarker("ConnectAcross.GridView.CreateCellSprites");
         private static readonly ProfilerMarker refreshCellColorMarker = new ProfilerMarker("ConnectAcross.GridView.RefreshCellColor");
@@ -58,6 +62,8 @@ namespace MobileGameProject.ConnectAcross
                 _columns = Mathf.FloorToInt(_rows * _camera.aspect);
                 _grid = new Grid();
                 _grid.CreateGrid(_columns, _rows);
+
+                _visited = new bool[_columns, _rows];
 
                 ClearGrid();
                 CalculateRenderLayout();
@@ -265,7 +271,7 @@ namespace MobileGameProject.ConnectAcross
             {
                 Orientation original = fallingBlock.Orientation;
                 int dir = clockwise ? 1 : -1;
-                fallingBlock.SetOrientation((Orientation) (((int) original + dir + 4) % 4));
+                fallingBlock.SetOrientation((Orientation)(((int)original + dir + 4) % 4));
 
                 bool canRotate = CanBePlacedAt(fallingBlock.x, fallingBlock.y);
 
@@ -316,7 +322,7 @@ namespace MobileGameProject.ConnectAcross
                 if (fallingBlock == null)
                     return;
 
-                var destroy = new List<(int x, int y)>();
+                _destroyBuffer.Clear();
 
                 for (int x = 0; x < fallingBlock.Columns; x++)
                 {
@@ -332,14 +338,15 @@ namespace MobileGameProject.ConnectAcross
                             continue;
 
                         if (_grid[gridX, gridY] != BlockColor.Empty)
-                            destroy.Add((gridX, gridY));
+                            _destroyBuffer.Add((gridX, gridY));
                     }
                 }
 
                 using (floodFillClearMarker.Auto())
                 {
-                    foreach (var (x, y) in destroy)
+                    for (int i = 0; i < _destroyBuffer.Count; i++)
                     {
+                        var (x, y) = _destroyBuffer[i];
                         if (_grid[x, y] == BlockColor.Empty)
                             continue;
 
@@ -371,21 +378,24 @@ namespace MobileGameProject.ConnectAcross
                 do
                 {
                     moved = false;
-                    var visited = new bool[_grid.Columns, _grid.Rows];
+                    for (int y = 0; y < _grid.Rows; y++)
+                        for (int x = 0; x < _grid.Columns; x++)
+                            _visited[x, y] = false;
 
                     for (int y = 0; y < _grid.Rows; y++)
                     {
                         for (int x = 0; x < _grid.Columns; x++)
                         {
-                            if (visited[x, y] || _grid[x, y] == BlockColor.Empty)
+                            if (_visited[x, y] || _grid[x, y] == BlockColor.Empty)
                                 continue;
-                            var group = new List<(int x, int y)>();
-                            CollectGroup(x, y, _grid[x, y], group, visited);
 
-                            int drop = GetMaxDropDistance(group);
+                            _groupBuffer.Clear();
+                            CollectGroup(x, y, _grid[x, y], _groupBuffer, _visited);
+
+                            int drop = GetMaxDropDistance(_groupBuffer);
                             if (drop > 0)
                             {
-                                MoveGroupDown(group, drop);
+                                MoveGroupDown(_groupBuffer, drop);
                                 moved = true;
                             }
                         }
@@ -415,24 +425,31 @@ namespace MobileGameProject.ConnectAcross
             {
                 if (group.Count == 0) return 0;
 
-                var groupSet = new HashSet<(int, int)>(group);
-                var lowestInColumn = new Dictionary<int, int>();
-                foreach (var (x, y) in group)
-                    if (!lowestInColumn.ContainsKey(x) || y < lowestInColumn[x])
-                        lowestInColumn[x] = y;
-
                 int maxDrop = int.MaxValue;
 
-                foreach (var kv in lowestInColumn)
+                for (int i = 0; i < group.Count; i++)
                 {
-                    int col = kv.Key;
-                    int lowestY = kv.Value;
-                    int drop = 0;
+                    int col = group[i].x;
+                    int lowestY = group[i].y;
 
+                    for (int j = 0; j < group.Count; j++)
+                        if (group[j].x == col && group[j].y < lowestY)
+                            lowestY = group[j].y;
+                    
+
+                    int drop = 0;
                     for (int checkY = lowestY - 1; checkY >= 0; checkY--)
                     {
-                        if (groupSet.Contains((col, checkY)))
-                            continue;
+                        bool isOwn = false;
+                        for (int j = 0; j < group.Count; j++)
+                        {
+                            if (group[j].x == col && group[j].y == checkY)
+                            {
+                                isOwn = true;
+                                break;
+                            }
+                        }
+                        if (isOwn) continue;
 
                         if (_grid[col, checkY] != BlockColor.Empty)
                             break;
@@ -454,11 +471,11 @@ namespace MobileGameProject.ConnectAcross
 
             BlockColor color = _grid[group[0].x, group[0].y];
 
-            foreach (var (x, y) in group)
-                _grid[x, y] = BlockColor.Empty;
+            for (int i = 0; i < group.Count; i++)
+                _grid[group[i].x, group[i].y] = BlockColor.Empty;
 
-            foreach (var (x, y) in group)
-                _grid[x, y - drop] = color;
+            for (int i = 0; i < group.Count; i++)
+                _grid[group[i].x, group[i].y - drop] = color;
         }
 
         public int ClearFullLines()
@@ -481,7 +498,7 @@ namespace MobileGameProject.ConnectAcross
                     theReturn++;
                     y--;
                 }
-                
+
                 return theReturn;
             }
         }
