@@ -63,12 +63,26 @@ namespace MobileGameProject.ConnectAcross
                         {false, false, true, false, false},
                     },
                     BlockColor.Red),
-                new DestructionBlock(new [,] {{true}})
+                new DestructionBlock(new[,]
+                {
+                    {true}
+                }),
+                new DestructionBlock(new[,]
+                {
+                    {true,true},
+                    {true,true}
+                }),
+                new DestructionBlock(new[,]
+                {
+                    {false,true, false},
+                    {false,true, false},
+                    {false,true, false}
+                })
             };
-            
+
             _inputHandler.OnRotateClockwise.AddListener(TryRotateClockwise);
             _inputHandler.OnRotateCounterClockwise.AddListener(TryRotateCounterClockwise);
-            
+
             SetBlock();
         }
 
@@ -77,7 +91,7 @@ namespace MobileGameProject.ConnectAcross
             UpdateXMovement();
             UpdateYMovement();
 
-            _speed += _speed *_speedMultiplier * Time.deltaTime;
+            _speed += _speed * _speedMultiplier * Time.deltaTime;
         }
 
         private void TryRotateClockwise()
@@ -95,8 +109,7 @@ namespace MobileGameProject.ConnectAcross
 
             _activeBlock.RotateCounterClockwise();
         }
-        
-        
+
 
         private void UpdateXMovement()
         {
@@ -111,10 +124,10 @@ namespace MobileGameProject.ConnectAcross
             int originalX = _activeBlock.x;
             _activeBlock.x = desiredX;
             _activeBlock.ClampX(gridView.Columns);
-            
+
             desiredX = _activeBlock.x;
             _activeBlock.x = originalX;
-            
+
             int validX = gridView.GetClosestValidX(desiredX);
             _activeBlock.x = validX;
         }
@@ -127,17 +140,17 @@ namespace MobileGameProject.ConnectAcross
             {
                 if (gridView.HasBlockBelow())
                 {
-                    if(IsLockingAboveTop())
+                    if (IsLockingAboveTop())
                         Lose();
-                    
+
                     if (_activeBlock is DestructionBlock)
                         gridView.DestroyBlocksBelow();
                     else
                         gridView.PrintBlock();
-                    
-                    if(gridView.HasAFullLine())
+
+                    if (gridView.HasAFullLine())
                         Win();
-                    
+
                     SetBlock();
                 }
                 else
@@ -145,10 +158,9 @@ namespace MobileGameProject.ConnectAcross
                     _activeBlock.y--;
                     _currentDrop--;
                 }
-
             }
         }
-        
+
         private bool IsLockingAboveTop()
         {
             for (int x = 0; x < _activeBlock.Columns; x++)
@@ -172,10 +184,10 @@ namespace MobileGameProject.ConnectAcross
             _activeBlock = _blocks[Random.Range(0, _blocks.Length)];
             if (_activeBlock is FallingBlock fb)
                 fb.SetColor((BlockColor) Random.Range(1, 6));
-            
+
             _activeBlock.x = gridView.Columns / 2 + _activeBlock.Columns / 2;
             _activeBlock.y = gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
-            _activeBlock.SetOrientation((Orientation)Random.Range(0, 4));
+            _activeBlock.SetOrientation((Orientation) Random.Range(0, 4));
             gridView.FallingBlock = _activeBlock;
         }
 
