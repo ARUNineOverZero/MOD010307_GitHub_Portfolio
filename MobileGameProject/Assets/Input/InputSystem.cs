@@ -313,6 +313,94 @@ namespace MobileGameProject.MGPInputSystem
                     ""isPartOfComposite"": false
                 }
             ]
+        },
+        {
+            ""name"": ""ConnectAcross"",
+            ""id"": ""45b5dd51-5e79-4091-9acb-fc9df2bdb719"",
+            ""actions"": [
+                {
+                    ""name"": ""Position"",
+                    ""type"": ""Value"",
+                    ""id"": ""dc1942ea-9617-4cae-9494-a0be2aff44f0"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""RotateClockwise"",
+                    ""type"": ""Button"",
+                    ""id"": ""bc23a5f8-677b-4aeb-b582-09da5ab00e47"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""RotateCounterClockwise"",
+                    ""type"": ""Button"",
+                    ""id"": ""f5a8becc-0cc6-4de0-878d-c352f64dfc82"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Accelerometer"",
+                    ""type"": ""Value"",
+                    ""id"": ""f8b26035-fd72-4d3f-a08d-d7773ab78c41"",
+                    ""expectedControlType"": ""Vector3"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""f790c3b9-8c83-45d7-96d4-687f00b54d2f"",
+                    ""path"": ""<Pointer>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Position"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0af19623-030e-499b-b5cb-13c575245d5e"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotateClockwise"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3f444c8b-387f-4eb5-b26e-fa51e18764bd"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""RotateCounterClockwise"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""22a53815-3c77-4581-8c3c-9cc6a92bdd2e"",
+                    ""path"": ""<Accelerometer>/acceleration"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Accelerometer"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
         }
     ],
     ""controlSchemes"": []
@@ -333,6 +421,12 @@ namespace MobileGameProject.MGPInputSystem
             m_DragRacer_Clutch = m_DragRacer.FindAction("Clutch", throwIfNotFound: true);
             m_DragRacer_GearUp = m_DragRacer.FindAction("GearUp", throwIfNotFound: true);
             m_DragRacer_GearDown = m_DragRacer.FindAction("GearDown", throwIfNotFound: true);
+            // ConnectAcross
+            m_ConnectAcross = asset.FindActionMap("ConnectAcross", throwIfNotFound: true);
+            m_ConnectAcross_Position = m_ConnectAcross.FindAction("Position", throwIfNotFound: true);
+            m_ConnectAcross_RotateClockwise = m_ConnectAcross.FindAction("RotateClockwise", throwIfNotFound: true);
+            m_ConnectAcross_RotateCounterClockwise = m_ConnectAcross.FindAction("RotateCounterClockwise", throwIfNotFound: true);
+            m_ConnectAcross_Accelerometer = m_ConnectAcross.FindAction("Accelerometer", throwIfNotFound: true);
         }
 
         ~@InputSystem()
@@ -340,6 +434,7 @@ namespace MobileGameProject.MGPInputSystem
             UnityEngine.Debug.Assert(!m_KitchenWaiter.enabled, "This will cause a leak and performance issues, InputSystem.KitchenWaiter.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_Pinball.enabled, "This will cause a leak and performance issues, InputSystem.Pinball.Disable() has not been called.");
             UnityEngine.Debug.Assert(!m_DragRacer.enabled, "This will cause a leak and performance issues, InputSystem.DragRacer.Disable() has not been called.");
+            UnityEngine.Debug.Assert(!m_ConnectAcross.enabled, "This will cause a leak and performance issues, InputSystem.ConnectAcross.Disable() has not been called.");
         }
 
         /// <summary>
@@ -776,6 +871,135 @@ namespace MobileGameProject.MGPInputSystem
         /// Provides a new <see cref="DragRacerActions" /> instance referencing this action map.
         /// </summary>
         public DragRacerActions @DragRacer => new DragRacerActions(this);
+
+        // ConnectAcross
+        private readonly InputActionMap m_ConnectAcross;
+        private List<IConnectAcrossActions> m_ConnectAcrossActionsCallbackInterfaces = new List<IConnectAcrossActions>();
+        private readonly InputAction m_ConnectAcross_Position;
+        private readonly InputAction m_ConnectAcross_RotateClockwise;
+        private readonly InputAction m_ConnectAcross_RotateCounterClockwise;
+        private readonly InputAction m_ConnectAcross_Accelerometer;
+        /// <summary>
+        /// Provides access to input actions defined in input action map "ConnectAcross".
+        /// </summary>
+        public struct ConnectAcrossActions
+        {
+            private @InputSystem m_Wrapper;
+
+            /// <summary>
+            /// Construct a new instance of the input action map wrapper class.
+            /// </summary>
+            public ConnectAcrossActions(@InputSystem wrapper) { m_Wrapper = wrapper; }
+            /// <summary>
+            /// Provides access to the underlying input action "ConnectAcross/Position".
+            /// </summary>
+            public InputAction @Position => m_Wrapper.m_ConnectAcross_Position;
+            /// <summary>
+            /// Provides access to the underlying input action "ConnectAcross/RotateClockwise".
+            /// </summary>
+            public InputAction @RotateClockwise => m_Wrapper.m_ConnectAcross_RotateClockwise;
+            /// <summary>
+            /// Provides access to the underlying input action "ConnectAcross/RotateCounterClockwise".
+            /// </summary>
+            public InputAction @RotateCounterClockwise => m_Wrapper.m_ConnectAcross_RotateCounterClockwise;
+            /// <summary>
+            /// Provides access to the underlying input action "ConnectAcross/Accelerometer".
+            /// </summary>
+            public InputAction @Accelerometer => m_Wrapper.m_ConnectAcross_Accelerometer;
+            /// <summary>
+            /// Provides access to the underlying input action map instance.
+            /// </summary>
+            public InputActionMap Get() { return m_Wrapper.m_ConnectAcross; }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+            public void Enable() { Get().Enable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+            public void Disable() { Get().Disable(); }
+            /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+            public bool enabled => Get().enabled;
+            /// <summary>
+            /// Implicitly converts an <see ref="ConnectAcrossActions" /> to an <see ref="InputActionMap" /> instance.
+            /// </summary>
+            public static implicit operator InputActionMap(ConnectAcrossActions set) { return set.Get(); }
+            /// <summary>
+            /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <param name="instance">Callback instance.</param>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+            /// </remarks>
+            /// <seealso cref="ConnectAcrossActions" />
+            public void AddCallbacks(IConnectAcrossActions instance)
+            {
+                if (instance == null || m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Contains(instance)) return;
+                m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Add(instance);
+                @Position.started += instance.OnPosition;
+                @Position.performed += instance.OnPosition;
+                @Position.canceled += instance.OnPosition;
+                @RotateClockwise.started += instance.OnRotateClockwise;
+                @RotateClockwise.performed += instance.OnRotateClockwise;
+                @RotateClockwise.canceled += instance.OnRotateClockwise;
+                @RotateCounterClockwise.started += instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.performed += instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.canceled += instance.OnRotateCounterClockwise;
+                @Accelerometer.started += instance.OnAccelerometer;
+                @Accelerometer.performed += instance.OnAccelerometer;
+                @Accelerometer.canceled += instance.OnAccelerometer;
+            }
+
+            /// <summary>
+            /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+            /// </summary>
+            /// <remarks>
+            /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+            /// </remarks>
+            /// <seealso cref="ConnectAcrossActions" />
+            private void UnregisterCallbacks(IConnectAcrossActions instance)
+            {
+                @Position.started -= instance.OnPosition;
+                @Position.performed -= instance.OnPosition;
+                @Position.canceled -= instance.OnPosition;
+                @RotateClockwise.started -= instance.OnRotateClockwise;
+                @RotateClockwise.performed -= instance.OnRotateClockwise;
+                @RotateClockwise.canceled -= instance.OnRotateClockwise;
+                @RotateCounterClockwise.started -= instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.performed -= instance.OnRotateCounterClockwise;
+                @RotateCounterClockwise.canceled -= instance.OnRotateCounterClockwise;
+                @Accelerometer.started -= instance.OnAccelerometer;
+                @Accelerometer.performed -= instance.OnAccelerometer;
+                @Accelerometer.canceled -= instance.OnAccelerometer;
+            }
+
+            /// <summary>
+            /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="ConnectAcrossActions.UnregisterCallbacks(IConnectAcrossActions)" />.
+            /// </summary>
+            /// <seealso cref="ConnectAcrossActions.UnregisterCallbacks(IConnectAcrossActions)" />
+            public void RemoveCallbacks(IConnectAcrossActions instance)
+            {
+                if (m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Remove(instance))
+                    UnregisterCallbacks(instance);
+            }
+
+            /// <summary>
+            /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+            /// </summary>
+            /// <remarks>
+            /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+            /// </remarks>
+            /// <seealso cref="ConnectAcrossActions.AddCallbacks(IConnectAcrossActions)" />
+            /// <seealso cref="ConnectAcrossActions.RemoveCallbacks(IConnectAcrossActions)" />
+            /// <seealso cref="ConnectAcrossActions.UnregisterCallbacks(IConnectAcrossActions)" />
+            public void SetCallbacks(IConnectAcrossActions instance)
+            {
+                foreach (var item in m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces)
+                    UnregisterCallbacks(item);
+                m_Wrapper.m_ConnectAcrossActionsCallbackInterfaces.Clear();
+                AddCallbacks(instance);
+            }
+        }
+        /// <summary>
+        /// Provides a new <see cref="ConnectAcrossActions" /> instance referencing this action map.
+        /// </summary>
+        public ConnectAcrossActions @ConnectAcross => new ConnectAcrossActions(this);
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "KitchenWaiter" which allows adding and removing callbacks.
         /// </summary>
@@ -869,6 +1093,42 @@ namespace MobileGameProject.MGPInputSystem
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnGearDown(InputAction.CallbackContext context);
+        }
+        /// <summary>
+        /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "ConnectAcross" which allows adding and removing callbacks.
+        /// </summary>
+        /// <seealso cref="ConnectAcrossActions.AddCallbacks(IConnectAcrossActions)" />
+        /// <seealso cref="ConnectAcrossActions.RemoveCallbacks(IConnectAcrossActions)" />
+        public interface IConnectAcrossActions
+        {
+            /// <summary>
+            /// Method invoked when associated input action "Position" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPosition(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "RotateClockwise" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnRotateClockwise(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "RotateCounterClockwise" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnRotateCounterClockwise(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Accelerometer" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnAccelerometer(InputAction.CallbackContext context);
         }
     }
 }

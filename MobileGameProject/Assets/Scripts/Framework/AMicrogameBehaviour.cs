@@ -5,7 +5,6 @@ namespace MobileGameProject.Framework
 {
     public abstract class AMicrogameBehaviour : MonoBehaviour
     {
-        //Microgame session
         private bool _isRunning = false;
         public bool IsRunning => _isRunning;
 
