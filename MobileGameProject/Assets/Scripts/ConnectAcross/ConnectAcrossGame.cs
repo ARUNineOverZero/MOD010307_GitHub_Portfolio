@@ -14,10 +14,11 @@ namespace MobileGameProject.ConnectAcross
         [SerializeField] private PlayerInputHandler _inputHandler;
 
         [Header("Settings")] [SerializeField] private float _speed = 1;
-        [Header("Settings")] [SerializeField] private float _maxSpeed = 20;
-        [Header("Settings")] [SerializeField] private float _speedMultiplier = .05f;
+        [SerializeField] private float _maxSpeed = 20;
+        [SerializeField] private float _speedMultiplier = .05f;
+        [SerializeField] private float _chanceForDestructiveBlock = .25f;
 
-        private FallingBlock[] _blocks;
+        private FallingBlock[][] _blocks;
         private DestructionBlock[] _destructionBlocks;
         private AFallingBlock _activeBlock;
 
@@ -26,45 +27,62 @@ namespace MobileGameProject.ConnectAcross
         public override void Awake()
         {
             base.Awake();
-            _blocks = new FallingBlock[]
+            _blocks = new FallingBlock[][]
             {
-                new FallingBlock(new bool[,]
+                new FallingBlock[]
+                {
+                    new FallingBlock(new bool[,]
                     {
-                        {false, true, false},
-                        {true, true, true},
-                        {false, false, false},
-                    },
-                    BlockColor.Red),
-                new FallingBlock(new bool[,]
+                        { false, true,  false },
+                        { true,  true,  true  },
+                        { false, false, false },
+                    }, BlockColor.Red)
+                },
+                new FallingBlock[]
+                {
+                    new FallingBlock(new bool[,]
                     {
-                        {false, true, false},
-                        {true, true, true},
-                        {false, true, false},
-                    },
-                    BlockColor.Red),
-                new FallingBlock(new bool[,]
+                        { false, true,  false },
+                        { true,  true,  true  },
+                        { false, true,  false },
+                    }, BlockColor.Red)
+                },
+                new FallingBlock[]
+                {
+                    new FallingBlock(new bool[,]
                     {
-                        {true, true},
-                        {true, true}
-                    },
-                    BlockColor.Red),
-                new FallingBlock(new bool[,]
+                        { true, true },
+                        { true, true }
+                    }, BlockColor.Red)
+                },
+                new FallingBlock[]
+                {
+                    new FallingBlock(new bool[,]
                     {
-                        {false, false, false, false},
-                        {true, false, false, false},
-                        {true, true, true, true},
-                        {false, false, false, false},
-                    },
-                    BlockColor.Red),
-                new FallingBlock(new bool[,]
+                        { false, false, false, false },
+                        { true,  false, false, false },
+                        { true,  true,  true,  true  },
+                        { false, false, false, false },
+                    }, BlockColor.Red),
+                    new FallingBlock(new bool[,]
                     {
-                        {false, false, true, false, false},
-                        {false, false, true, false, false},
-                        {false, false, true, false, false},
-                        {false, false, true, false, false},
-                        {false, false, true, false, false},
-                    },
-                    BlockColor.Red)
+                        { false, false, false, false },
+                        { false, false, false, true  },
+                        { true,  true,  true,  true  },
+                        { false, false, false, false },
+                    }, BlockColor.Red)
+                },
+                new FallingBlock[]
+                {
+                    new FallingBlock(new bool[,]
+                    {
+                        { false, false, true,  false, false },
+                        { false, false, true,  false, false },
+                        { false, false, true,  false, false },
+                        { false, false, true,  false, false },
+                        { false, false, true,  false, false },
+                    }, BlockColor.Red)
+                }
             };
             _destructionBlocks = new []{
                 new DestructionBlock(new[,]
@@ -202,11 +220,16 @@ namespace MobileGameProject.ConnectAcross
 
         private AFallingBlock GetRandomBlock()
         {
-            return Random.Range(0f, 1f) > .25f 
-                ? _blocks[Random.Range(0, _blocks.Length)]
-                : _destructionBlocks[Random.Range(0, _destructionBlocks.Length)];
+            var t = Random.Range(0f, 1f);
+            if (t < _chanceForDestructiveBlock)
+                return _destructionBlocks[Random.Range(0, _destructionBlocks.Length)];
+            
+            var selection = _blocks[Random.Range(0, _blocks.Length)];
+            if (selection.Length == 1)
+                return selection[0];
+                
+            return selection[Random.Range(0, selection.Length)];
         }
-
 
         public override void EndGame()
         {
