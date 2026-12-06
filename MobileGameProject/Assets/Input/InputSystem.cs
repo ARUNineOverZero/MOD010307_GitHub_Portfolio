@@ -361,7 +361,7 @@ namespace MobileGameProject.MGPInputSystem
                 {
                     ""name"": """",
                     ""id"": ""0af19623-030e-499b-b5cb-13c575245d5e"",
-                    ""path"": ""<Mouse>/leftButton"",
+                    ""path"": ""<Mouse>/rightButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -372,7 +372,7 @@ namespace MobileGameProject.MGPInputSystem
                 {
                     ""name"": """",
                     ""id"": ""3f444c8b-387f-4eb5-b26e-fa51e18764bd"",
-                    ""path"": ""<Mouse>/rightButton"",
+                    ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
