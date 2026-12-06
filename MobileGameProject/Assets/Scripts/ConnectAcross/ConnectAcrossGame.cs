@@ -15,7 +15,7 @@ namespace MobileGameProject.ConnectAcross
 
         [Header("Settings")] [SerializeField] private float _speed = 1;
         [SerializeField] private float _maxSpeed = 20;
-        [SerializeField] private float _speedMultiplier = .05f;
+        [SerializeField] private float _additionalSpeed = .05f;
         [SerializeField] private float _chanceForDestructiveBlock = .25f;
         [SerializeField] private int _linesToWin = 5;
         public int LinesToWin => _linesToWin;
@@ -23,6 +23,8 @@ namespace MobileGameProject.ConnectAcross
         private FallingBlock[][] _blocks;
         private DestructionBlock[] _destructionBlocks;
         private AFallingBlock _activeBlock;
+
+        private int _destructionBlocksInARow;
         
         private int _linesCleared = 0;
         public int LinesCleared => _linesCleared;
@@ -115,6 +117,8 @@ namespace MobileGameProject.ConnectAcross
 
         public void Update()
         {
+            if (!IsRunning) return;
+            
             UpdateXMovement();
             UpdateYMovement();
             UpdateSpeed();
@@ -123,7 +127,7 @@ namespace MobileGameProject.ConnectAcross
         private void UpdateSpeed()
         {
             if (_speed != 20)
-                _speed = Mathf.Min(20, _speed + ( _speed * _speedMultiplier * Time.deltaTime));
+                _speed = Mathf.Min(20, _speed + _additionalSpeed * Time.deltaTime);
         }
 
         private void TryRotateClockwise()
@@ -228,10 +232,17 @@ namespace MobileGameProject.ConnectAcross
 
         private AFallingBlock GetRandomBlock()
         {
-            var t = Random.Range(0f, 1f);
-            if (t < _chanceForDestructiveBlock)
-                return _destructionBlocks[Random.Range(0, _destructionBlocks.Length)];
-            
+            if (_destructionBlocksInARow < 2)
+            {
+                var t = Random.Range(0f, 1f);
+                if (t < _chanceForDestructiveBlock)
+                {
+                    _destructionBlocksInARow++;
+                    return _destructionBlocks[Random.Range(0, _destructionBlocks.Length)];
+                }
+            }
+
+            _destructionBlocksInARow = 0;
             var selection = _blocks[Random.Range(0, _blocks.Length)];
             if (selection.Length == 1)
                 return selection[0];
