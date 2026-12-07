@@ -38,7 +38,7 @@ namespace MobileGameProject.ConnectAcross
 
             input.Position.performed += OnPositionMove;
             input.RotateClockwise.performed += OnRotateClockwisePerformed;
-            input.RotateCounterClockwise.performed += OnRotateAntiClockwisePerformed;
+            input.RotateCounterClockwise.performed += OnRotateCounterClockwisePerformed;
         }
 
         protected override void DeregisterActions()
@@ -47,7 +47,7 @@ namespace MobileGameProject.ConnectAcross
 
             input.Position.performed -= OnPositionMove;
             input.RotateClockwise.performed -= OnRotateClockwisePerformed;
-            input.RotateCounterClockwise.performed -= OnRotateAntiClockwisePerformed;
+            input.RotateCounterClockwise.performed -= OnRotateCounterClockwisePerformed;
         }
 
         private void Update()
@@ -117,12 +117,12 @@ namespace MobileGameProject.ConnectAcross
 
                 if (Time.time > _lastJerkTime + _jerkCooldown)
                 {
-                    if (delta.x > _jerkThreshold)
+                    if (delta.z > _jerkThreshold)
                     {
                         OnRotateClockwise?.Invoke();
                         _lastJerkTime = Time.time;
                     }
-                    else if (delta.x < -_jerkThreshold)
+                    else if (delta.z < -_jerkThreshold)
                     {
                         OnRotateCounterClockwise?.Invoke();
                         _lastJerkTime = Time.time;
@@ -137,6 +137,12 @@ namespace MobileGameProject.ConnectAcross
         {
             SetInputSystem(GameManager.Instance.InputSystem);
             UnityEngine.InputSystem.EnhancedTouch.EnhancedTouchSupport.Enable();
+
+            if (Accelerometer.current != null)
+            {
+                UnityEngine.InputSystem.InputSystem.EnableDevice(Accelerometer.current);
+                Accelerometer.current.samplingFrequency = 60f;
+            }
         }
 
         protected override void DisableActions() => _inputSystem.ConnectAcross.Disable();
@@ -145,8 +151,8 @@ namespace MobileGameProject.ConnectAcross
 
         private void OnPositionMove(InputAction.CallbackContext context) => _position = context.ReadValue<Vector2>();
 
-        private void OnRotateAntiClockwisePerformed(InputAction.CallbackContext obj) => OnRotateClockwise?.Invoke();
+        private void OnRotateCounterClockwisePerformed(InputAction.CallbackContext obj) => OnRotateCounterClockwise?.Invoke();
 
-        private void OnRotateClockwisePerformed(InputAction.CallbackContext obj) => OnRotateCounterClockwise?.Invoke();
+        private void OnRotateClockwisePerformed(InputAction.CallbackContext obj) => OnRotateClockwise?.Invoke();
     }
 }
