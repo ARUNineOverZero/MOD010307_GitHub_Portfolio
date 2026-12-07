@@ -1,4 +1,5 @@
-﻿using MobileGameProject.MGPInputSystem;
+﻿using System;
+using MobileGameProject.MGPInputSystem;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Events;
@@ -18,19 +19,15 @@ namespace MobileGameProject.ConnectAcross
 
         private int _primaryTouchId = -1;
         private bool _hasPrimary;
+        private Vector3 _previousTilt;
+        private float _tiltThreshhold = 25f;
 
-        private Vector3 _previousAccel;
-        private float _jerkThreshold = 1.8f;
-        private float _lastJerkTime;
-        private float _jerkCooldown = 0.3f;
-
+        private AccelerometerTilt _accelerometerTilt = new AccelerometerTilt();
         private bool _calibrated;
-        private Vector3 _gravityBias;
 
         private static readonly ProfilerMarker updateMarker = new ProfilerMarker("ConnectAcross.PlayerInputHandler.Update");
         private static readonly ProfilerMarker updateTouchMarker = new ProfilerMarker("ConnectAcross.PlayerInputHandler.UpdateTouch");
         private static readonly ProfilerMarker updateAccelerometerMarker = new ProfilerMarker("ConnectAcross.PlayerInputHandler.UpdateAccelerometer");
-
 
         protected override void RegisterActions()
         {
@@ -78,7 +75,6 @@ namespace MobileGameProject.ConnectAcross
                 {
                     _primaryTouchId = primary.touchId;
                     _hasPrimary = true;
-                    _calibrated = false;
                 }
 
                 _position = primary.screenPosition;
@@ -100,7 +96,7 @@ namespace MobileGameProject.ConnectAcross
         {
             if (!_calibrated && touches.Count > 0 && _inputSystem.ConnectAcross.Accelerometer.enabled)
             {
-                _gravityBias = _inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>();
+                _accelerometerTilt.Calibrate(_inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>());
                 _calibrated = true;
             }
         }
@@ -112,25 +108,27 @@ namespace MobileGameProject.ConnectAcross
                 if (!_inputSystem.ConnectAcross.Accelerometer.enabled || !_calibrated)
                     return;
 
-                Vector3 acc = _inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>() - _gravityBias;
-                Vector3 delta = acc - _previousAccel;
+                Vector3 tilt = _accelerometerTilt.GetRelativeAngles(_inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>());
+                float currentZ = tilt.z;
+                float previousZ = _previousTilt.z;
 
-                if (Time.time > _lastJerkTime + _jerkCooldown)
-                {
-                    if (delta.z > _jerkThreshold)
-                    {
-                        OnRotateClockwise?.Invoke();
-                        _lastJerkTime = Time.time;
-                    }
-                    else if (delta.z < -_jerkThreshold)
-                    {
-                        OnRotateCounterClockwise?.Invoke();
-                        _lastJerkTime = Time.time;
-                    }
-                }
+                if (previousZ <= _tiltThreshhold && currentZ > _tiltThreshhold)
+                    OnRotateClockwise?.Invoke();
+                else if (previousZ >= -_tiltThreshhold && currentZ < -_tiltThreshhold)
+                    OnRotateCounterClockwise?.Invoke();
 
-                _previousAccel = acc;
+
+                _previousTilt = tilt;
             }
+        }
+
+        public (float, float) GetCurrentAndPreviousZ()
+        {
+            Vector3 tilt = _accelerometerTilt.GetRelativeAngles(_inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>());
+            float currentZ = tilt.z;
+            float previousZ = _previousTilt.z;
+
+            return (currentZ, previousZ);
         }
 
         public void Awake()
@@ -145,6 +143,11 @@ namespace MobileGameProject.ConnectAcross
             }
         }
 
+        public void Recalibrate()
+        {
+            _calibrated = false;
+        }
+
         protected override void DisableActions() => _inputSystem.ConnectAcross.Disable();
 
         protected override void EnableActions() => _inputSystem.ConnectAcross.Enable();
@@ -154,5 +157,39 @@ namespace MobileGameProject.ConnectAcross
         private void OnRotateCounterClockwisePerformed(InputAction.CallbackContext obj) => OnRotateCounterClockwise?.Invoke();
 
         private void OnRotateClockwisePerformed(InputAction.CallbackContext obj) => OnRotateClockwise?.Invoke();
+    }
+
+    public class AccelerometerTilt
+    {
+        private Vector3 _calibratedGravity;
+        private float _calibratedPitch;
+        private float _calibratedRoll;
+        private bool _calibrated;
+        public bool IsCalibrated => _calibrated;
+
+        public void Calibrate(Vector3 gravity)
+        {
+            _calibratedGravity = gravity;
+            _calibratedPitch = Mathf.Atan2(_calibratedGravity.z, _calibratedGravity.y)* Mathf.Rad2Deg;
+            _calibratedRoll = Mathf.Atan2(_calibratedGravity.x, _calibratedGravity.y)* Mathf.Rad2Deg;
+
+            _calibrated = true;
+        }
+
+        public Vector3 GetRelativeAngles(Vector3 gravity)
+        {
+            if (!_calibrated || Accelerometer.current == null)
+                return Vector3.zero;
+
+            Vector3 calibDir = _calibratedGravity.normalized;
+
+
+            Vector3 currentDir = gravity.normalized;
+
+            float pitch = Mathf.Atan2(gravity.z, gravity.y)* Mathf.Rad2Deg;
+            float roll = Mathf.Atan2(gravity.x, gravity.y)* Mathf.Rad2Deg;
+
+            return new Vector3( Mathf.DeltaAngle(_calibratedPitch, pitch), 0f,  Mathf.DeltaAngle(_calibratedPitch, pitch));
+        }
     }
 }
