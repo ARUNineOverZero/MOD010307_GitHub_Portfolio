@@ -8,8 +8,6 @@ namespace MobileGameProject.ConnectAcross
         public PlayerInputHandler playerInputHandler;
         public TextMeshProUGUI currentTilt;
 
-        public void Update() => currentTilt.text = $"Tilt: {playerInputHandler.GetAccelerometerTiltDelta()}";
-
-
+        public void Update() => currentTilt.text = $"Tilt Delta: {playerInputHandler.GetAccelerometerTiltDelta()}";
     }
 }
