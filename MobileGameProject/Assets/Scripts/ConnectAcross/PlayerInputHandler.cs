@@ -122,14 +122,7 @@ namespace MobileGameProject.ConnectAcross
             }
         }
 
-        public (float, float) GetCurrentAndPreviousZ()
-        {
-            Vector3 tilt = _accelerometerTilt.GetRelativeAngles(_inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>());
-            float currentZ = tilt.z;
-            float previousZ = _previousTilt.z;
-
-            return (currentZ, previousZ);
-        }
+        public Vector3 GetAccelerometerTiltDelta() => _accelerometerTilt.GetRelativeAngles(_inputSystem.ConnectAcross.Accelerometer.ReadValue<Vector3>());
 
         public void Awake()
         {
@@ -143,10 +136,7 @@ namespace MobileGameProject.ConnectAcross
             }
         }
 
-        public void Recalibrate()
-        {
-            _calibrated = false;
-        }
+        public void Recalibrate() => _calibrated = false;
 
         protected override void DisableActions() => _inputSystem.ConnectAcross.Disable();
 
@@ -181,15 +171,10 @@ namespace MobileGameProject.ConnectAcross
             if (!_calibrated || Accelerometer.current == null)
                 return Vector3.zero;
 
-            Vector3 calibDir = _calibratedGravity.normalized;
-
-
-            Vector3 currentDir = gravity.normalized;
-
             float pitch = Mathf.Atan2(gravity.z, gravity.y)* Mathf.Rad2Deg;
             float roll = Mathf.Atan2(gravity.x, gravity.y)* Mathf.Rad2Deg;
 
-            return new Vector3( Mathf.DeltaAngle(_calibratedPitch, pitch), 0f,  Mathf.DeltaAngle(_calibratedPitch, pitch));
+            return new Vector3( Mathf.DeltaAngle(_calibratedPitch, pitch), 0f,  Mathf.DeltaAngle(_calibratedRoll, roll));
         }
     }
 }
