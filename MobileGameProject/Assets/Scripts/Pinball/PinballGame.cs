@@ -8,11 +8,11 @@ namespace MobileGameProject.Pinball
     {
         [Header("Reference")]
         [SerializeField] private PinballController _pinballController;
+        [SerializeField] private ACameraFitter _cameraFitter;
         [SerializeField] private Transform _blockParent;
-        [SerializeField] private int _startingLieves = 3;
+        [SerializeField] private Lives _lives;
         private Block[] _blocks;
         private List<Block> _blockList = new List<Block>();
-        private int _livesLeft;
 
         public override void Begin(MicrogameSession session)
         {
@@ -29,14 +29,13 @@ namespace MobileGameProject.Pinball
 
             _blockList.Clear();
             _blockList.AddRange(_blocks);
-            _livesLeft = _startingLieves;
+            _cameraFitter.Fit();
         }
 
         public void RemoveLife()
         {
-            _livesLeft--;
-            
-            if(_livesLeft == 0)
+            _lives.RemoveLife();
+            if(_lives.Count == 0)
                 Lose();
         }
 
@@ -46,6 +45,5 @@ namespace MobileGameProject.Pinball
             if (_blockList.Count == 0)
                 Win();
         }
-
     }
 }

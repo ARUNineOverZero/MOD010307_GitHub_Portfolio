@@ -89224,8 +89224,9 @@ MonoBehaviour:
   _mainCamera: {fileID: 4243081235495326178}
   _orientation: 1
   _pinballController: {fileID: 5503268232148967020}
+  _cameraFitter: {fileID: 0}
   _blockParent: {fileID: 362288865922298008}
-  _startingLieves: 3
+  _lives: {fileID: 0}
 --- !u!20 &4243081235495326178 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
