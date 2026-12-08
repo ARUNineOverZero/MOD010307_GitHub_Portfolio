@@ -20,10 +20,10 @@ namespace MobileGameProject.Pinball
             Flip(_isFlipped ? _torque : -_torque);
         }
 
-        public void Flip(float torquAmount)
+        public void Flip(float torqueAmount)
         {
             Vector3 worldAxis = transform.TransformDirection(_hinge.axis);
-            _rb.AddTorque(worldAxis * torquAmount, ForceMode.VelocityChange);
+            _rb.AddTorque(worldAxis * torqueAmount, ForceMode.VelocityChange);
         }
 
         public void OnPress()
@@ -36,4 +36,5 @@ namespace MobileGameProject.Pinball
             _isFlipped = false;
         }
     }
+    
 }
