@@ -4975,19 +4975,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 936190010055841539, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.9959825
+      value: 0.9569892
       objectReference: {fileID: 0}
     - target: {fileID: 936190010055841539, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.9555701
+      value: 1.209091
       objectReference: {fileID: 0}
     - target: {fileID: 936190010055841539, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.0040175663
+      value: 0.043010753
       objectReference: {fileID: 0}
     - target: {fileID: 936190010055841539, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.8178981
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 936190010055841539, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_SizeDelta.x
@@ -5147,7 +5147,7 @@ PrefabInstance:
       objectReference: {fileID: 401629774}
     - target: {fileID: 1769544386071190162, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_fontSize
-      value: 62.6
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 1900043420849533469, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_Mesh
@@ -10752,7 +10752,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.35
+  m_fontSize: 72
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
