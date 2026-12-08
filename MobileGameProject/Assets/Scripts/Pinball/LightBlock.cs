@@ -99,5 +99,12 @@ namespace MobileGameProject.Pinball
                 _ballContacts++;
             }
         }
+
+        private void OnTriggerExit(Collider other)
+        {
+            Ball ball = other.gameObject.GetComponent<Ball>();
+            if (ball != null)
+                _ballContacts--;
+        }
     }
 }
