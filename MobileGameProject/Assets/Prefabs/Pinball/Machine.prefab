@@ -11831,8 +11831,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Pinball.PinballController
   _camera: {fileID: 0}
   _inputHandler: {fileID: 0}
-  _leftFlipper: {fileID: 1079769092948810451}
-  _rightFlipper: {fileID: 732500749338733675}
   _bat: {fileID: 5654182922830624640}
   _ball: {fileID: 7179567389320895823}
 --- !u!1 &5520818504247963352
