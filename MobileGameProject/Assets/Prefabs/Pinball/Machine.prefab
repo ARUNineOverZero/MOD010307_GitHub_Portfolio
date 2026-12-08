@@ -40373,6 +40373,7 @@ MonoBehaviour:
   _rightFlipper: {fileID: 1079769092948810451}
   _minX: -16.25
   _maxX: 16.25
+  _speed: 1
 --- !u!1001 &7224238502717151262
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -27,26 +27,31 @@ namespace MobileGameProject.MGPInputSystem.Pinball
         {
             var input = _inputSystem.Pinball;
 
+#if UNITY_EDITOR
             input.Position.performed += OnPositionMove;
+#endif
             input.Tilt.performed += OnTiltPerformed;
-
+#if UNITY_EDITOR
             input.FlipLeft.performed += OnFlipLeftPressed;
             input.FlipLeft.canceled += OnFlipLeftCanceled;
             input.FlipRight.performed += OnFlipRightPressed;
             input.FlipRight.canceled += OnFlipRightCanceled;
+#endif
         }
 
         protected override void DeregisterActions()
         {
             var input = _inputSystem.Pinball;
-
+#if UNITY_EDITOR
             input.Position.performed -= OnPositionMove;
+#endif
             input.Tilt.performed -= OnTiltPerformed;
-
+#if UNITY_EDITOR
             input.FlipLeft.performed -= OnFlipLeftPressed;
             input.FlipLeft.canceled -= OnFlipLeftCanceled;
             input.FlipRight.performed -= OnFlipRightPressed;
             input.FlipRight.canceled -= OnFlipRightCanceled;
+#endif
         }
 
         private void Awake()
@@ -67,7 +72,7 @@ namespace MobileGameProject.MGPInputSystem.Pinball
         {
             bool leftActive = false;
             bool rightActive = false;
-
+#if UNITY_EDITOR
             if (Mouse.current != null)
             {
                 _position = Mouse.current.position.ReadValue();
@@ -77,6 +82,7 @@ namespace MobileGameProject.MGPInputSystem.Pinball
                 if (Mouse.current.rightButton.isPressed)
                     rightActive = true;
             }
+#endif
 
             var touches = Touch.activeTouches;
             if (touches.Count > 0)

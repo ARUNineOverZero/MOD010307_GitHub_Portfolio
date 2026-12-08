@@ -28,6 +28,8 @@ namespace MobileGameProject.Pinball
         {
             base.TriggerCoroutines();
 
+            SetCollidersToTriggers();
+
             if (_blinkLightCoroutine == null)
                 _blinkLightCoroutine = StartCoroutine(BlinkLight());
             else if (_current > 1)
@@ -36,6 +38,13 @@ namespace MobileGameProject.Pinball
                 _current = 1 - (_current - 1);
                 Debug.Log($"Current was: {oldCurrent}\nNow is: {_current}");
             }
+        }
+
+        private void SetCollidersToTriggers()
+        {
+            var colliders = GetComponentsInChildren<Collider>();
+            foreach(var collider in colliders)
+                collider.isTrigger = true;
         }
 
         private IEnumerator BlinkLight()
@@ -69,6 +78,26 @@ namespace MobileGameProject.Pinball
             Debug.Log($"Current is: {_current}");
             _light.enabled = false;
             _blinkLightCoroutine = null;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            Ball ball = other.gameObject.GetComponent<Ball>();
+            if (ball != null)
+            {
+                TriggerCoroutines();
+                _ballContacts++;
+            }
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            Ball ball = collision.gameObject.GetComponent<Ball>();
+            if (ball != null)
+            {
+                TriggerCoroutines();
+                _ballContacts++;
+            }
         }
     }
 }
