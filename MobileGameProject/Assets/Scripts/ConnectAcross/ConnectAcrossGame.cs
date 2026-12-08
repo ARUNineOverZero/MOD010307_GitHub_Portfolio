@@ -1,6 +1,7 @@
 ﻿using System;
 using MobileGameProject.DragRacer;
 using MobileGameProject.Framework;
+using TMPro;
 using Unity.Profiling;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -9,8 +10,9 @@ namespace MobileGameProject.ConnectAcross
 {
     public class ConnectAcrossGame : AMicrogameBehaviour
     {
-        [Header("Scene References")] [SerializeField]
-        private GridView gridView;
+        [Header("Scene References")] 
+        [SerializeField] private GridView _gridView;
+        [SerializeField] private TextMeshProUGUI _score;
 
         [SerializeField] private PlayerInputHandler _inputHandler;
 
@@ -139,7 +141,7 @@ namespace MobileGameProject.ConnectAcross
 
         private void TryRotateClockwise()
         {
-            if (!gridView.CanRotate(true))
+            if (!_gridView.CanRotate(true))
                 return;
 
             _activeBlock.RotateClockwise();
@@ -147,7 +149,7 @@ namespace MobileGameProject.ConnectAcross
 
         private void TryRotateCounterClockwise()
         {
-            if (!gridView.CanRotate(false))
+            if (!_gridView.CanRotate(false))
                 return;
 
             _activeBlock.RotateCounterClockwise();
@@ -162,18 +164,18 @@ namespace MobileGameProject.ConnectAcross
                 screenPos.z = Mathf.Abs(_mainCamera.transform.position.z);
                 Vector3 worldPosition = _mainCamera.ScreenToWorldPoint(screenPos);
 
-                int desiredColumn = gridView.GetColumnFromWorldX(worldPosition.x);
+                int desiredColumn = _gridView.GetColumnFromWorldX(worldPosition.x);
                 int desiredX = desiredColumn - _activeBlock.Columns / 2;
 
 
                 int originalX = _activeBlock.x;
                 _activeBlock.x = desiredX;
-                _activeBlock.ClampX(gridView.Columns);
+                _activeBlock.ClampX(_gridView.Columns);
 
                 desiredX = _activeBlock.x;
                 _activeBlock.x = originalX;
 
-                int validX = gridView.GetClosestValidX(desiredX);
+                int validX = _gridView.GetClosestValidX(desiredX);
                 _activeBlock.x = validX;
             }
         }
@@ -186,18 +188,19 @@ namespace MobileGameProject.ConnectAcross
 
                 if (_currentDrop > 1)
                 {
-                    if (gridView.HasBlockBelow())
+                    if (_gridView.HasBlockBelow())
                     {
                         if (IsLockingAboveTop())
                             Lose();
 
                         if (_activeBlock is DestructionBlock)
-                            gridView.DestroyBlocksBelow();
+                            _gridView.DestroyBlocksBelow();
                         else
-                            gridView.PrintBlock();
+                            _gridView.PrintBlock();
 
-                        int cleared = gridView.ClearFullLines();
+                        int cleared = _gridView.ClearFullLines();
                         _linesCleared += cleared;
+                        _score.text = _linesCleared.ToString();
 
                         if (_linesCleared >= _linesToWin)
                             Win();
@@ -223,7 +226,7 @@ namespace MobileGameProject.ConnectAcross
                         continue;
 
                     int gridY = _activeBlock.y + y;
-                    if (gridY >= gridView.Rows)
+                    if (gridY >= _gridView.Rows)
                         return true;
                 }
             }
@@ -237,10 +240,10 @@ namespace MobileGameProject.ConnectAcross
             if (_activeBlock is FallingBlock fb)
                 fb.SetColor((BlockColor) Random.Range(1, 6));
 
-            _activeBlock.x = gridView.Columns / 2 + _activeBlock.Columns / 2;
-            _activeBlock.y = gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
+            _activeBlock.x = _gridView.Columns / 2 + _activeBlock.Columns / 2;
+            _activeBlock.y = _gridView.Rows + Mathf.FloorToInt(_activeBlock.Rows / 2f);
             _activeBlock.SetOrientation((Orientation) Random.Range(0, 4));
-            gridView.fallingBlock = _activeBlock;
+            _gridView.fallingBlock = _activeBlock;
         }
 
         private AFallingBlock GetRandomBlock()
