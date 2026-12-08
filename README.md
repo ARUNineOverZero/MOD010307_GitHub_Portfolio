@@ -2,12 +2,12 @@
 
 ## Microgame Programming Portfolio
 
-**Student ID:**  
+**Student ID:**  2413896
 **Module:** MOD010307 Mobile Game Programming  
-**Engine / Version:**  
-**Programming Language:**  
-**Final Release / Tag:**  
-**Final Commit:**  
+**Engine / Version:** 6.3 LTS (60000.3.17f1)
+**Programming Language:** C#
+**Final Release / Tag:** **REMEMBER TO FILL THIS IN**
+**Final Commit:**  **REMEMBER TO FILL THIS IN**
 
 ---
 
@@ -62,7 +62,7 @@ After cloning this repository:
 ## 1. Movement and Control
 
 **Game title:**  
-**Location:** [Microgame documentation](Microgames/01-Movement-Control/README.md)
+**Location:** [Microgame documentation](./Documentation/Microgames/01-Movement-Control/README.md)
 
 **Main technical focus:**  
 Player movement, navigation or aiming using input, vectors, delta time and game state.
@@ -95,7 +95,7 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 ## 2. Physics and Interaction
 
 **Game title:**  
-**Location:** [Microgame documentation](Microgames/02-Physics-Interaction/README.md)
+**Location:** [Microgame documentation](./Documentation/Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
 Physics-based gameplay using forces, velocity, gravity, collisions, triggers or related systems.
@@ -113,7 +113,7 @@ _Add links to pull requests showing the development and refinement of this micro
 ## 3. Timing, State and Logic
 
 **Game title:**  
-**Location:** [Microgame documentation](Microgames/03-Timing-State-Logic/README.md)
+**Location:** [Microgame documentation](./Documentation/Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions or reaction-based gameplay.
@@ -131,7 +131,7 @@ _Add links to pull requests showing the development and refinement of this micro
 ## 4. Data, Collections and Algorithms
 
 **Game title:**  
-**Location:** [Microgame documentation](Microgames/04-Data-Collections-Algorithms/README.md)
+**Location:** [Microgame documentation](./Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data.
@@ -148,7 +148,7 @@ _Add links to pull requests showing the development and refinement of this micro
 
 # Shared Framework
 
-See [Framework documentation](Documentation/Framework.md).
+See [Framework documentation](./Documentation/Framework.md).
 
 The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
 
@@ -156,7 +156,7 @@ The framework documentation should explain how the microgames are connected and 
 
 # Testing and Debugging
 
-See [Testing documentation](Documentation/Testing.md).
+See [Testing documentation](./Documentation/Testing.md).
 
 Supporting screenshots, logs, recordings or other evidence may be stored in:
 
@@ -166,7 +166,7 @@ Supporting screenshots, logs, recordings or other evidence may be stored in:
 
 # Performance and Optimisation
 
-See [Performance investigation](Documentation/Performance.md).
+See [Performance investigation](./Documentation/Performance.md).
 
 Supporting profiler captures, measurements and related evidence may be stored in:
 
@@ -176,7 +176,7 @@ Supporting profiler captures, measurements and related evidence may be stored in
 
 # References and Credits
 
-See [References and Credits](Documentation/References-and-Credits.md).
+See [References and Credits](./Documentation/References-and-Credits.md).
 
 ---
 
