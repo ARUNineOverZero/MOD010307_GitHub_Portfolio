@@ -1,6 +1,7 @@
 ﻿using System;
 using MobileGameProject.DragRacer;
 using MobileGameProject.Framework;
+using Unity.Profiling;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -25,94 +26,100 @@ namespace MobileGameProject.ConnectAcross
         private AFallingBlock _activeBlock;
 
         private int _destructionBlocksInARow;
-        
         private int _linesCleared = 0;
         public int LinesCleared => _linesCleared;
 
         private float _currentDrop;
 
+        private static readonly ProfilerMarker awakeMarker = new ProfilerMarker("ConnectAcross.ConnectAcrossGame.Awake");
+        private static readonly ProfilerMarker updateXMovementMarker = new ProfilerMarker("ConnectAcross.ConnectAcrossGame.UpdateXMovement");
+        private static readonly ProfilerMarker updateYMovementMarker = new ProfilerMarker("ConnectAcross.ConnectAcrossGame.UpdateYMovement");
+
         public override void Awake()
         {
-            base.Awake();
-            _blocks = new FallingBlock[][]
+            using (awakeMarker.Auto())
             {
-                new FallingBlock[]
+                base.Awake();
+                _blocks = new FallingBlock[][]
                 {
-                    new FallingBlock(new bool[,]
+                    new FallingBlock[]
                     {
-                        { false, true,  false },
-                        { true,  true,  true  },
-                        { false, false, false },
-                    }, BlockColor.Red)
-                },
-                new FallingBlock[]
-                {
-                    new FallingBlock(new bool[,]
+                        new FallingBlock(new bool[,]
+                        {
+                            { false, true,  false },
+                            { true,  true,  true  },
+                            { false, false, false },
+                        }, BlockColor.Red)
+                    },
+                    new FallingBlock[]
                     {
-                        { false, true,  false },
-                        { true,  true,  true  },
-                        { false, true,  false },
-                    }, BlockColor.Red)
-                },
-                new FallingBlock[]
-                {
-                    new FallingBlock(new bool[,]
+                        new FallingBlock(new bool[,]
+                        {
+                            { false, true,  false },
+                            { true,  true,  true  },
+                            { false, true,  false },
+                        }, BlockColor.Red)
+                    },
+                    new FallingBlock[]
                     {
-                        { true, true },
-                        { true, true }
-                    }, BlockColor.Red)
-                },
-                new FallingBlock[]
-                {
-                    new FallingBlock(new bool[,]
+                        new FallingBlock(new bool[,]
+                        {
+                            { true, true },
+                            { true, true }
+                        }, BlockColor.Red)
+                    },
+                    new FallingBlock[]
                     {
-                        { false, false, false, false },
-                        { true,  false, false, false },
-                        { true,  true,  true,  true  },
-                        { false, false, false, false },
-                    }, BlockColor.Red),
-                    new FallingBlock(new bool[,]
+                        new FallingBlock(new bool[,]
+                        {
+                            { false, false, false, false },
+                            { true,  false, false, false },
+                            { true,  true,  true,  true  },
+                            { false, false, false, false },
+                        }, BlockColor.Red),
+                        new FallingBlock(new bool[,]
+                        {
+                            { false, false, false, false },
+                            { false, false, false, true  },
+                            { true,  true,  true,  true  },
+                            { false, false, false, false },
+                        }, BlockColor.Red)
+                    },
+                    new FallingBlock[]
                     {
-                        { false, false, false, false },
-                        { false, false, false, true  },
-                        { true,  true,  true,  true  },
-                        { false, false, false, false },
-                    }, BlockColor.Red)
-                },
-                new FallingBlock[]
-                {
-                    new FallingBlock(new bool[,]
+                        new FallingBlock(new bool[,]
+                        {
+                            { false, false, true,  false, false },
+                            { false, false, true,  false, false },
+                            { false, false, true,  false, false },
+                            { false, false, true,  false, false },
+                            { false, false, true,  false, false },
+                        }, BlockColor.Red)
+                    }
+                };
+                _destructionBlocks = new []{
+                    new DestructionBlock(new[,]
                     {
-                        { false, false, true,  false, false },
-                        { false, false, true,  false, false },
-                        { false, false, true,  false, false },
-                        { false, false, true,  false, false },
-                        { false, false, true,  false, false },
-                    }, BlockColor.Red)
-                }
-            };
-            _destructionBlocks = new []{
-                new DestructionBlock(new[,]
-                {
-                    {true}
-                }),
-                new DestructionBlock(new[,]
-                {
-                    {true,true},
-                    {true,true}
-                }),
-                new DestructionBlock(new[,]
-                {
-                    {false,true, false},
-                    {false,true, false},
-                    {false,true, false}
-                })
-            };
+                        {true}
+                    }),
+                    new DestructionBlock(new[,]
+                    {
+                        {true,true},
+                        {true,true}
+                    }),
+                    new DestructionBlock(new[,]
+                    {
+                        {false,true, false},
+                        {false,true, false},
+                        {false,true, false}
+                    })
+                };
 
-            _inputHandler.OnRotateClockwise.AddListener(TryRotateClockwise);
-            _inputHandler.OnRotateCounterClockwise.AddListener(TryRotateCounterClockwise);
+                _inputHandler.OnRotateClockwise.AddListener(TryRotateClockwise);
+                _inputHandler.OnRotateCounterClockwise.AddListener(TryRotateCounterClockwise);
 
-            SetBlock();
+                SetBlock();
+            }
         }
 
         public void Update()
@@ -149,53 +156,59 @@ namespace MobileGameProject.ConnectAcross
 
         private void UpdateXMovement()
         {
-            Vector3 screenPos = _inputHandler.Position;
-            screenPos.z = Mathf.Abs(_mainCamera.transform.position.z);
-            Vector3 worldPosition = _mainCamera.ScreenToWorldPoint(screenPos);
+            using (updateXMovementMarker.Auto())
+            {
+                Vector3 screenPos = _inputHandler.Position;
+                screenPos.z = Mathf.Abs(_mainCamera.transform.position.z);
+                Vector3 worldPosition = _mainCamera.ScreenToWorldPoint(screenPos);
 
-            int desiredColumn = gridView.GetColumnFromWorldX(worldPosition.x);
-            int desiredX = desiredColumn - _activeBlock.Columns / 2;
+                int desiredColumn = gridView.GetColumnFromWorldX(worldPosition.x);
+                int desiredX = desiredColumn - _activeBlock.Columns / 2;
 
 
-            int originalX = _activeBlock.x;
-            _activeBlock.x = desiredX;
-            _activeBlock.ClampX(gridView.Columns);
+                int originalX = _activeBlock.x;
+                _activeBlock.x = desiredX;
+                _activeBlock.ClampX(gridView.Columns);
 
-            desiredX = _activeBlock.x;
-            _activeBlock.x = originalX;
+                desiredX = _activeBlock.x;
+                _activeBlock.x = originalX;
 
-            int validX = gridView.GetClosestValidX(desiredX);
-            _activeBlock.x = validX;
+                int validX = gridView.GetClosestValidX(desiredX);
+                _activeBlock.x = validX;
+            }
         }
 
         private void UpdateYMovement()
         {
-            _currentDrop += Time.deltaTime * _speed;
-
-            if (_currentDrop > 1)
+            using (updateYMovementMarker.Auto())
             {
-                if (gridView.HasBlockBelow())
-                {
-                    if (IsLockingAboveTop())
-                        Lose();
+                _currentDrop += Time.deltaTime * _speed;
 
-                    if (_activeBlock is DestructionBlock)
-                        gridView.DestroyBlocksBelow();
+                if (_currentDrop > 1)
+                {
+                    if (gridView.HasBlockBelow())
+                    {
+                        if (IsLockingAboveTop())
+                            Lose();
+
+                        if (_activeBlock is DestructionBlock)
+                            gridView.DestroyBlocksBelow();
+                        else
+                            gridView.PrintBlock();
+
+                        int cleared = gridView.ClearFullLines();
+                        _linesCleared += cleared;
+
+                        if (_linesCleared >= _linesToWin)
+                            Win();
+
+                        SetBlock();
+                    }
                     else
-                        gridView.PrintBlock();
-
-                    int cleared = gridView.ClearFullLines();
-                    _linesCleared += cleared;
-
-                    if (_linesCleared >= _linesToWin)
-                        Win();
-
-                    SetBlock();
-                }
-                else
-                {
-                    _activeBlock.y--;
-                    _currentDrop--;
+                    {
+                        _activeBlock.y--;
+                        _currentDrop--;
+                    }
                 }
             }
         }

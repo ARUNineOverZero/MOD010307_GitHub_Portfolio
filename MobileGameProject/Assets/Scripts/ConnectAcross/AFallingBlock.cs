@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Unity.Profiling;
+using UnityEngine;
 
 namespace MobileGameProject.ConnectAcross
 {
@@ -55,15 +56,20 @@ namespace MobileGameProject.ConnectAcross
             return 0;
         }
 
+        private static readonly ProfilerMarker clampXMarker = new ProfilerMarker("ConnectAcross.Block.ClampX");
+
         public void ClampX(int gridColumns)
         {
-            int leftPad = GetLeftSolidOffset();
-            int rightPad = GetRightSolidOffset();
+            using (clampXMarker.Auto())
+            {
+                int leftPad = GetLeftSolidOffset();
+                int rightPad = GetRightSolidOffset();
 
-            int minX = -leftPad;
-            int maxX = gridColumns - Columns + rightPad;
+                int minX = -leftPad;
+                int maxX = gridColumns - Columns + rightPad;
 
-            x = Mathf.Clamp(x, minX, maxX);
+                x = Mathf.Clamp(x, minX, maxX);
+            }
         }
         
         public virtual void RotateClockwise() => _orientation = (Orientation) (((int) _orientation + 1) % 4);
