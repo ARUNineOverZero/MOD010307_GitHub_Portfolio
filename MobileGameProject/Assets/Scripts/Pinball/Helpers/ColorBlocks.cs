@@ -27,10 +27,8 @@ namespace MobileGameProject.Pinball
 
             float maxDistance = positions.Max(x => Vector3.Distance(x, radialCenter));
 
-
             foreach (var lightBlock in lightBlocks)
                 lightBlock.SetColor(Color.Lerp(innerColor, outerColor, Vector3.Distance(lightBlock.transform.position, radialCenter) / maxDistance));
-             
         }
     }
 }

@@ -99,16 +99,6 @@ namespace MobileGameProject.Pinball
             }
         }
 
-        private void OnCollisionEnter(Collision collision)
-        {
-            Ball ball = collision.gameObject.GetComponent<Ball>();
-            if (ball != null)
-            {
-                TriggerCoroutines();
-                _ballContacts++;
-            }
-        }
-
         private void OnTriggerExit(Collider other)
         {
             Ball ball = other.gameObject.GetComponent<Ball>();

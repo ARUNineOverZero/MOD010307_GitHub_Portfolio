@@ -260,6 +260,9 @@ MonoBehaviour:
   _renderer: {fileID: 1067081055346884405}
   _color: {r: 1, g: 1, b: 1, a: 1}
   _startY: 0
+  OnBallCollided:
+    m_PersistentCalls:
+      m_Calls: []
   _lightIntensityCurve:
     serializedVersion: 2
     m_Curve:
