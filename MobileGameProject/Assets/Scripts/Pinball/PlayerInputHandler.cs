@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
 using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 namespace MobileGameProject.MGPInputSystem.Pinball
@@ -10,12 +11,15 @@ namespace MobileGameProject.MGPInputSystem.Pinball
     {
         private Vector2 _position;
         public Vector2 Position => _position;
+
         public UnityEvent OnLeftPressed;
         public UnityEvent OnLeftRelease;
         public UnityEvent OnRightPressed;
         public UnityEvent OnRightRelease;
+
         private Vector3 _tilt;
         public Vector3 Tilt => _tilt;
+
         private bool _leftActive;
         private bool _rightActive;
 
@@ -24,9 +28,12 @@ namespace MobileGameProject.MGPInputSystem.Pinball
             var input = _inputSystem.Pinball;
 
             input.Position.performed += OnPositionMove;
-            input.Contact.performed += OnContactPerformed;
-            input.Contact.canceled += OnContactCanceled;
             input.Tilt.performed += OnTiltPerformed;
+
+            input.FlipLeft.performed += OnFlipLeftPressed;
+            input.FlipLeft.canceled += OnFlipLeftCanceled;
+            input.FlipRight.performed += OnFlipRightPressed;
+            input.FlipRight.canceled += OnFlipRightCanceled;
         }
 
         protected override void DeregisterActions()
@@ -34,56 +41,68 @@ namespace MobileGameProject.MGPInputSystem.Pinball
             var input = _inputSystem.Pinball;
 
             input.Position.performed -= OnPositionMove;
-            input.Contact.performed -= OnContactPerformed;
-            input.Contact.canceled -= OnContactCanceled;
             input.Tilt.performed -= OnTiltPerformed;
+
+            input.FlipLeft.performed -= OnFlipLeftPressed;
+            input.FlipLeft.canceled -= OnFlipLeftCanceled;
+            input.FlipRight.performed -= OnFlipRightPressed;
+            input.FlipRight.canceled -= OnFlipRightCanceled;
         }
 
         private void Awake()
         {
             SetInputSystem(GameManager.Instance.InputSystem);
+            EnhancedTouchSupport.Enable();
         }
 
-        protected override void DisableActions()
-        {
-            _inputSystem.Pinball.Disable();
-        }
+        private void OnDestroy() => EnhancedTouchSupport.Disable();
 
-        protected override void EnableActions()
-        {
-            _inputSystem.Pinball.Enable();
-        }
+        protected override void DisableActions() => _inputSystem.Pinball.Disable();
 
-        private void Update()
-        {
-            EvaluateSideTouchedOrMouse();
-        }
+        protected override void EnableActions() => _inputSystem.Pinball.Enable();
 
-        private void EvaluateSideTouchedOrMouse()
+        private void Update() => EvaluatePointerAndFlippers();
+
+        private void EvaluatePointerAndFlippers()
         {
             bool leftActive = false;
             bool rightActive = false;
-            float half = Screen.width * .5f;
 
-            foreach (var touch in Touch.activeTouches)
+            if (Mouse.current != null)
             {
-                if (touch.phase == UnityEngine.InputSystem.TouchPhase.Ended || touch.phase == UnityEngine.InputSystem.TouchPhase.Canceled)
-                    continue;
+                _position = Mouse.current.position.ReadValue();
 
-                float x = touch.screenPosition.x;
-                if (x < half)
+                if (Mouse.current.leftButton.isPressed)
                     leftActive = true;
-                else
+                if (Mouse.current.rightButton.isPressed)
                     rightActive = true;
             }
 
-            if (Mouse.current != null && Mouse.current.leftButton.isPressed)
+            var touches = Touch.activeTouches;
+            if (touches.Count > 0)
             {
-                Vector2 mousePos = Mouse.current.position.ReadValue();
-                if (mousePos.x < half)
-                    leftActive = true;
-                else
-                    rightActive = true;
+                Touch primary = touches[0];
+                for (int i = 1; i < touches.Count; i++)
+                {
+                    if (touches[i].touchId < primary.touchId)
+                        primary = touches[i];
+                }
+
+                _position = primary.screenPosition;
+
+                foreach (var touch in touches)
+                {
+                    if (touch.touchId == primary.touchId)
+                        continue;
+                    if (touch.phase == UnityEngine.InputSystem.TouchPhase.Ended ||
+                        touch.phase == UnityEngine.InputSystem.TouchPhase.Canceled)
+                        continue;
+
+                    if (touch.screenPosition.x < primary.screenPosition.x)
+                        leftActive = true;
+                    else
+                        rightActive = true;
+                }
             }
 
             if (leftActive && !_leftActive)
@@ -100,43 +119,48 @@ namespace MobileGameProject.MGPInputSystem.Pinball
             _rightActive = rightActive;
         }
 
-        private void OnContactPerformed(InputAction.CallbackContext context)
-        {
-            MovePointer(GetPositionByType(context));
-            //OnPressed?.Invoke();
-        }
-
-        private void MovePointer(Vector2 moveTo)
-        {
-            if (_position == moveTo)
-                return;
-
-            _position = moveTo;
-        }
-
         private void OnPositionMove(InputAction.CallbackContext context)
         {
-            MovePointer(context.ReadValue<Vector2>());
+            if (Touch.activeTouches.Count == 0)
+                _position = context.ReadValue<Vector2>();
         }
 
-        private Vector2 GetPositionByType(InputAction.CallbackContext context)
-        {
-            if (context.control?.device is Touchscreen t)
-                return t.primaryTouch.position.ReadValue();
-            else if (context.control?.device is Pointer p)
-                return p.position.ReadValue();
+        private void OnTiltPerformed(InputAction.CallbackContext context) => _tilt = context.ReadValue<Vector3>();
 
-            return Vector2.zero;
+        private void OnFlipLeftPressed(InputAction.CallbackContext context)
+        {
+            if (!_leftActive)
+            {
+                _leftActive = true;
+                OnLeftPressed?.Invoke();
+            }
         }
 
-        private void OnContactCanceled(InputAction.CallbackContext context)
+        private void OnFlipLeftCanceled(InputAction.CallbackContext context)
         {
-            //OnRelease?.Invoke();
+            if (_leftActive)
+            {
+                _leftActive = false;
+                OnLeftRelease?.Invoke();
+            }
         }
 
-        private void OnTiltPerformed(InputAction.CallbackContext context)
+        private void OnFlipRightPressed(InputAction.CallbackContext context)
         {
-            _tilt = context.ReadValue<Vector3>();
+            if (!_rightActive)
+            {
+                _rightActive = true;
+                OnRightPressed?.Invoke();
+            }
+        }
+
+        private void OnFlipRightCanceled(InputAction.CallbackContext context)
+        {
+            if (_rightActive)
+            {
+                _rightActive = false;
+                OnRightRelease?.Invoke();
+            }
         }
     }
 }

@@ -160,6 +160,7 @@ Transform:
   - {fileID: 179875740347677094}
   - {fileID: 7633933116835731488}
   - {fileID: 7848396923747196067}
+  - {fileID: 8612069981057059381}
   m_Father: {fileID: 5041696170568753725}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1542740489009867175
@@ -11274,25 +11275,9 @@ MonoBehaviour:
   m_Mesh: {fileID: 0}
   m_VersionIndex: 3296
   m_IsSelectable: 1
-  m_SelectedFaces: 5001000051010000
-  m_SelectedEdges:
-  - a: 1375
-    b: 1374
-  - a: 1374
-    b: 1377
-  - a: 1377
-    b: 1376
-  - a: 1376
-    b: 1375
-  - a: 1379
-    b: 1378
-  - a: 1378
-    b: 1381
-  - a: 1381
-    b: 1380
-  - a: 1380
-    b: 1379
-  m_SelectedVertices: 610500005f0500005e0500006005000065050000630500006205000064050000
+  m_SelectedFaces: 
+  m_SelectedEdges: []
+  m_SelectedVertices: 
 --- !u!1 &2962680560234526409
 GameObject:
   m_ObjectHideFlags: 0
@@ -12017,7 +12002,6 @@ Transform:
   - {fileID: 5117872646594628542}
   - {fileID: 2080266220121066650}
   - {fileID: 6001834482289802511}
-  - {fileID: 8612069981057059381}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -1, y: 0, z: 0}
 --- !u!114 &227441917041980202
@@ -12234,17 +12218,9 @@ MonoBehaviour:
   m_Mesh: {fileID: 0}
   m_VersionIndex: 5638
   m_IsSelectable: 1
-  m_SelectedFaces: 02000000
-  m_SelectedEdges:
-  - a: 8
-    b: 9
-  - a: 10
-    b: 8
-  - a: 9
-    b: 11
-  - a: 11
-    b: 10
-  m_SelectedVertices: 08000000090000000a0000000b000000
+  m_SelectedFaces: 
+  m_SelectedEdges: []
+  m_SelectedVertices: 
 --- !u!114 &631162310986317480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41012,7 +40988,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 5041696170568753725}
+    m_TransformParent: {fileID: 5117872646594628542}
     m_Modifications:
     - target: {fileID: 834480683121928186, guid: b0d42a05e07e1f34e82bdd81c1c18613, type: 3}
       propertyPath: m_VersionIndex
@@ -41032,7 +41008,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7122043945070535146, guid: b0d42a05e07e1f34e82bdd81c1c18613, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -50.34047
+      value: -50.340473
       objectReference: {fileID: 0}
     - target: {fileID: 7122043945070535146, guid: b0d42a05e07e1f34e82bdd81c1c18613, type: 3}
       propertyPath: m_LocalRotation.w
@@ -41122,8 +41098,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f634fb5e117f0f54e8e69a9c739a274a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Pinball.Bat
-  _leftFlipper: {fileID: 0}
-  _rightFlipper: {fileID: 0}
+  _playerInputHandler: {fileID: 0}
+  _camera: {fileID: 0}
+  _rigidbody: {fileID: 0}
+  _leftFlipper: {fileID: 732500749338733675}
+  _rightFlipper: {fileID: 1079769092948810451}
   _torque: 10000
   _minX: -16.25
   _maxX: 16.25
