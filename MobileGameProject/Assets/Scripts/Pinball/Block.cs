@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace MobileGameProject.Pinball
 {
@@ -17,10 +18,9 @@ namespace MobileGameProject.Pinball
 
         protected int _ballContacts = 0;
 
-        protected virtual void Awake()
-        {
-            _startY = transform.localPosition.y;
-        }
+        public UnityEvent<Block> OnBallCollided;
+
+        protected virtual void Awake() => _startY = transform.localPosition.y;
 
         protected virtual void OnValidate()
         {
@@ -68,6 +68,7 @@ namespace MobileGameProject.Pinball
             Ball ball = collision.gameObject.GetComponent<Ball>();
             if (ball != null)
             {
+                OnBallCollided?.Invoke(this);
                 TriggerCoroutines();
                 _ballContacts++;
             }

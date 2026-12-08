@@ -5,6 +5,7 @@ namespace MobileGameProject.Pinball
     public class PhysicsSettings : MonoBehaviour
     {
         public Vector3 gravity = new Vector3(0, -981f, 0);
+        public Vector3 falseRotation = new Vector3(1f, 0f, 0f);
         public float defaultContactOffset = 1f;
         public float bounceThreshold = 150f;
         public int solverIterations = 12;
@@ -20,7 +21,7 @@ namespace MobileGameProject.Pinball
 
         void Awake()
         {
-            Physics.gravity = gravity;
+            Physics.gravity = Quaternion.Euler(falseRotation) * gravity;
             Physics.defaultContactOffset = defaultContactOffset;
             Physics.bounceThreshold = bounceThreshold;
             Physics.defaultSolverIterations = solverIterations;

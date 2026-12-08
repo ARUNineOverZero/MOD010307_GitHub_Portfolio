@@ -24,9 +24,20 @@ namespace MobileGameProject.Pinball
                 _light.color = _color;
         }
 
+        public void SetColor(Color color)
+        {
+            _color = color;
+            base.OnValidate();
+            
+            if (_light != null)
+                _light.color = _color;
+        }
+
         protected override void TriggerCoroutines()
         {
             base.TriggerCoroutines();
+
+            SetCollidersToTriggers();
 
             if (_blinkLightCoroutine == null)
                 _blinkLightCoroutine = StartCoroutine(BlinkLight());
@@ -36,6 +47,13 @@ namespace MobileGameProject.Pinball
                 _current = 1 - (_current - 1);
                 Debug.Log($"Current was: {oldCurrent}\nNow is: {_current}");
             }
+        }
+
+        private void SetCollidersToTriggers()
+        {
+            var colliders = GetComponentsInChildren<Collider>();
+            foreach(var collider in colliders)
+                collider.isTrigger = true;
         }
 
         private IEnumerator BlinkLight()
@@ -69,6 +87,23 @@ namespace MobileGameProject.Pinball
             Debug.Log($"Current is: {_current}");
             _light.enabled = false;
             _blinkLightCoroutine = null;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            Ball ball = other.gameObject.GetComponent<Ball>();
+            if (ball != null)
+            {
+                TriggerCoroutines();
+                _ballContacts++;
+            }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            Ball ball = other.gameObject.GetComponent<Ball>();
+            if (ball != null)
+                _ballContacts--;
         }
     }
 }

@@ -168,6 +168,24 @@ namespace MobileGameProject.MGPInputSystem
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""FlipLeft"",
+                    ""type"": ""Button"",
+                    ""id"": ""58ad740f-4c61-4f2e-bb22-c8e4804d268c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""FlipRight"",
+                    ""type"": ""Button"",
+                    ""id"": ""c42fc6d6-cedf-47e6-9294-4e7e55a8ea47"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -201,6 +219,28 @@ namespace MobileGameProject.MGPInputSystem
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Tilt"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a73b7a2c-de42-4f19-9abe-1e861cf5c837"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FlipLeft"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8a7aaf36-3cae-4d88-934c-15f689373efd"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""FlipRight"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -414,6 +454,8 @@ namespace MobileGameProject.MGPInputSystem
             m_Pinball_Position = m_Pinball.FindAction("Position", throwIfNotFound: true);
             m_Pinball_Contact = m_Pinball.FindAction("Contact", throwIfNotFound: true);
             m_Pinball_Tilt = m_Pinball.FindAction("Tilt", throwIfNotFound: true);
+            m_Pinball_FlipLeft = m_Pinball.FindAction("FlipLeft", throwIfNotFound: true);
+            m_Pinball_FlipRight = m_Pinball.FindAction("FlipRight", throwIfNotFound: true);
             // DragRacer
             m_DragRacer = asset.FindActionMap("DragRacer", throwIfNotFound: true);
             m_DragRacer_Accelerator = m_DragRacer.FindAction("Accelerator", throwIfNotFound: true);
@@ -620,6 +662,8 @@ namespace MobileGameProject.MGPInputSystem
         private readonly InputAction m_Pinball_Position;
         private readonly InputAction m_Pinball_Contact;
         private readonly InputAction m_Pinball_Tilt;
+        private readonly InputAction m_Pinball_FlipLeft;
+        private readonly InputAction m_Pinball_FlipRight;
         /// <summary>
         /// Provides access to input actions defined in input action map "Pinball".
         /// </summary>
@@ -643,6 +687,14 @@ namespace MobileGameProject.MGPInputSystem
             /// Provides access to the underlying input action "Pinball/Tilt".
             /// </summary>
             public InputAction @Tilt => m_Wrapper.m_Pinball_Tilt;
+            /// <summary>
+            /// Provides access to the underlying input action "Pinball/FlipLeft".
+            /// </summary>
+            public InputAction @FlipLeft => m_Wrapper.m_Pinball_FlipLeft;
+            /// <summary>
+            /// Provides access to the underlying input action "Pinball/FlipRight".
+            /// </summary>
+            public InputAction @FlipRight => m_Wrapper.m_Pinball_FlipRight;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -678,6 +730,12 @@ namespace MobileGameProject.MGPInputSystem
                 @Tilt.started += instance.OnTilt;
                 @Tilt.performed += instance.OnTilt;
                 @Tilt.canceled += instance.OnTilt;
+                @FlipLeft.started += instance.OnFlipLeft;
+                @FlipLeft.performed += instance.OnFlipLeft;
+                @FlipLeft.canceled += instance.OnFlipLeft;
+                @FlipRight.started += instance.OnFlipRight;
+                @FlipRight.performed += instance.OnFlipRight;
+                @FlipRight.canceled += instance.OnFlipRight;
             }
 
             /// <summary>
@@ -698,6 +756,12 @@ namespace MobileGameProject.MGPInputSystem
                 @Tilt.started -= instance.OnTilt;
                 @Tilt.performed -= instance.OnTilt;
                 @Tilt.canceled -= instance.OnTilt;
+                @FlipLeft.started -= instance.OnFlipLeft;
+                @FlipLeft.performed -= instance.OnFlipLeft;
+                @FlipLeft.canceled -= instance.OnFlipLeft;
+                @FlipRight.started -= instance.OnFlipRight;
+                @FlipRight.performed -= instance.OnFlipRight;
+                @FlipRight.canceled -= instance.OnFlipRight;
             }
 
             /// <summary>
@@ -1050,6 +1114,20 @@ namespace MobileGameProject.MGPInputSystem
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnTilt(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "FlipLeft" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnFlipLeft(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "FlipRight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnFlipRight(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "DragRacer" which allows adding and removing callbacks.

@@ -6,13 +6,23 @@ namespace MobileGameProject.Pinball
     {
         [Header("Self Reference")]
         [SerializeField] private Rigidbody _rigidbody;
+        [Header("Settings")]
+
+        [SerializeField] private float _maxVelocity = 3f;
+
 
         public Rigidbody Rigidbody => _rigidbody;
-        private Vector3 startPosition ;
+        private Vector3 startPosition;
 
-        public void Awake()
+        public void Awake() => startPosition = transform.position;
+
+        public void Update()
         {
-            startPosition = transform.position;
+            var sqrVelocity = _maxVelocity * _maxVelocity;
+
+            if (_rigidbody.linearVelocity.sqrMagnitude > sqrVelocity)
+                _rigidbody.linearVelocity = _rigidbody.linearVelocity.normalized * _maxVelocity;
+
         }
 
         [ContextMenu("RespawnBall")]
