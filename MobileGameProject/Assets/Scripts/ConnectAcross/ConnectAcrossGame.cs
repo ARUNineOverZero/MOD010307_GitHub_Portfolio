@@ -1,6 +1,4 @@
-﻿using System;
-using MobileGameProject.DragRacer;
-using MobileGameProject.Framework;
+﻿using MobileGameProject.Framework;
 using TMPro;
 using Unity.Profiling;
 using UnityEngine;
