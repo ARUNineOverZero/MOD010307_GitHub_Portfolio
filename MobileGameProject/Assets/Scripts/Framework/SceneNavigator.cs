@@ -14,9 +14,8 @@ namespace MobileGameProject.Framework
         public void Replay()
         {
             var loader = new GameObject("TempSceneLoader");
-            Object.DontDestroyOnLoad(loader);
-            loader.AddComponent<TempSceneLoader>()
-                  .Begin(SceneManager.GetActiveScene().name, _emptySceneName);
+            DontDestroyOnLoad(loader);
+            loader.AddComponent<TempSceneLoader>().Begin(SceneManager.GetActiveScene().name, _emptySceneName);
         }
     }
 }

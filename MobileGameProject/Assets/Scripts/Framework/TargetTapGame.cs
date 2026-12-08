@@ -130,14 +130,12 @@ namespace MobileGameProject.Framework
             _reactionTimer = 0f;
         }
 
-        
-
         private int CalculatePoints(float reactionTime) => reactionTime <= _perfectTime
                                                                 ? 3
                                                                 : reactionTime <= _greatTime
                                                                     ? 2
                                                                     : 1;
-                                                                    
+                                                                                                 
         private object GetRating(int points) 
         {
             switch(points)
