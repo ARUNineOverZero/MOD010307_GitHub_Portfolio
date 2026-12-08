@@ -5,20 +5,17 @@ namespace MobileGameProject.Framework
 {
     public class SceneNavigator : MonoBehaviour
     {
-        public void OpenMainMenu()
-        {
-            LoadScene("MainMenu");
-        }
+        [SerializeField] private string _emptySceneName = "Empty";
 
-        public void LoadScene(string sceneName)
-        {
-            SceneManager.LoadScene(sceneName);
-        }
-        
+        public void OpenMainMenu() => LoadScene("MainMenu");
+
+        public void LoadScene(string sceneName) => SceneManager.LoadScene(sceneName);
+
         public void Replay()
         {
-            LoadScene(SceneManager.GetActiveScene().name);
+            var loader = new GameObject("TempSceneLoader");
+            DontDestroyOnLoad(loader);
+            loader.AddComponent<TempSceneLoader>().Begin(SceneManager.GetActiveScene().name, _emptySceneName);
         }
     }
-
 }
