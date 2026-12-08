@@ -2,12 +2,12 @@
 
 ## Microgame Programming Portfolio
 
-**Student ID:**  2413896
+**Student ID:**  2413896  
 **Module:** MOD010307 Mobile Game Programming  
-**Engine / Version:** 6.3 LTS (60000.3.17f1) 
-**Programming Language:** C# 
-**Final Release / Tag:** **REMEMBER TO FILL THIS IN** 
-**Final Commit:**  **REMEMBER TO FILL THIS IN** 
+**Engine / Version:** 6.3 LTS (60000.3.17f1)  
+**Programming Language:** C#  
+**Final Release / Tag:** **REMEMBER TO FILL THIS IN**  
+**Final Commit:**  **REMEMBER TO FILL THIS IN**  
 
 ---
 
