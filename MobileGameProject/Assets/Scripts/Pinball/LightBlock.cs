@@ -24,6 +24,15 @@ namespace MobileGameProject.Pinball
                 _light.color = _color;
         }
 
+        public void SetColor(Color color)
+        {
+            _color = color;
+            base.OnValidate();
+            
+            if (_light != null)
+                _light.color = _color;
+        }
+
         protected override void TriggerCoroutines()
         {
             base.TriggerCoroutines();
