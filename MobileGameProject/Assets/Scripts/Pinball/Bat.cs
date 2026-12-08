@@ -4,23 +4,25 @@ using UnityEngine;
 
 namespace MobileGameProject.Pinball
 {
-    public class BatController : MonoBehaviour
+    public class Bat : MonoBehaviour
     {
         [Header("Scene Reference")]
-        [SerializeField] private PlayerInputHandler _playerInputHandler;
         [SerializeField] private Camera _camera;
         [SerializeField] private Rigidbody _rigidbody;
 
         [Header("Local Reference")]
         [SerializeField] private Flipper _leftFlipper;
+        public Flipper LeftFlipper => _leftFlipper;
         [SerializeField] private Flipper _rightFlipper;
+        public Flipper RightFlipper => _rightFlipper;
+
         [Header("Settings")]
         [SerializeField] private float _minX;
         [SerializeField] private float _maxX;
 
-        private void Update()
+        public void UpdatePosition(Vector3 position)
         {
-            var ray = _camera.ScreenPointToRay(_playerInputHandler.Position);
+            var ray = _camera.ScreenPointToRay(position);
             if(Physics.Raycast(ray, out RaycastHit hit))
             {
                 var localPosition = transform.parent.InverseTransformPoint(hit.point);

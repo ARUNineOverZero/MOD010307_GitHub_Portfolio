@@ -15,10 +15,7 @@ namespace MobileGameProject.Pinball
 
         private bool _isFlipped;
 
-        private void FixedUpdate()
-        {
-            Flip(_isFlipped ? _torque : -_torque);
-        }
+        private void FixedUpdate() => Flip(_isFlipped ? _torque : -_torque);
 
         public void Flip(float torqueAmount)
         {
@@ -26,15 +23,9 @@ namespace MobileGameProject.Pinball
             _rb.AddTorque(worldAxis * torqueAmount, ForceMode.VelocityChange);
         }
 
-        public void OnPress()
-        {
-            _isFlipped = true;
-        }
+        public void OnPress() => _isFlipped = true;
 
-        public void OnRelease()
-        {
-            _isFlipped = false;
-        }
+        public void OnRelease() => _isFlipped = false;
     }
     
 }

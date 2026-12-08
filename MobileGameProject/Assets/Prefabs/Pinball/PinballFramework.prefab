@@ -94,7 +94,23 @@ PrefabInstance:
       value: PinballFramework
       objectReference: {fileID: 0}
     - target: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
       propertyPath: orthographic
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
+      propertyPath: m_BackGroundColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
+      propertyPath: m_BackGroundColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106269173208603349, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
+      propertyPath: m_BackGroundColor.r
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5024799456151852095, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
@@ -155,7 +171,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8517964457973454611, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 84.39921
+      value: 94.52421
       objectReference: {fileID: 0}
     - target: {fileID: 8517964457973454611, guid: a7ee8af954f99834d992017acd0e5b12, type: 3}
       propertyPath: m_LocalPosition.z
@@ -320,11 +336,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 11926148689244830, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_VersionIndex
-      value: 1985
+      value: 2117
       objectReference: {fileID: 0}
     - target: {fileID: 227441917041980202, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_VersionIndex
-      value: 5606
+      value: 5738
+      objectReference: {fileID: 0}
+    - target: {fileID: 292784835502468983, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1916
       objectReference: {fileID: 0}
     - target: {fileID: 1878667524654765051, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: _camera
@@ -334,13 +354,9 @@ PrefabInstance:
       propertyPath: _inputHandler
       value: 
       objectReference: {fileID: 8320150075499886098}
-    - target: {fileID: 2217467553116638245, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
-      propertyPath: m_VersionIndex
-      value: 1874
-      objectReference: {fileID: 0}
     - target: {fileID: 2673472677541357228, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_VersionIndex
-      value: 3261
+      value: 3393
       objectReference: {fileID: 0}
     - target: {fileID: 4686085771090193355, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_Name
@@ -386,17 +402,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5654182922830624640, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 4243081235495326178}
     - target: {fileID: 6277526457149534647, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_VersionIndex
-      value: 790
+      value: 922
       objectReference: {fileID: 0}
     - target: {fileID: 7175254323515782995, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_VersionIndex
-      value: 2312
+      value: 2444
       objectReference: {fileID: 0}
     - target: {fileID: 8949298370683280976, guid: cf2e9163c8a04d74c87ea2769733a911, type: 3}
       propertyPath: m_VersionIndex
-      value: 1985
+      value: 2117
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
