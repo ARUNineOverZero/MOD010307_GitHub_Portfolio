@@ -227,12 +227,23 @@ The framework documentation should explain how the microgames are connected and 
 - [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
 - [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
 
-#### ./MobileGameProject/Assets/Input
-- [InputSystem](./MobileGameProject/Assets/Input/InputSystem.cs)
+---
 
-#### Utilities / supporting
+# Editor Extensions (Supporting Development)
 
-#### SplineNetwork (shared utility / tool support)
+Editor-only tools used to accelerate content creation and scene setup. These are not part of the runtime framework but support development of the microgames and shared systems.
+
+### Asset Scatter
+#### ./MobileGameProject/Assets/Editor/AssetScatter
+- [AssetScatterWindow](./MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs)
+
+### Utilities
+#### ./MobileGameProject/Assets/Editor/Utilities
+- [EditorComponentUtility](./MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs)
+
+### SplineNetwork Editor Tool
+
+#### Runtime support scripts
 ##### ./MobileGameProject/Assets/Scripts/SplineNetwork
 - [Spline](./MobileGameProject/Assets/Scripts/SplineNetwork/Spline.cs)
 - [SplineMath](./MobileGameProject/Assets/Scripts/SplineNetwork/SplineMath.cs)
@@ -242,20 +253,20 @@ The framework documentation should explain how the microgames are connected and 
 ##### ./MobileGameProject/Assets/Scripts/SplineNetwork/MeshUtils
 - [CombineMesh](./MobileGameProject/Assets/Scripts/SplineNetwork/MeshUtils/CombineMesh.cs)
 
-### Editor tools (supporting development)
-#### ./MobileGameProject/Assets/Editor/AssetScatter
-- [AssetScatterWindow](./MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs)
-
-#### ./MobileGameProject/Assets/Editor/Utilities
-- [EditorComponentUtility](./MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs)
-
-#### ./MobileGameProject/Assets/Editor/SplineNetwork (and modules)
+#### Editor implementation
+##### Core
 - [SplineEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditor.cs)
 - [SplineNodePrefabEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabEditor.cs)
 - [SplineShortcutContext](./MobileGameProject/Assets/Editor/SplineNetwork/SplineShortcutContext.cs)
+
+##### Abstract Modules
 - [AActions](./MobileGameProject/Assets/Editor/SplineNetwork/AbstractModules/AActions.cs)
 - [ADrawer](./MobileGameProject/Assets/Editor/SplineNetwork/AbstractModules/ADrawer.cs)
+
+##### Mesh Utils
 - [CombineMeshEditor](./MobileGameProject/Assets/Editor/SplineNetwork/MeshUtils/CombineMeshEditor.cs)
+
+##### SplineEditor Modules
 - [SplineActions](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs)
 - [SplineDrawer](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineDrawer.cs)
 - [SplineEditorSettings](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineEditorSettings.cs)
@@ -263,6 +274,8 @@ The framework documentation should explain how the microgames are connected and 
 - [SplineMeshDrawer](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineMeshDrawer.cs)
 - [SplineSelectionInfo](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineSelectionInfo.cs)
 - [SplineSelector](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineSelector.cs)
+
+##### SplineNodePrefab Modules
 - [SplineNodePrefabActions](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabActions.cs)
 - [SplineNodePrefabDrawer](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabDrawer.cs)
 - [SplineNodePrefabManipulator](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabManipulator.cs)
