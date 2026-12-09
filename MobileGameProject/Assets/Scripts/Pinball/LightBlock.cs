@@ -35,6 +35,9 @@ namespace MobileGameProject.Pinball
 
         protected override void TriggerCoroutines()
         {
+            if (!gameObject.activeInHierarchy)
+                return;
+                
             base.TriggerCoroutines();
 
             SetCollidersToTriggers();

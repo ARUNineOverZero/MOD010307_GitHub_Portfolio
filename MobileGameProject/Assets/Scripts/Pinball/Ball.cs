@@ -8,7 +8,8 @@ namespace MobileGameProject.Pinball
         [SerializeField] private Rigidbody _rigidbody;
         [Header("Settings")]
 
-        [SerializeField] private float _maxVelocity = 3f;
+        [SerializeField] private float _maxXVelocity = 3f;
+        [SerializeField] private float _maxZVelocity = 3f;
 
 
         public Rigidbody Rigidbody => _rigidbody;
@@ -18,10 +19,14 @@ namespace MobileGameProject.Pinball
 
         public void Update()
         {
-            var sqrVelocity = _maxVelocity * _maxVelocity;
+            var linearVelocity = _rigidbody.linearVelocity;
+            if (Mathf.Abs(linearVelocity.x) > _maxXVelocity)
+                linearVelocity.x = linearVelocity.x < 0 ? -_maxXVelocity : _maxXVelocity;
 
-            if (_rigidbody.linearVelocity.sqrMagnitude > sqrVelocity)
-                _rigidbody.linearVelocity = _rigidbody.linearVelocity.normalized * _maxVelocity;
+            if (Mathf.Abs(linearVelocity.z) > _maxZVelocity)
+                linearVelocity.z = linearVelocity.z < 0 ? -_maxZVelocity : _maxZVelocity;
+
+            _rigidbody.linearVelocity = linearVelocity;
 
         }
 
