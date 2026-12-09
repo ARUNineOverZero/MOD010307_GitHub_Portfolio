@@ -135,11 +135,18 @@ _Add links to pull requests showing the development and refinement of this micro
 
 ## 3. Timing, State and Logic
 
-**Game title:** DragRacer  
+**Game title:** Drag Racer  
 **Location:** [Microgame documentation](./Documentation/Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions or reaction-based gameplay.
+ - Vehicle state machine with Enter, Update, and Exit transitions driven by clutch thresholds and gear requests
+   - Idle State
+   - InGear State
+   - Shifting State
+ - Gear shift sequencing that only succeeds when the clutch is engaged enough, otherwise the shift is rejected
+ - Engine RPM, torque and speed calculations updated with delta time, based on throttle, clutch and current gear
+ - Game timer (stopwatch) started on Begin and stopped on EndGame, with success or failure decided by whether the run is placed on the leaderboard
 
 ### Primary student-authored scripts
 
