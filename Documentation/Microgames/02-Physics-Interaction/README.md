@@ -1,16 +1,17 @@
 # Microgame: Pinball Breakout
 
 ## Concept
-You are playing a pinball machine where there are breakout blocks at the top of the machine, you must destroy all blocks to win the game.
+Pinball breakout is a combination of breakout place on a pinball board, which means it simulates that angled tilt of a pinball board. This means the balls velocity will eventually want to fall down, that's where the pinball flippers on the side of you bat comes in, using those you are able to generate more force back up to help you destroy the breakout blocks. To balance properly with breakout the ball's physics setting has a maximum bounce, meaning after just one good flick you keep a back and forth with the blocks at the top of the board. The player has threee balls to use one by one to destroy all of the blocks leading to a win, where as if all balls are lost, the game too is lost.
 
 ## Player Action
-The player will press on the left or right side of the screen to activate either the left or the right flipper to launch the ball into the blocks to deactivate them.
+The player moves the bat left and right by using the primary touch (first finger placed when no fingers are on the screen) when the player places a secondary touch left or right of the primary that will trigger the flipper on the side of their secondary touch in relation to the primary touch, releasing the secondary touch will deactivate the flipper.
 
 ## Success / Failure
 **Success condition:**  
- - Destroy all the blocks
+Destroy all the blocks
+
 **Failure condition:**  
- - Loose all balls 3 times
+Loose all balls 3 times
 
 ## Main Programming Focus
 This microgame primarily demonstrates:
