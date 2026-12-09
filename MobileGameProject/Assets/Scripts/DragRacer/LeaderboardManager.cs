@@ -94,15 +94,18 @@ namespace MobileGameProject.DragRacer
             File.WriteAllText(FilePath, JsonUtility.ToJson(_data, true));
         }
 
-        public bool IsCurrentTimePlaced() => IsTimePlaced(_stopwatch.Elapsed);
+        public bool IsCurrentTimePlaced() => IsTimePlaced(_data, _stopwatch.Elapsed);
 
-        public bool IsTimePlaced(TimeSpan time)
+        
+        public static bool IsTimePlaced(LeaderboardData data, TimeSpan time)
         {
-            int recordCount = _data.entries.Count(x => x.hasRecord);
+            if (data?.entries == null) return true;
+
+            int recordCount = data.entries.Count(x => x.hasRecord);
             if (recordCount < 10)
                 return true;
 
-            return _data.entries.Any(x => x.hasRecord && x.time > time);
+            return data.entries.Any(x => x.hasRecord && x.time > time);
         }
 
         public void SaveCurrentEntry()
@@ -129,7 +132,7 @@ namespace MobileGameProject.DragRacer
 
         public int GetTimeIndex(TimeSpan time)
         {
-            if (!IsTimePlaced(time))
+            if (!IsTimePlaced(_data, time))
                 return -1;
 
             int betterCount = 0;
@@ -161,7 +164,7 @@ namespace MobileGameProject.DragRacer
             }
 
             TimeSpan currentTime = _stopwatch.Elapsed;
-            if (IsTimePlaced(currentTime))
+            if (IsTimePlaced(_data, currentTime))
             {
                 int insertAt = 0;
                 while (insertAt < displayEntries.Count && displayEntries[insertAt].time < currentTime)
