@@ -4925,6 +4925,14 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1522970570}
+    - target: {fileID: 762083232381975547, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
+      propertyPath: m_RenderingLayersMask.m_Bits
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 762083232381975547, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
+      propertyPath: m_ShadowRenderingLayersMask.m_Bits
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 766709265799173482, guid: 9d33f3aeb472bba438488248f750389c, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -10760,7 +10768,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23
+  m_fontSize: 72
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
