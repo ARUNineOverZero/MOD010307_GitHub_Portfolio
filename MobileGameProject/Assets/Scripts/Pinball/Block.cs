@@ -20,7 +20,12 @@ namespace MobileGameProject.Pinball
 
         public UnityEvent<Block> OnBallCollided;
 
-        protected virtual void Awake() => _startY = transform.localPosition.y;
+        protected virtual void Awake()
+        {
+            _startY = transform.localPosition.y;
+            if (_renderer != null)
+                ApplyColor(ref _propertyBlock, ColorId, _color);
+        }
 
         protected virtual void OnValidate()
         {
@@ -40,6 +45,8 @@ namespace MobileGameProject.Pinball
 
         protected virtual void TriggerCoroutines()
         {
+            if (!gameObject.activeInHierarchy) return;
+            
             if (_moveDownCoroutine == null)
                 _moveDownCoroutine = StartCoroutine(MoveDown());
         }
