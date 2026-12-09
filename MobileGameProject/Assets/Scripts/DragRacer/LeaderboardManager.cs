@@ -113,7 +113,7 @@ namespace MobileGameProject.DragRacer
             if (!IsCurrentTimePlaced())
                 return;
 
-            int slotIndex = FindSlotIndex();
+            int slotIndex = FindSlotIndex(_data);
             var entry = _data.entries[slotIndex];
 
             entry.hasRecord = true;
@@ -122,26 +122,26 @@ namespace MobileGameProject.DragRacer
                 : _leaderBoardInput.text.Substring(0, Math.Min(3, _leaderBoardInput.text.Length)).ToUpper().PadRight(3);
             entry.time = _stopwatch.Elapsed;
 
-            SortEntries();
+            SortEntries(_data);
             Save();
         }
 
         public void ShowWinNameEntry() => _winNameEntry.SetActive(true);
 
-        public int GetCurrentTimeIndex() => GetTimeIndex(_stopwatch.Elapsed);
+        public int GetCurrentTimeIndex() => GetTimeIndex(_data, _stopwatch.Elapsed);
 
-        public int GetTimeIndex(TimeSpan time)
+        public static int GetTimeIndex(LeaderboardData data, TimeSpan time)
         {
-            if (!IsTimePlaced(_data, time))
+            if (!IsTimePlaced(data, time))
                 return -1;
 
             int betterCount = 0;
-            for (int i = 0; i < _data.entries.Length; i++)
+            for (int i = 0; i < data.entries.Length; i++)
             {
-                if (!_data.entries[i].hasRecord)
+                if (!data.entries[i].hasRecord)
                     break;
 
-                if (_data.entries[i].time < time)
+                if (data.entries[i].time < time)
                     betterCount++;
                 else
                     break;
@@ -226,23 +226,23 @@ namespace MobileGameProject.DragRacer
                 .FirstOrDefault();
         }
 
-        private int FindSlotIndex()
+        public static int FindSlotIndex(LeaderboardData data)
         {
-            for (int i = 0; i < _data.entries.Length; i++)
-                if (!_data.entries[i].hasRecord)
+            for (int i = 0; i < data.entries.Length; i++)
+                if (!data.entries[i].hasRecord)
                     return i;
 
             int worstIndex = 0;
-            for (int i = 1; i < _data.entries.Length; i++)
-                if (_data.entries[i].time > _data.entries[worstIndex].time)
+            for (int i = 1; i < data.entries.Length; i++)
+                if (data.entries[i].time > data.entries[worstIndex].time)
                     worstIndex = i;
 
             return worstIndex;
         }
 
-        private void SortEntries()
+        public static void SortEntries(LeaderboardData data)
         {
-            Array.Sort(_data.entries, (x, y) =>
+            Array.Sort(data.entries, (x, y) =>
             {
                 if (!x.hasRecord && !y.hasRecord) return 0;
                 if (!x.hasRecord) return 1;
