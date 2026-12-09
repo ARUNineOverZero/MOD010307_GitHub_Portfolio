@@ -122,7 +122,6 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 - [PinballGame](./MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs)
 - [PlayerInputHandler](./MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs)
 - [TrackWorldRotation](./MobileGameProject/Assets/Scripts/Pinball/TrackWorldRotation.cs)
-- [TriggerBallRelease](./MobileGameProject/Assets/Scripts/Pinball/TriggerBallRelease.cs)
 
 #### ./MobileGameProject/Assets/Scripts/Pinball/Helpers
 - [ColorBlocks](./MobileGameProject/Assets/Scripts/Pinball/Helpers/ColorBlocks.cs)
@@ -179,6 +178,10 @@ _Add links to pull requests showing the development and refinement of this micro
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data.
+ - 2D array grid `BlockColor[,]` for storing block colours, with indexers and row-fullness checks
+ - Collections of predefined falling-block shapes `FallingBlock[][]` plus random selection and orientation
+ - Flood-fill search using a recursive depth first search to collect and clear connected same colour groups
+ - Line clearing algorithm that shifts rows upward and applies group gravity so remaining blocks fall and stack
 
 ### Primary student-authored scripts
 
@@ -228,8 +231,6 @@ The framework documentation should explain how the microgames are connected and 
 - [InputSystem](./MobileGameProject/Assets/Input/InputSystem.cs)
 
 #### Utilities / supporting
-- [LifecycleProbe](./MobileGameProject/Assets/Scripts/Learning/LifecycleProbe.cs)
-- [NewMonoBehaviourScript](./MobileGameProject/Assets/Scripts/Microgames/NewMonoBehaviourScript.cs) _(placeholder / temporary)_
 
 #### SplineNetwork (shared utility / tool support)
 ##### ./MobileGameProject/Assets/Scripts/SplineNetwork
