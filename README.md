@@ -192,6 +192,7 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 - [PR #18 – DR setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/18)
 - [PR #26 – DR leaderboard](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/26)
 - [PR #31 – Instruction panels](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/31)
+- [PR #35 – Dr/unit testing](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/35)
 
 ---
 
