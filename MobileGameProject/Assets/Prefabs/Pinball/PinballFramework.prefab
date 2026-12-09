@@ -59014,7 +59014,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobileGameProject.Pinball.Ball
   _rigidbody: {fileID: 7955345092055124510}
-  _maxVelocity: 100
+  _maxXVelocity: 3
+  _maxZVelocity: 3
 --- !u!1 &4938943635668894833
 GameObject:
   m_ObjectHideFlags: 0
