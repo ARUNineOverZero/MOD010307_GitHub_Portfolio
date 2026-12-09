@@ -61,26 +61,19 @@ After cloning this repository:
 
 ## 1. Movement and Control
 
-**Game title:**  
+**Game title:** Kitchen Waiter  
 **Location:** [Microgame documentation](./Documentation/Microgames/01-Movement-Control/README.md)
 
 **Main technical focus:**  
 Player movement, navigation or aiming using input, vectors, delta time and game state.
+ - Mobile analoguestick input using touch contact and drag
+ - 2D physics based character movement using
+ - delta time and fixed delta time updates
+ - Simple state handling for picking up the tray and table delievery
 
 ### Primary student-authored scripts
 
-### ./MobileGameProject/Assets/Scripts
-- [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
-- [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs)
-
-### ./MobileGameProject/Assets/Scripts/Input
-- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
-- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
-
-### ./MobileGameProject/Assets/Scripts/Input/Virtual
-- [AnalogueStick](./MobileGameProject/Assets/Scripts/Input/Virtual/AnalogueStick.cs)
-
-### ./MobileGameProject/Assets/Scripts/KitchenWaiter
+#### ./MobileGameProject/Assets/Scripts/KitchenWaiter
 - [IPickUp](./MobileGameProject/Assets/Scripts/KitchenWaiter/IPickUp.cs)
 - [KitchenWaiterGame](./MobileGameProject/Assets/Scripts/KitchenWaiter/KitchenWaiterGame.cs)
 - [PlayerInputHandler](./MobileGameProject/Assets/Scripts/KitchenWaiter/PlayerInputHandler.cs)
@@ -88,21 +81,51 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 - [Tray](./MobileGameProject/Assets/Scripts/KitchenWaiter/Tray.cs)
 - [Waiter](./MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs)
 
+#### Supporting input / shared (used by this microgame)
+- [AnalogueStick](./MobileGameProject/Assets/Scripts/Input/Virtual/AnalogueStick.cs)
+- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
+- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
+- [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
+- [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs) 
+
 ### Key pull requests
+
+_Add links to pull requests showing the development and refinement of this microgame._
 
 ---
 
 ## 2. Physics and Interaction
 
-**Game title:**  
+**Game title:** Pinball Breakout  
 **Location:** [Microgame documentation](./Documentation/Microgames/02-Physics-Interaction/README.md)
 
 **Main technical focus:**  
 Physics-based gameplay using forces, velocity, gravity, collisions, triggers or related systems.
+ - Tilted gravity via rotated `Physics.gravity` so the ball rolls downward toward the bat
+ - Flippers driven by torque on a `HingeJoint` `AddTorque` with `ForceMode.VelocityChange` for quick upward hits
+ - Bat movement with `Rigidbody.MovePosition` following touch/pointer input
+ - Ball velocity clamping and physics settings bounce threshold, solver iterations, fixed timestep to control roll, bounce and stability
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+#### ./MobileGameProject/Assets/Scripts/Pinball
+- [Ball](./MobileGameProject/Assets/Scripts/Pinball/Ball.cs)
+- [BallRelease](./MobileGameProject/Assets/Scripts/Pinball/BallRelease.cs)
+- [BallReturn](./MobileGameProject/Assets/Scripts/Pinball/BallReturn.cs)
+- [Bat](./MobileGameProject/Assets/Scripts/Pinball/Bat.cs)
+- [Block](./MobileGameProject/Assets/Scripts/Pinball/Block.cs)
+- [Flipper](./MobileGameProject/Assets/Scripts/Pinball/Flipper.cs)
+- [LightBlock](./MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs)
+- [Lives](./MobileGameProject/Assets/Scripts/Pinball/Lives.cs)
+- [PhysicsSettings](./MobileGameProject/Assets/Scripts/Pinball/PhysicsSettings.cs)
+- [PinballController](./MobileGameProject/Assets/Scripts/Pinball/PinballController.cs)
+- [PinballGame](./MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs)
+- [PlayerInputHandler](./MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs)
+- [TrackWorldRotation](./MobileGameProject/Assets/Scripts/Pinball/TrackWorldRotation.cs)
+- [TriggerBallRelease](./MobileGameProject/Assets/Scripts/Pinball/TriggerBallRelease.cs)
+
+#### ./MobileGameProject/Assets/Scripts/Pinball/Helpers
+- [ColorBlocks](./MobileGameProject/Assets/Scripts/Pinball/Helpers/ColorBlocks.cs)
 
 ### Key pull requests
 
@@ -112,7 +135,7 @@ _Add links to pull requests showing the development and refinement of this micro
 
 ## 3. Timing, State and Logic
 
-**Game title:**  
+**Game title:** DragRacer  
 **Location:** [Microgame documentation](./Documentation/Microgames/03-Timing-State-Logic/README.md)
 
 **Main technical focus:**  
@@ -120,7 +143,21 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+#### ./MobileGameProject/Assets/Scripts/DragRacer
+- [CameraFollow](./MobileGameProject/Assets/Scripts/DragRacer/CameraFollow.cs)
+- [DragRacerGame](./MobileGameProject/Assets/Scripts/DragRacer/DragRacerGame.cs)
+- [EngGameTrigger](./MobileGameProject/Assets/Scripts/DragRacer/EngGameTrigger.cs)
+- [GearSelector](./MobileGameProject/Assets/Scripts/DragRacer/GearSelector.cs)
+- [LeaderboardManager](./MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs)
+- [Pedal](./MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs)
+- [PlayerInputHandler](./MobileGameProject/Assets/Scripts/DragRacer/PlayerInputHandler.cs)
+- [Vehicle](./MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs)
+- [VehicleState](./MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs)
+- [VehicleWheel](./MobileGameProject/Assets/Scripts/DragRacer/VehicleWheel.cs)
+
+#### ./MobileGameProject/Assets/Scripts/DragRacer/UI
+- [Gauge](./MobileGameProject/Assets/Scripts/DragRacer/UI/Gauge.cs)
+- [GearShifter](./MobileGameProject/Assets/Scripts/DragRacer/UI/GearShifter.cs)
 
 ### Key pull requests
 
@@ -130,7 +167,7 @@ _Add links to pull requests showing the development and refinement of this micro
 
 ## 4. Data, Collections and Algorithms
 
-**Game title:**  
+**Game title:** Connect Across  
 **Location:** [Microgame documentation](./Documentation/Microgames/04-Data-Collections-Algorithms/README.md)
 
 **Main technical focus:**  
@@ -138,7 +175,15 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 
 ### Primary student-authored scripts
 
-_Add links to the scripts presented as evidence for this microgame._
+#### ./MobileGameProject/Assets/Scripts/ConnectAcross
+- [AccelerometerTilt](./MobileGameProject/Assets/Scripts/ConnectAcross/AccelerometerTilt.cs)
+- [AFallingBlock](./MobileGameProject/Assets/Scripts/ConnectAcross/AFallingBlock.cs)
+- [ConnectAcrossGame](./MobileGameProject/Assets/Scripts/ConnectAcross/ConnectAcrossGame.cs)
+- [Grid](./MobileGameProject/Assets/Scripts/ConnectAcross/Grid.cs)
+- [GridView](./MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs)
+- [PlayerInputHandler](./MobileGameProject/Assets/Scripts/ConnectAcross/PlayerInputHandler.cs)
+- [ScreenBackground](./MobileGameProject/Assets/Scripts/ConnectAcross/ScreenBackground.cs)
+- [TestAccelerometerTilt](./MobileGameProject/Assets/Scripts/ConnectAcross/TestAccelerometerTilt.cs)
 
 ### Key pull requests
 
@@ -151,6 +196,70 @@ _Add links to pull requests showing the development and refinement of this micro
 See [Framework documentation](./Documentation/Framework.md).
 
 The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
+
+### Primary shared / framework scripts
+
+#### ./MobileGameProject/Assets/Scripts/Framework
+- [AMicrogameBehaviour](./MobileGameProject/Assets/Scripts/Framework/AMicrogameBehaviour.cs)
+- [CountDownMicrogameSession](./MobileGameProject/Assets/Scripts/Framework/CountDownMicrogameSession.cs)
+- [MicrogameSession](./MobileGameProject/Assets/Scripts/Framework/MicrogameSession.cs)
+- [SceneNavigator](./MobileGameProject/Assets/Scripts/Framework/SceneNavigator.cs)
+- [TargetTapGame](./MobileGameProject/Assets/Scripts/Framework/TargetTapGame.cs)
+- [TempSceneLoader](./MobileGameProject/Assets/Scripts/Framework/TempSceneLoader.cs)
+
+#### ./MobileGameProject/Assets/Scripts
+- [ACameraFitter](./MobileGameProject/Assets/Scripts/ACameraFitter.cs)
+- [CameraTarget](./MobileGameProject/Assets/Scripts/CameraTarget.cs)
+- [InstructionPanels](./MobileGameProject/Assets/Scripts/InstructionPanels.cs)
+- [PerspectiveCameraFitter](./MobileGameProject/Assets/Scripts/PerspectiveCameraFitter.cs)
+
+#### ./MobileGameProject/Assets/Scripts/Input
+- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
+- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
+
+#### ./MobileGameProject/Assets/Input
+- [InputSystem](./MobileGameProject/Assets/Input/InputSystem.cs)
+
+#### Utilities / supporting
+- [LifecycleProbe](./MobileGameProject/Assets/Scripts/Learning/LifecycleProbe.cs)
+- [NewMonoBehaviourScript](./MobileGameProject/Assets/Scripts/Microgames/NewMonoBehaviourScript.cs) _(placeholder / temporary)_
+
+#### SplineNetwork (shared utility / tool support)
+##### ./MobileGameProject/Assets/Scripts/SplineNetwork
+- [Spline](./MobileGameProject/Assets/Scripts/SplineNetwork/Spline.cs)
+- [SplineMath](./MobileGameProject/Assets/Scripts/SplineNetwork/SplineMath.cs)
+- [SplineNodePrefab](./MobileGameProject/Assets/Scripts/SplineNetwork/SplineNodePrefab.cs)
+- [SplineSegmentMeshBuilder](./MobileGameProject/Assets/Scripts/SplineNetwork/SplineSegmentMeshBuilder.cs)
+
+##### ./MobileGameProject/Assets/Scripts/SplineNetwork/MeshUtils
+- [CombineMesh](./MobileGameProject/Assets/Scripts/SplineNetwork/MeshUtils/CombineMesh.cs)
+
+### Editor tools (supporting development)
+#### ./MobileGameProject/Assets/Editor/AssetScatter
+- [AssetScatterWindow](./MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs)
+
+#### ./MobileGameProject/Assets/Editor/Utilities
+- [EditorComponentUtility](./MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs)
+
+#### ./MobileGameProject/Assets/Editor/SplineNetwork (and modules)
+- [SplineEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditor.cs)
+- [SplineNodePrefabEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabEditor.cs)
+- [SplineShortcutContext](./MobileGameProject/Assets/Editor/SplineNetwork/SplineShortcutContext.cs)
+- [AActions](./MobileGameProject/Assets/Editor/SplineNetwork/AbstractModules/AActions.cs)
+- [ADrawer](./MobileGameProject/Assets/Editor/SplineNetwork/AbstractModules/ADrawer.cs)
+- [CombineMeshEditor](./MobileGameProject/Assets/Editor/SplineNetwork/MeshUtils/CombineMeshEditor.cs)
+- [SplineActions](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs)
+- [SplineDrawer](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineDrawer.cs)
+- [SplineEditorSettings](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineEditorSettings.cs)
+- [SplineManipulator](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineManipulator.cs)
+- [SplineMeshDrawer](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineMeshDrawer.cs)
+- [SplineSelectionInfo](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineSelectionInfo.cs)
+- [SplineSelector](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineSelector.cs)
+- [SplineNodePrefabActions](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabActions.cs)
+- [SplineNodePrefabDrawer](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabDrawer.cs)
+- [SplineNodePrefabManipulator](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabManipulator.cs)
+- [SplineNodePrefabSelectionInfo](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelectionInfo.cs)
+- [SplineNodePrefabSelector](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs)
 
 ---
 
