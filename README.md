@@ -88,9 +88,15 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 - [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
 - [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs) 
 
+#### ./MobileGameProject/Assets/Scripts/Input
+- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
+- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
+
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+- [PR #8 – Virtual thumb stick](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/8)
+- [PR #9 – Tray and tables](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/9)
+- [PR #10 – KW scene setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/10)
 
 ---
 
@@ -126,9 +132,19 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 #### ./MobileGameProject/Assets/Scripts/Pinball/Helpers
 - [ColorBlocks](./MobileGameProject/Assets/Scripts/Pinball/Helpers/ColorBlocks.cs)
 
+#### ./MobileGameProject/Assets/Scripts/Input
+- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
+
+#### ./MobileGameProject/Assets/Scripts
+- [ACameraFitter](./MobileGameProject/Assets/Scripts/ACameraFitter.cs)
+- [PerspectiveCameraFitter](./MobileGameProject/Assets/Scripts/PerspectiveCameraFitter.cs)
+- [CameraTarget](./MobileGameProject/Assets/Scripts/CameraTarget.cs)
+
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+- [PR #17 – PB setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/17)
+- [PR #29 – PB input controls](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/29)
+- [PR #34 – Fix ball speed and block colour](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/34)
 
 ---
 
@@ -165,9 +181,17 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 - [Gauge](./MobileGameProject/Assets/Scripts/DragRacer/UI/Gauge.cs)
 - [GearShifter](./MobileGameProject/Assets/Scripts/DragRacer/UI/GearShifter.cs)
 
+#### ./MobileGameProject/Assets/Scripts/Input
+- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
+
+#### ./MobileGameProject/Assets/Scripts
+- [InstructionPanels](./MobileGameProject/Assets/Scripts/InstructionPanels.cs)
+
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+- [PR #18 – DR setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/18)
+- [PR #26 – DR leaderboard](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/26)
+- [PR #31 – Instruction panels](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/31)
 
 ---
 
@@ -195,9 +219,17 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 - [ScreenBackground](./MobileGameProject/Assets/Scripts/ConnectAcross/ScreenBackground.cs)
 - [TestAccelerometerTilt](./MobileGameProject/Assets/Scripts/ConnectAcross/TestAccelerometerTilt.cs)
 
+#### ./MobileGameProject/Assets/Scripts/Input
+- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
+
+#### ./MobileGameProject/Assets/Scripts
+- [InstructionPanels](./MobileGameProject/Assets/Scripts/InstructionPanels.cs)
+
 ### Key pull requests
 
-_Add links to pull requests showing the development and refinement of this microgame._
+- [PR #27 – ConnectAcross setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/27)
+- [PR #28 – CA profiling](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/28)
+- [PR #30 – CA rotation direction fix](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/30)
 
 ---
 
@@ -217,19 +249,16 @@ The framework documentation should explain how the microgames are connected and 
 - [TargetTapGame](./MobileGameProject/Assets/Scripts/Framework/TargetTapGame.cs)
 - [TempSceneLoader](./MobileGameProject/Assets/Scripts/Framework/TempSceneLoader.cs)
 
-#### ./MobileGameProject/Assets/Scripts
-- [ACameraFitter](./MobileGameProject/Assets/Scripts/ACameraFitter.cs)
-- [CameraTarget](./MobileGameProject/Assets/Scripts/CameraTarget.cs)
-- [InstructionPanels](./MobileGameProject/Assets/Scripts/InstructionPanels.cs)
-- [PerspectiveCameraFitter](./MobileGameProject/Assets/Scripts/PerspectiveCameraFitter.cs)
+### Key framework pull requests
 
-#### ./MobileGameProject/Assets/Scripts/Input
-- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
-- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
+- [PR #5 – Game scene setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/5)
+- [PR #7 – Framework prefab](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/7)
+- [PR #19 – Countdown session](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/19)
+- [PR #31 – Instruction panels](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/31)
 
 ---
 
-# Editor Extensions (Supporting Development)
+# Editor Extensions
 
 Editor-only tools used to accelerate content creation and scene setup. These are not part of the runtime framework but support development of the microgames and shared systems.
 
@@ -281,6 +310,13 @@ Editor-only tools used to accelerate content creation and scene setup. These are
 - [SplineNodePrefabManipulator](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabManipulator.cs)
 - [SplineNodePrefabSelectionInfo](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelectionInfo.cs)
 - [SplineNodePrefabSelector](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs)
+
+
+### Key editor pull requests
+
+- [PR #11 – PB/spline network](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/11)
+- [PR #12 – EditorComponentUtility](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/12)
+- [PR #20 – Asset scatter](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/20)
 
 ---
 
