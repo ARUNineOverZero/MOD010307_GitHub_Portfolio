@@ -38,72 +38,72 @@ Re-ran the microgame with the debugger attached. Locals confirmed `_shape` was p
 ### Repository Evidence
 **Commit:** [218cf39](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/218cf391e20c4bd882a55a52432667c1a55bf760)  
 **IDE:** JetBrains Rider 2026.1.4  
-**Supporting evidence:** 
-Unity Console showing a `NullReferenceException` in `ConnectAcrossGame.SetBlock()` at line 173.
-![001](./../Testing/ConnectAcross/Images/001/001.png)
+**Supporting evidence:**  
+Unity Console showing a `NullReferenceException` in `ConnectAcrossGame.SetBlock()` at line 173.  
+![001](./../Evidence/Testing/ConnectAcross/Images/001/001.png)
 
-The `SetBlock` method in the `ConnectAcrossGame` class where the exception occurs.
-![002](./../Testing/ConnectAcross/Images/001/002.png)
+The `SetBlock` method in the `ConnectAcrossGame` class where the exception occurs.  
+![002](./../Evidence/Testing/ConnectAcross/Images/001/002.png)
 
-Attaching the debugger to the Unity Editor.
-![003](./../Testing/ConnectAcross/Images/001/003.png)
+Attaching the debugger to the Unity Editor.  
+![003](./../Evidence/Testing/ConnectAcross/Images/001/003.png)
 
-Enabling Debug Mode so the debugger can attach.
-![004](./../Testing/ConnectAcross/Images/001/004.png)
+Enabling Debug Mode so the debugger can attach.  
+![004](./../Evidence/Testing/ConnectAcross/Images/001/004.png)
 
-Breakpoint placed on the line that accesses `_activeBlock`.
-![005](./../Testing/ConnectAcross/Images/001/005.png)
+Breakpoint placed on the line that accesses `_activeBlock`.  
+![005](./../Evidence/Testing/ConnectAcross/Images/001/005.png)
 
-Debugger hover showing a valid `FallingBlock` with its shape populated.
-![006](./../Testing/ConnectAcross/Images/001/006.png)
+Debugger hover showing a valid `FallingBlock` with its shape populated.  
+![006](./../Evidence/Testing/ConnectAcross/Images/001/006.png)
 
-Stepping through the code to inspect values.
-![007](./../Testing/ConnectAcross/Images/001/007.png)
+Stepping through the code to inspect values.  
+![007](./../Evidence/Testing/ConnectAcross/Images/001/007.png)
 
-Showing the line passes without error
-![008](./../Testing/ConnectAcross/Images/001/008.png)
+Showing the line passes without error  
+![008](./../Evidence/Testing/ConnectAcross/Images/001/008.png)
 
-Adding the condition `_activeBlock is DestructionBlock` to the breakpoint so it breaks only if true.
-![009](./../Testing/ConnectAcross/Images/001/009.png)
+Adding the condition `_activeBlock is DestructionBlock` to the breakpoint so it breaks only if true.  
+![009](./../Evidence/Testing/ConnectAcross/Images/001/009.png)
 
-Debugger hover on a `DestructionBlock` showing `_shape` is `null`. Accessing `Columns` or `Rows` throws the `NullReferenceException`.
-![010](./../Testing/ConnectAcross/Images/001/010.png)
+Debugger hover on a `DestructionBlock` showing `_shape` is `null`. Accessing `Columns` or `Rows` throws the `NullReferenceException`.  
+![010](./../Evidence/Testing/ConnectAcross/Images/001/010.png)
 
-Stepping into the executing code to see where the error originates.
-![011](./../Testing/ConnectAcross/Images/001/011.png)
+Stepping into the executing code to see where the error originates.  
+![011](./../Evidence/Testing/ConnectAcross/Images/001/011.png)
 
 Using locals to investigate the `_shape` field.
-![012](./../Testing/ConnectAcross/Images/001/012.png)
+![012](./../Evidence/Testing/ConnectAcross/Images/001/012.png)
 
-Adding a breakpoint to the constructor of `DestructionBlock`
-![013](./../Testing/ConnectAcross/Images/001/013.png)
+Adding a breakpoint to the constructor of `DestructionBlock`  
+![013](./../Evidence/Testing/ConnectAcross/Images/001/013.png)
 
-Looking at locals confirming `shape` has a value but `_shape`  does not, also `Columns` and `Rows` are throwing exceptions.
-![014](./../Testing/ConnectAcross/Images/001/014.png)
+Looking at locals confirming `shape` has a value but `_shape`  does not, also `Columns` and `Rows` are throwing exceptions.  
+![014](./../Evidence/Testing/ConnectAcross/Images/001/014.png)
 
-Fixed the constructor making `shape = shape;` which does nothing to `_shape = shape;` Stoped at breakpoint.
-![015](./../Testing/ConnectAcross/Images/001/015.png)
+Fixed the constructor making `shape = shape;` which does nothing to `_shape = shape;` Stoped at breakpoint.  
+![015](./../Evidence/Testing/ConnectAcross/Images/001/015.png)
 
 Stepping out to check the objects values after construction.
-![016](./../Testing/ConnectAcross/Images/001/016.png)
+![016](./../Evidence/Testing/ConnectAcross/Images/001/016.png)
 
-Outside of the constructor on the line right after.
-![017](./../Testing/ConnectAcross/Images/001/017.png)
+Outside of the constructor on the line right after.  
+![017](./../Evidence/Testing/ConnectAcross/Images/001/017.png)
 
-Peaking at the values inside of the `DestructionBlock` block, which confirms that `_shape` has a value while `Columns` and `Rows` are showing values.
-![018](./../Testing/ConnectAcross/Images/001/018.png)
+Peaking at the values inside of the `DestructionBlock` block, which confirms that `_shape` has a value while `Columns` and `Rows` are showing values.  
+![018](./../Evidence/Testing/ConnectAcross/Images/001/018.png)
 
-Returned to the conditional break point to check we are getting passed it now.
-![019](./../Testing/ConnectAcross/Images/001/019.png)
+Returned to the conditional break point to check we are getting passed it now.  
+![019](./../Evidence/Testing/ConnectAcross/Images/001/019.png)
 
-Confirmed we are executing the rest of the code without exception.
-![020](./../Testing/ConnectAcross/Images/001/020.png)
+Confirmed we are executing the rest of the code without exception.  
+![020](./../Evidence/Testing/ConnectAcross/Images/001/020.png)
 
-Realised we crashed hitting `public override BlockColor this[int column, int row]` due to not being implamented.
-![021](./../Testing/ConnectAcross/Images/001/021.png)
+Realised we crashed hitting `public override BlockColor this[int column, int row]` due to not being implamented.  
+![021](./../Evidence/Testing/ConnectAcross/Images/001/021.png)
 
-Removed due to the base implamentation was all that was needed for the destruction block.
-![022](./../Testing/ConnectAcross/Images/001/022.png)
+Removed due to the base implamentation was all that was needed for the destruction block.  
+![022](./../Evidence/Testing/ConnectAcross/Images/001/022.png)
 
 ## Debugging Example 2
 
