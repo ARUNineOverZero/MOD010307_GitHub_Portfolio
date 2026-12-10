@@ -78,7 +78,13 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21
 4. Bat Movement
 
 
+5. Block Collision and Events
 
+
+6. Win / Lose Tracking with Collections
+
+
+7. Framework Integration
 
 
 
@@ -92,25 +98,46 @@ Relevant concepts may include variables and data types, methods and parameters, 
 Briefly explain one or two important programming decisions, including alternatives, limitations or trade-offs where appropriate.
 
 ## Testing
-Summarise the main testing carried out for this game.
+All microgames were tested continuously during development rather than only at the end. After each meaningful change I ran the game and checked the Unity Console for errors or warnings.
 
-Detailed evidence should be recorded in [Testing documentation](../../Documentation/Testing.md).
+When an exception occurred I used the console link to jump to the relevant line. If the error message alone did not explain the problem, I placed breakpoints and stepped through the code (step into, step over, step out) while using watches and the Locals window to inspect variable values at that moment. Conditional breakpoints were used when I needed to stop only under specific conditions
+
+`Debug.Log` was used to output key values during play, and the Inspector was used to watch live values on components when a continuous log would have been too noisy. The same process was applied across all four microgames.
+
+Detailed evidence should be recorded in [Testing documentation](./../../../Evidence/Testing/README.md)
 
 ## Development History
-**Relevant feature branch:** `feature/...`
+**Relevant feature branch:** 
+`main` (Active)
+`development` (Active)
+`pb/setup` (merged and deleted)
+`pb/inputControls`(merged and deleted)
+`fix/pbBallSpeedAndBlockColour` (merged and deleted)
 
 **Relevant pull request(s):**
-- #
+- #17 – Initial setup
+- #29 – Input controls
+- #34 – Ball speed and block colour fixes
 
 **Important commits:**
-- 
-- 
+- [514da90](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/514da90) — Added PhysicsSettings to scale the world to 1 unit = 1 cm and 1 mass = 1 g, with tilted gravity
+- [18a990a](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/18a990a) — Added BallReturn so the ball resets, plus contact counting on blocks
+- [8c4441c](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/8c4441c) — Added event to BallReturn and wired win/lose conditions (destroy all blocks or lose all lives)
+- [098dd26](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/098dd26) — Added camera fitter so the play area stays visible on different aspect ratios
+- [6c3ac80](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/6c3ac80) — Split ball max velocity into separate X and Z limits and fixed block colour on Awake
 
 Do not reproduce information here if it is already clearly documented in the linked pull request.
 
 ## Current Limitations
-- 
-- 
+- Gravity and solver settings are applied globally and only restored on destroy.
+- 'PhysicsSettings' limits the the backboard shape and angle tilt would prevent more interesting shaped backboars with different elevations.
+- 'Ball' velocity clamping could have been set using `ScriptableObject`  for different settings per ball 
 
 ## Demonstration
-`Evidence/Media/...`
+
+[Win Condition Video](./Video/WinCondition-1.mp4)
+Shows the ball clearing the remaining blocks and the game ending in a win.
+
+[Lose Condition Video](./Video/LoseCondition-1.mp4)
+Shows the ball being lost three times until no lives remain and the game ends in a loss.
+
