@@ -127,7 +127,6 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 - [PinballController](./MobileGameProject/Assets/Scripts/Pinball/PinballController.cs)
 - [PinballGame](./MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs)
 - [PlayerInputHandler](./MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs)
-- [TrackWorldRotation](./MobileGameProject/Assets/Scripts/Pinball/TrackWorldRotation.cs)
 
 #### ./MobileGameProject/Assets/Scripts/Pinball/Helpers
 - [ColorBlocks](./MobileGameProject/Assets/Scripts/Pinball/Helpers/ColorBlocks.cs)
