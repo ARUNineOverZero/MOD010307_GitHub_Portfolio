@@ -68,6 +68,18 @@ RespawnBall() resets both linear and angular velocity and moves the ball back to
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L34-L39
 
+3. Flipper Torque
+`Flipper` stores a bool `_isFlipped`, `OnPress()` sets it to true and `OnRelease()` sets it to false while `FixedUpdate()` triggers `Flip(float torqueAmount)` setting a torque amount based on _isFlipped being true or false. `Flip(float torqueAmount)` applys the force to the `Rigidbody`:
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Flipper.cs#L18-L24
+
+`[SerializeField] private HingeJoint _hinge;` has been set up in the scene view to add limits to the rotation of the `Rigidbody`.
+
+4. Bat Movement
+
+
+
+
 
 
 Briefly explain the most important programming structures used in this microgame.
