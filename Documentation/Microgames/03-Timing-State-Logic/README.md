@@ -86,17 +86,24 @@ Gauges are updated from these values in `UpdateGauges()`.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L129-L133
 
-3. **Gear Shifting**
-`TryShiftGear` checks the clutch value. Shifts are rejected `OnShiftRejected` is invoked, unless the clutch is above 0.75 or the target is Neutral. Neutral is always allowed so the stick can recover. 
+1. **Gear Shifting**
+`TryShiftGear` checks the clutch value. Shifts are rejected and `OnShiftRejected` is invoked unless the clutch is above 0.75 or the target is Neutral. Neutral is always allowed so the stick can recover.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L239-L245
 
 `OnShiftRejected` is wired into `GearShifter.ResetToNeutral(Vehicle vehicle)`.
+
 ![001](./../../../Evidence/Media/DragRacer/001.png)
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/DragRacer/UI/GearShifter.cs#L97-L102
 
-4. **Pedals and Input**
+`GearSelector` stores the requested gear from the gear stick. `InGearState` reads `RequestedGear` each update. When the gear is not Neutral it looks up the ratio and calculates wheel torque (`engineTorque * ratio * FinalDrive * clutchFactor`), then passes that torque to `ApplyMotorTorque`. This is where the selected gear actually affects acceleration.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L45-L76
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/GearSelector.cs
+
+1. **Pedals and Input**
 Each of the `Pedals` clutch, brake, and accelerator stores a clamped `float` 0-1 `Value` which updates on a press and drag upwards input
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L17-L18
@@ -109,20 +116,56 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L79-L82
 
-The `Vehicle` reads the values when applying torque and brake torque in the `ApplyMotorTorque(float motorTorque, float brakeTorque)` from the `VehicleState`s, or checking if the clutch it greater than or equale to the.
+The `Vehicle` reads the values when applying torque and brake torque.
 
-https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L27-L37
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L31-L37
+
+`ApplyMotorTorque(float motorTorque, float brakeTorque)` from the `VehicleState`s.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L28
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L71
 
 1. **Finish and Leaderboard**
+`DragRacerGame` extends the `AMicrogameBehaviour.Begin(MicrogameSession session)` method and executes the `LeaderboardManager.StartWatch()` method which starts the stopwatch.
 
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/DragRacerGame.cs#L15-L19
 
-2. **Framework Integration**
+`LeaderboardManager.StartWatch()` restarts the `Stopwatch` which starts the `Stopwatch` from zero the getting the highest time on the leaderboard.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs#L67-L75
+
+`EngGameTrigger._microgameBehaviour.EndGame()` is trigged `OnTriggerExit(Collider other)` methods of the which checks if a `Rigidbody` leaves after entering the bounds of `EngGameTrigger` collider set to `Collider.IsTrigger`.
+
+`EndGame()` then stops the `Stopwatch` inside the `LeaderboardManager` then updates the display panel and checks if the current time is a placed time, meaning there is less than 10 times stored or the current time is less than any of the stored times in the `LeaderBoardManager`.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/DragRacerGame.cs#L21-L31
+
+`LeaderboardEntry` is used as a `[System.Serializable]` making it easy to write to file `TimeSpan` is not `Serializable` so we also store a `long timeTicks` which can be stored.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs#L11-L18
+
+`LeaderboardData` stores 10 records and creates all of them including ones that have no value created on its constructor.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs#L25-L30
+
+`LeaderboardManager` stores the values in `Application.persistentDataPath` and runs `Load` on `Awake()`
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs#L58-L65
+
+`IsTimePlaced()` which is the deciding factor on if the player has won or lost checks if the record `hasRecord` and that the entry time is greater than the current time.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs#L104-L109
+
 
 ## Development Decisions
+
+**State Machine for `Vehicle`**
+A small state machine was used instead of a large `Update()` method with `if` or `switch`. 
+This split up the code and simplified the process, allowing the `Vehicle.Update` to execute `VehicleState.Update()` without checking.
+
+**Clutch threshold for shifting**  
+Shifts require the clutch to be above 0.75 except for Neutral.  
 
 ## Testing
 
