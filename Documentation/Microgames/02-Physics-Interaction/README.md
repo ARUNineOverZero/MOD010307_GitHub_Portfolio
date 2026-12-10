@@ -1,12 +1,15 @@
 # Microgame: Pinball Breakout
 
 ## Concept
+
 Pinball breakout is a combination of breakout place on a pinball board, which means it simulates that angled tilt of a pinball board. This means the balls velocity will eventually want to fall down, that's where the pinball flippers on the side of you bat comes in, using those you are able to generate more force back up to help you destroy the breakout blocks. To balance properly with breakout the ball's physics setting has a maximum bounce, meaning after just one good flick you keep a back and forth with the blocks at the top of the board. The player has threee balls to use one by one to destroy all of the blocks leading to a win, where as if all balls are lost, the game too is lost.
 
 ## Player Action
+
 The player moves the bat left and right by using the primary touch (first finger placed when no fingers are on the screen) when the player places a secondary touch left or right of the primary that will trigger the flipper on the side of their secondary touch in relation to the primary touch, releasing the secondary touch will deactivate the flipper.
 
 ## Success / Failure
+
 **Success condition:**  
 Destroy all the blocks
 
@@ -14,6 +17,7 @@ Destroy all the blocks
 Loose all balls 3 times
 
 ## Main Programming Focus
+
 This microgame primarily demonstrates:
 - Physics driven gameplay
   - Tilted gravity
@@ -117,14 +121,24 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L17-L33
 
 ## Development Decisions
-Briefly explain one or two important programming decisions, including alternatives, limitations or trade-offs where appropriate.
+
+**Tilted gravity instead of pure 2D physics**
+Gravity is rotated by an angle of 1degree in the `x` axis and the `Ball`'s `Rigidbody` was constrained in the `y` axis. This gives the `Ball` a constant downward force in relation to the tilt of what a pinball board tilt would have produced without allowing the `Ball` to have that Breakout style bounce without bouncing against the backboard and the glass of the machine.
+
+**`Rigidbody.MovePosition` for the `Bat`**
+The bat moves using `MovePosition` in the `FixedUpdate` rather than setting the `transform.position` directly, this prevents teleportation of the `Bat` and allows the physics system to calculate the correct `linearVelocity` that would be applied to the back for any other `Rigidbody`'s that would come into contact with the `Bat`.
+
+**Framework timer removed**  
+The shared framework timer was removed so the lose condition could be driven entirely by remaining lives instead of a countdown.
 
 ## Testing
-All microgames were tested continuously during development rather than only at the end. After each meaningful change I ran the game and checked the Unity Console for errors or warnings.
+For Pinball Breakout the following specific cases were tested once the win and lose conditions were in place:
 
-When an exception occurred I used the console link to jump to the relevant line. If the error message alone did not explain the problem, I placed breakpoints and stepped through the code (step into, step over, step out) while using watches and the Locals window to inspect variable values at that moment. Conditional breakpoints were used when I needed to stop only under specific conditions
-
-`Debug.Log` was used to output key values during play, and the Inspector was used to watch live values on components when a continuous log would have been too noisy. The same process was applied across all four microgames.
+- **Win condition** – Played a full game and destroyed every block. Confirmed `BlockDestroyed` removed each block from `_blockList` and that `Win()` was called when the list became empty.
+- **Lose condition** – Deliberately lost all three balls. Confirmed each drain triggered `BallReturn`, decremented the life count, updated the visual indicators, and called `Lose()` on the final life.
+- **Ball speed** – Let the ball run for an extended period against the top blocks. Verified the separate X and Z velocity clamps kept the ball controllable and prevented the earlier problem where high X speed killed Z momentum.
+- **Bat movement** – Moved the bat quickly from one side of the board to the other while the ball was in contact. Confirmed `MovePosition` pushed the ball cleanly without teleporting or clipping.
+- **Restart** – Ended a game (both win and lose) and started a new session. Confirmed block events were unsubscribed and re-subscribed correctly in `Begin` and that the camera re-fitted.
 
 Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
@@ -137,9 +151,9 @@ Detailed evidence should be recorded in [Testing documentation](../../Testing.md
 `fix/pbBallSpeedAndBlockColour` (merged and deleted)
 
 **Relevant pull request(s):**
-- #17 – Initial setup
-- #29 – Input controls
-- #34 – Ball speed and block colour fixes
+- [#17 – Initial setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/17)
+- [#29 – Input controls](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/29)
+- [#34 – Ball speed and block colour fixes](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/34)
 
 **Important commits:**
 - [514da90](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/514da90) — Added PhysicsSettings to scale the world to 1 unit = 1 cm and 1 mass = 1 g, with tilted gravity

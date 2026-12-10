@@ -4,6 +4,14 @@ This document records representative evidence of testing and debugging across th
 
 Testing should focus on meaningful risks, behaviours and edge cases rather than producing a large generic checklist.
 
+## Testing Practice While Developing
+
+All microgames were tested continuously during development rather than only at the end. After each meaningful change I ran the game and checked the Unity Console for errors or warnings.
+
+When an exception occurred I used the console link to jump to the relevant line. If the error message alone did not explain the problem, I placed breakpoints and stepped through the code (step into, step over, step out) while using watches and the Locals window to inspect variable values at that moment. Conditional breakpoints were used when I needed to stop only under specific conditions
+
+`Debug.Log` was used to output key values during play, and the Inspector was used to watch live values on components when a continuous log would have been too noisy. The same process was applied across all four microgames.
+
 ## Testing Overview
 
 | Microgame / System | Test Focus | Technique Used | Result |
