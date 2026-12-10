@@ -85,7 +85,7 @@ The `localX` parameter is then clamped using `Mathf.Clamp` using `_minX` and `_m
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L47-L54
 
-The `_desiredPositionX` is used in the `FixedUpdate()` method to position the `Rigidbody` of the `Bat` using the `Rigidbody.MovePosition` method which allows it to calculate the velocity it takes to make the jump.
+The `_desiredPositionX` is used in the `FixedUpdate()` method to position the `Rigidbody` of the `Bat` using `Rigidbody.MovePosition`. `MovePosition` allows the physics engine to calculate the velocity needed between its current position and the new location, when using `transform.positon = new Vector3(_desiredPositionX, worldPosition.y, worldPosition.z);` would cause the `Bat` to teleport to the new location.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L29-L35
 
@@ -95,14 +95,48 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea
 
 
 5. Block Collision and Events
+Each `Block`'s `OnCollisionEnter` method is triggered when a `Rigidbody` comes in contact with it. If the colliding object has a `Ball` Component it:
+  1. Invokes the `UnityEvent<Block> OnBallCollided` passing itself in as a parameter.
+  2. Triggers thre `TriggerCoroutines()`
+  3. Increments the contact counter
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L73-L82
 
 
 6. Win / Lose Tracking with Collections
+`PinballGame` stores a reference to all blocks in an array  and a `List<Block>`.
 
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L14-L15
+
+Which are retrieved by the using `GetComponentsInchildren<Block>()` on the `_blockParent` field.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L25
+
+`PinballGame` is subscribed to every `Block`'s `OnBallCollided` event on the `Begin` method.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L25-L28
+
+`_blockList` holds all of the active blocks, so its first cleared using `Clear()` then `AddRange(_blocks)` to populate the list.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L30-L32
+
+When the `Ball` collides with a `Block` it triggers the `BlockDestroyed(Block block)` method which removes it from the list. If the `_blockList` is empty it executes the `Win()` method of `AMicrogameBehaviour`
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L42-L47
+
+When a `Ball` enters the trigger `BallReturn` it runs the `RespawnBall()` method which returns the ball to its original position and Invokes the `OnBallReturn` `UnityEvent`.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/BallReturn.cs#L10-L17
+
+The `OnBallReturn` is wired into `PinallGame.RemoveLife()` which uses the `Lives.RemoveLife()` method to update the visaul life representation and check if there are any lives left. If `_lives.Count == 0` then the `AMicrogameBehaviour.Lose()` method is called which ends the game.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L35-L40
 
 7. Framework Integration
 
+`PinballGame` Inherits from `AMicrogameBehaviour` and overrides the `Begin(MicrogameSession session)` method. This is where it wires the events, and moves the camera to fit the target block. Other behaviour is kept in their own component like `Ball`, `Flipper`, `Bat`, and `Physics`.
 
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L17-L33
 
 Briefly explain the most important programming structures used in this microgame.
 
