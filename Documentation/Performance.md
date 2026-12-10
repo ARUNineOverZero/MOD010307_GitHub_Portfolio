@@ -77,9 +77,10 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/a904ca07b4006
 
 
 ## Evaluation
-Was the optimisation worthwhile?
+Reusing the buffers removed most of the allocations that occurred when blocks were destroyed. The measured CPU time on those frames dropped and the short spikes became less noticeable, although the time still varies with the size of the group being destroyed and the amount of gravity work that follows.
 
-Consider actual performance improvement, responsiveness, memory use, battery-sensitive work, maintainability, code readability, development time and limitations of the measurements.
+The change was worthwhile, but not essential at the grid size used for the phone. On the target device the spikes could have been ignored. If the game moved to PC, a tablet, or allowed the player to set a larger grid size, the buffers would help keep frame time consistent at a small memory cost and with less garbage collection.
 
 ## Further Work
-- 
+- Repeat the before/after capture on a physical Android device.
+- Invistigate the cost of `RefreshCellColor`  as it loops over every block each frame and sets the colour even if the colour hasn't changed, this works for the 35 vertical blocks but when increasing the scale it has an impact on performance.
