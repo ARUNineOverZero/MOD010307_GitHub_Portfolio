@@ -126,8 +126,6 @@ Do not reproduce information here if it is already clearly documented in the lin
 
 ## Demonstration
 
-
-![Win Condition](./Video/WinPlaced-1.mp4)
-![Win Condition](./Video/WinLeaderNotFull-1.mp4)
-![Win Condition](./Video/LoseNotInTime-1.mp4)
-`Evidence/Media/...`
+[Win - Placed](./Video/WinPlaced-1.mp4)
+[Win - Leaderboard not full](./Video/WinLeaderNotFull-1.mp4)
+[Lose - Time slower than 10th place](./Video/LoseNotInTime-1.mp4)
