@@ -74,7 +74,7 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Flipper.cs#L18-L24
 
 `[SerializeField] private HingeJoint _hinge;` has been set up in the scene view to add limits to the rotation of the `Rigidbody`.  
-[Hinge Join on the Flipper Prefab](./../../../Evidence/Media/PinballBreakout/Images/001.png)
+![Hinge Join on the Flipper Prefab](./../../../Evidence/Media/PinballBreakout/Images/001.png)
 
 4. Bat Movement
 
