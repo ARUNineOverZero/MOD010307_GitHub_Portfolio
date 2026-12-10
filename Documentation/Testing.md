@@ -26,24 +26,31 @@ Techniques may include structured playtesting, Unity Console / engine diagnostic
 ## Debugging Example 1
 
 ### Problem
+
 A `NullReferenceException` occurred in `ConnectAcrossGame.SetBlock()` when a `DestructionBlock` was selected.
 
 ### Reproduction
+
 Play the ConnectAcross microgame until a DestructionBlock is spawned. The exception appears in the Unity Console on the line that accesses `_activeBlock.Columns` or `Rows`.
 
 ### Diagnosis
+
 Attached the Rider 2026.1.4 debugger. Used a conditional breakpoint (`_activeBlock is DestructionBlock`) and stepped into the constructor. Locals showed the `shape` parameter held a value while the private `_shape` field remained null.
 
 ### Cause
+
 The constructor was written as `shape = shape;` which assigned the parameter to itself and left the field uninitialised.
 
 ### Fix
+
 Changed the assignment to `_shape = shape;`. Also removed an unnecessary override of the indexer that was throwing because it was not implemented.
 
 ### Validation
+
 Re-ran the microgame with the debugger attached. Locals confirmed `_shape` was populated and `Columns`/`Rows` returned values. No further NullReferenceException occurred.
 
 ### Repository Evidence
+
 **Commit:** [218cf39](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/218cf391e20c4bd882a55a52432667c1a55bf760)  
 **IDE:** JetBrains Rider 2026.1.4  
 **Supporting evidence:**  
@@ -116,28 +123,35 @@ Removed due to the base implamentation was all that was needed for the destructi
 ## Debugging Example 2
 
 ### Problem
+
 The game crashed or entered an invalid state when the player shifted gears without the clutch held above the required threshold.
 
 ### Reproduction
+
 1. Start a Drag Racer run.
 2. Without the clutch above 75%, drag the gear stick to a new gear (or attempt a shift that is rejected).
 3. The gear stick and vehicle state become inconsistent, leading to a crash or broken behaviour.
 
 ### Diagnosis
+
 Reported during playtesting. Investigation of the shift logic showed that rejected shifts did not correctly reset the gear stick, and shifting to Neutral was incorrectly blocked when the clutch was low. This left the visual gear stick and the vehicle’s actual gear out of sync.
 
 ### Cause
+
 `TryShiftGear` rejected any shift (including Neutral) when the clutch was below 75%. The rejection event did not pass enough context for the gear stick to recover, and `ResetToNeutral` did not update the vehicle’s gear state.
 
 ### Fix
+
 - Neutral shifts are now always allowed, even with low clutch.
 - `OnShiftRejected` was changed to `UnityEvent<Vehicle>` so the gear stick receives the vehicle reference.
 - `ResetToNeutral` now takes a `Vehicle` and calls `TryShiftGear(Gear.Neutral)` to keep the stick and vehicle in sync.
 
 ### Validation
+
 After the change, attempting to shift without sufficient clutch no longer leaves the gear stick and vehicle out of sync. Neutral can be selected freely, and rejected shifts correctly reset the stick.
 
 ### Repository Evidence
+
 **Issue:** [Crash when shifting without clutch](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/21)  
 **Commit:** [98d818b](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/98d818bd1d14f37bb72f787ad88662c0441a8230)
 **Supporting evidence:** [Raw response data](./DragRacer/Playtest/Drag%20Racer%20Playtest%20%E2%80%94%20Controls%20Feedback.xlsx)
@@ -145,31 +159,28 @@ After the change, attempting to shift without sufficient clutch no longer leaves
 ## Debugging Example 3
 
 ### Problem
+
 The ball x velocity didn't eat the whole of the max velocity meaning it would slow the ball down and ruin the experience of the game.
 
 ### Cause
+
 A single `_maxVelocity` value was too low to be shared if the x velocity got to high it would kill the z axis speed.
 
 ### Fix
+
 - Split velocity clamping into `_maxXVelocity` and `_maxZVelocity`, letting them both have speed that fun without effecting each other.
 
 ### Validation
+
 Playtested the microgame. Ball speed stayed controllable and blocks appeared with the correct colour from the first frame.
 
 ### Repository Evidence
+
 **Pull request:** [#34](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/34)  
 **Commit:** [6c3ac80](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/6c3ac80)
 
-## Debugging Example 4
-
-### Problem
-### Reproduction
-### Diagnosis
-### Cause
-### Fix
-### Validation
-
 ### Repository Evidence
+
 **Commit:**  
 **Pull request:**  
 **Supporting evidence:**  
@@ -199,10 +210,7 @@ Edit Mode unit tests were added for the Drag Racer leaderboard so ranking and pl
 **Commit:** [aaa00d4](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/aaa00d4fd0787a1252b253fe1b496b65ea6e8147)
 
 ## Evaluation
-Briefly evaluate the testing techniques you used.
 
-## AI-Assisted Testing or Debugging
-If generative AI was used to suggest tests, interpret errors or support debugging, identify the relevant pull request or activity here.
+Combining continuous developer playtesting, Unity Console checks and targeted IDE debugging tools caught most issues before they reached a playtester. One issue was still found early in the test because of a recent change to how the game worked. I was able to fix it and push another build during the session, so the tester could continue and give feedback on the rest of the game without working around the bug. The unit tests on the leaderboard gave a quick way to check that the functionality still worked after later changes, but I can see how they could have been added earlier and used throughout development.
 
-**Relevant evidence:**
-- 
+One limitation of the testing (apart from the playtest) was that most of it was done on PC. This meant I sometimes had to guess whether a control would work before sending it to the device. Each device test required building an APK and installing it directly. Something like Unity Remote would have helped if I had taken the time to set it up.
