@@ -77,6 +77,21 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21
 ![Hinge Join on the Flipper Prefab](./../../../Evidence/Media/PinballBreakout/Images/001.png)
 
 4. Bat Movement
+`Bat` recieves a screen position via `UpdatePosition(Vector3 position)` from `PinballController`'s `FixedUpdate` method. This is used to create a `Ray` from the `Camera`'s `ScreenPointToRay(position)` method. Using `Physics.Raycast(ray, out RaycastHit hit)` we try to ray cast into the scene from the perspective of the `Camera` controlled by the `Ray`. If there is a hit the `Physics.Raycast` returns `true` and populates the `out RaycastHit hit` with a value which we can then use inside the `if` statements body. Using the `Bat`'s `Transform` we can access its parent `Transform` and use the `InverseTransformPoint` method to get the local position from the world position stored in the `RaycastHit.point` and pass `SetXLocalPosition(float localX)` the localised x value from the `Vector3`
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L37-L45
+
+The `localX` parameter is then clamped using `Mathf.Clamp` using `_minX` and `_maxX` fields as the low and high limit of the `Mathf.Clamp` parameters. This then sets the `_desiredPositionX` as a world xPosition
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L47-L54
+
+The `_desiredPositionX` is used in the `FixedUpdate()` method to position the `Rigidbody` of the `Bat` using the `Rigidbody.MovePosition` method which allows it to calculate the velocity it takes to make the jump.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L29-L35
+
+The `_desiredPositionX` is set in the `Start()` method so the bat does not update to world zero in the `x` axis.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L27
 
 
 5. Block Collision and Events
