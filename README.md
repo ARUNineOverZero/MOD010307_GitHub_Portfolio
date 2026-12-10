@@ -31,32 +31,6 @@ The repository history, branches and pull requests form part of the assessment e
 
 ---
 
-## Creating the Unity Project
-
-After cloning this repository:
-
-1. Open Unity Hub.
-2. Create a new Unity 6 project.
-3. Set the project name to `MobileGameProject`.
-4. Set the project location to the root folder of this repository.
-5. Unity should create the folder:
-
-   `MobileGameProject/`
-
-6. Confirm that the Unity project contains:
-
-   - `MobileGameProject/Assets/`
-   - `MobileGameProject/Packages/`
-   - `MobileGameProject/ProjectSettings/`
-
-7. Open the project in Unity and confirm that it runs correctly.
-8. Commit the newly created Unity project files to the repository.
-9. Delete this **Creating the Unity Project** section from the README once setup is complete.
-
-> The Unity project may use a different suitable name if preferred. It should be created directly within the root of this repository rather than inside an additional manually-created project folder.
-
----
-
 # Microgames
 
 ## 1. Movement and Control
