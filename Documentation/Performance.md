@@ -6,41 +6,55 @@
 **Engine profiling or measurement tool used:** Unity Profiler
 
 ## Initial Observation
-Profiling markers were added to track method execution time and frame details in ConnectAcross. The goal was to identify where time was being spent during gameplay and whether any methods were causing noticeable frame-time spikes.
+
+Talk about the spikes in the profiling
 
 ## Baseline Measurement
 
 | Measure | Before |
 |---|---:|
-| Frame time | 25.69|
-| CPU | 25.69|
+| Frame time | 3.44ms|
+| CPU | 3.44ms|
 | GPU | --|
-| Memory | |
-| Allocations | |
-| Draw calls | |
-| Other | |
+| Memory | 3.68gb|
+| Allocations | 0b|
+| Draw calls | 668|
 
 ![001](./../Evidence//Performance/ConnectAcross/001.png)
 
-## Analysis
-Explain what the profiler or measurement suggested.
+## GC Spike Measurement
 
-Where relevant, relate the problem to code structure, repeated work, data handling, allocations, rendering, physics, searching or sorting, algorithmic efficiency or Big O notation.
+| Measure | Before |
+|---|---:|
+| Frame time | 3.21ms|
+| CPU | 3.21ms|
+| GPU | --|
+| Memory | 3.68gb|
+| Allocations | 25.0kb|
+| Draw calls | 564|
+
+![002](./../Evidence//Performance/ConnectAcross/002.png)
+
+## Analysis
+Adding the markers and looking at the data behind the spike 
 
 ## Change Implemented
 Explain what you changed and why.
 
-**Relevant commit / pull request:**
-- 
+**Pull Request:** [PR #28 – CA profiling](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/28)
 
 ## Results
 
 | Measure | Before | After | Difference |
 |---|---:|---:|---:|
-| | | | |
-| | | | |
+| CPU | 5.81ms | 3.15ms | 2.66ms |
+| Allocations | 15.6kb| 2.8kb| 12.8kb |
 
-![002](./../Evidence//Performance/ConnectAcross/002.png)
+![003](./../Evidence//Performance/ConnectAcross/003.png)
+**Commit Hash:** [94347d1](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/94347d1efe7a97bcc27c97739251374f61d680ce)
+
+![004](./../Evidence//Performance/ConnectAcross/004.png)
+**Commit Hash:** [a904ca0](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/a904ca07b4006a8524af6890025278a1407c2957)
 
 
 ## Evaluation
