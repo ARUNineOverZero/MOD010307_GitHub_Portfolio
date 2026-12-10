@@ -18,7 +18,6 @@ Reach the end of the track in a time that places on the leaderboard, either the 
 **Failure condition:**  
 Finish with a time that does not place on the leaderboard.
 
-
 ## Main Programming Focus
 
 This microgame primarily demonstrates:
@@ -29,7 +28,7 @@ This microgame primarily demonstrates:
 - Input routing for pedals and gear stick
 - Event-driven shift rejection
 - Leaderboard ranking and persistence
-
+- Intergration with the shared microgame framework through `AMicrogameBehaviour`
 
 ## Student-Authored Programming
 
@@ -169,7 +168,7 @@ For Drag Racer the following were checked:
 Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
-**Relevant feature branch:** `feature/...`
+**Relevant feature branch:**
 `main` (Active)
 `development` (Active)
 `dr/setup` (merged and deleted)

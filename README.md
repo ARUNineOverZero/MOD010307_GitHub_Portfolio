@@ -191,7 +191,6 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 - [GridView](./MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs)
 - [PlayerInputHandler](./MobileGameProject/Assets/Scripts/ConnectAcross/PlayerInputHandler.cs)
 - [ScreenBackground](./MobileGameProject/Assets/Scripts/ConnectAcross/ScreenBackground.cs)
-- [TestAccelerometerTilt](./MobileGameProject/Assets/Scripts/ConnectAcross/TestAccelerometerTilt.cs)
 
 #### ./MobileGameProject/Assets/Scripts/Input
 - [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
