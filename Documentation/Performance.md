@@ -7,7 +7,7 @@
 
 ## Initial Observation
 
-Talk about the spikes in the profiling
+During a stress test of ConnectAcross while using a much higher grid size I noticed there was a significant frame drop when destroying blocks. After this I set the grid size to 35 vertically which allowed for a good size on mobile and on the device itself, because of this I took a baseline reading of the base game and looked for moments where there was a change upon destroying a grouped block.
 
 ## Baseline Measurement
 
@@ -22,7 +22,7 @@ Talk about the spikes in the profiling
 
 ![001](./../Evidence//Performance/ConnectAcross/001.png)
 
-## GC Spike Measurement
+## Block Destruction Measurement
 
 | Measure | Before |
 |---|---:|
@@ -36,11 +36,29 @@ Talk about the spikes in the profiling
 ![002](./../Evidence//Performance/ConnectAcross/002.png)
 
 ## Analysis
-Adding the markers and looking at the data behind the spike 
+The spike frames showed allocations inside `DestroyBlocksBelow` and the related gravity methods. Temporary lists were being created every time a group of blocks was destroyed. These allocations were the main source of the visible frame-time increase.
+
+`ProfilerMarker`s were added to `GridView` so the destruction path could be located quickly in the profiler. A `Debug.Log` that printed `Time.frameCount` was also added inside `DestroyBlocksBelow` so the exact frame of the spike could be matched to the profiler timeline.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/90c9efe0d8c0defd2810c8322301211bc041ec08/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L52
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/90c9efe0d8c0defd2810c8322301211bc041ec08/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L317-L359
+
+![003](./../Evidence/Performance/ConnectAcross/003.png)  
+**Commit:** [94347d1](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/94347d1efe7a97bcc27c97739251374f61d680ce)
 
 ## Change Implemented
-Explain what you changed and why.
+Added buffers to the `GridView` so the lists used during block destruction and gravity application no longer allocated every time a group is cleared. The buffers are reused instead of creating new lists.
 
+Declaration of `_destroyBuffer` and `_groupBuffer` which are now fields inside of the `GridView` so they are not marked for collection when the method is left.
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/a904ca07b4006a8524af6890025278a1407c2957/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L41-L42
+
+Reusing the `_destroyBuffer` inside of `DestroyBlocksBelow()`.
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/a904ca07b4006a8524af6890025278a1407c2957/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L317-L359
+
+Reusing the `_groupBuffer` inside the gravity method so connected blocks can be moved without allocating a new list.
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/a904ca07b4006a8524af6890025278a1407c2957/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L373-L405
+
+**Commit Hash:** [a904ca0](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/a904ca07b4006a8524af6890025278a1407c2957)  
 **Pull Request:** [PR #28 – CA profiling](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/28)
 
 ## Results
@@ -54,7 +72,6 @@ Explain what you changed and why.
 **Commit Hash:** [94347d1](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/94347d1efe7a97bcc27c97739251374f61d680ce)
 
 ![004](./../Evidence//Performance/ConnectAcross/004.png)
-**Commit Hash:** [a904ca0](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/a904ca07b4006a8524af6890025278a1407c2957)
 
 
 ## Evaluation
