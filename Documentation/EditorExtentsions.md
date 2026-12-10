@@ -15,7 +15,40 @@ Places multiple instances of a prefab in the scene from a set start location. Ea
 [AssetScatterWindow.cs](../MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs)
 
 **How it works:**  
-(Add a short explanation of the window and the scatter logic.)
+The window lets you define a list of prefabs with a radius and weight. Scattering starts from the a transforms position and `Instantiates` instances of the prefab out from the original position. Each placed prefab can attempt to spawn children around it. If a new object would be too close to an already existing object, or the raycast downwards fails either because it collides with nothing or an object with the ignored layer. The attempt is retried a set number of times before the branch gives up. Placements are grouped into one undo.
+
+Asset Scatter window configured with tree assets.  
+![001](./../Evidence/Media/AssetScatter/Images/001.png)
+
+Drag Racer track highlighted to show the area that should be avoided.  
+![002](./../Evidence/Media/AssetScatter/Images/002.png)
+
+Inspector showing the road set to the “Ignored Raycast” layer so trees are not placed on it.  
+![003](./../Evidence/Media/AssetScatter/Images/003.png)
+
+Resulting trees placed around the track, avoiding the road.  
+![004](./../Evidence/Media/AssetScatter/Images/004.png)
+
+### How the Programming Works
+
+1. **Scatter**
+`Scatter()` starts by placing the first object at the start position in relation to the transform parent. It then uses a list of active points. For each of the point it tries to spawn a child around it to `maxChildrenPerTreee`. Each child will try to call `TryPlace`. If it fails to place a child after `triesPerPoint` attempts, it moves to the next point.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/aafb60995cf4bcde6eb4379db6d52425ec824a9f/MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs#L117-L183
+
+2. **TryPlace**
+`TryPlace` raycasts in the downward direction from the canidate position. The placement is rejected if the ray hits nothing or hits an object on the ignore layer. it also rejects the position if the new object wouild be closes than the combined radius of itself plus the existing prefab. On success it instantiates the prefab, registers an undo and randomies the Y rotation.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/aafb60995cf4bcde6eb4379db6d52425ec824a9f/MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs#L202-L234
+
+3. **PickWeightedAsset**
+`PickWeighedAsset` selects which prefab to place next, based on a the `weight` firled higher `weights` are more likely to be chosen
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/aafb60995cf4bcde6eb4379db6d52425ec824a9f/MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs#L185-L200
+
+### Key Pull Requests
+
+- [PR #20 – Asset scatter](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/20)
 
 ## Utilities
 
@@ -27,6 +60,14 @@ Shared editor helpers.
 
 **How it works:**  
 (Add a short explanation of what the utility provides.)
+
+### How the Programming Works
+
+
+
+### Key Pull Requests
+
+- [PR #12 – EditorComponentUtility](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/12)
 
 ## Spline Network Editor Tool
 
@@ -75,8 +116,10 @@ These scripts are not used at runtime, but they can exist at runtime so they do 
 **How it works:**  
 (Add a short explanation of the modular editor structure — e.g. selectors, manipulators, drawers, and how they work together.)
 
-## Key Pull Requests
+### How the Programming Works
+
+
+
+### Key Pull Requests
 
 - [PR #11 – PB/spline network](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/11)
-- [PR #12 – EditorComponentUtility](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/12)
-- [PR #20 – Asset scatter](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/20)
