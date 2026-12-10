@@ -236,6 +236,8 @@ The framework documentation explains how the microgames are connected and identi
 
 # Editor Extensions
 
+See [Editor Extentsions](./Documentation/EditorExtentsions.md).
+
 Editor-only tools used to accelerate content creation and scene setup. These are not part of the runtime framework but support development of the microgames and shared systems.
 
 ### Asset Scatter
