@@ -42,7 +42,7 @@ Briefly explain one or two important programming decisions, including alternativ
 ## Testing
 Summarise the main testing carried out for this game.
 
-Detailed evidence should be recorded in [Testing documentation](../../Documentation/Testing.md).
+Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
 **Relevant feature branch:** `feature/...`

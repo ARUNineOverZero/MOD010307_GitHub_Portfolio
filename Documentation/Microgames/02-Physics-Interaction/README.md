@@ -104,7 +104,7 @@ When an exception occurred I used the console link to jump to the relevant line.
 
 `Debug.Log` was used to output key values during play, and the Inspector was used to watch live values on components when a continuous log would have been too noisy. The same process was applied across all four microgames.
 
-Detailed evidence should be recorded in [Testing documentation](./../../../Evidence/Testing/README.md)
+Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
 **Relevant feature branch:** 
