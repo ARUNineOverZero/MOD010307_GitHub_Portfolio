@@ -9,6 +9,8 @@ Testing should focus on meaningful risks, behaviours and edge cases rather than 
 | Microgame / System | Test Focus | Technique Used | Result |
 | --- | --- | --- | --- |
 | ConnectAcross | NullReferenceException in block setup | Rider debugger (breakpoints, Locals, conditional breakpoints) | Fixed constructor field assignment |
+| Drag Racer | Crash when shifting without clutch | Playtest report code investigation of gear logic | Fixed gear stick and vehicle sync, Neutral shifts always allowed |
+| Pinball Breakout | Ball X velocity clamped too aggressively | Code investigation + playtesting | Split into separate `_maxXVelocity` and `_maxZVelocity` so axes no longer limit each other |
 
 
 Techniques may include structured playtesting, Unity Console / engine diagnostics, IDE breakpoints, watches, logging, assertions, automated tests, unit tests, device testing and peer testing.
@@ -132,8 +134,25 @@ After the change, attempting to shift without sufficient clutch no longer leaves
 **Commit:** [98d818b](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/98d818bd1d14f37bb72f787ad88662c0441a8230)
 **Supporting evidence:** [Raw response data](./DragRacer/Playtest/Drag%20Racer%20Playtest%20%E2%80%94%20Controls%20Feedback.xlsx)
 
-
 ## Debugging Example 3
+
+### Problem
+The ball x velocity didn't eat the whole of the max velocity meaning it would slow the ball down and ruin the experience of the game.
+
+### Cause
+A single `_maxVelocity` value was too low to be shared if the x velocity got to high it would kill the z axis speed.
+
+### Fix
+- Split velocity clamping into `_maxXVelocity` and `_maxZVelocity`, letting them both have speed that fun without effecting each other.
+
+### Validation
+Playtested the microgame. Ball speed stayed controllable and blocks appeared with the correct colour from the first frame.
+
+### Repository Evidence
+**Pull request:** [#34](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/34)  
+**Commit:** [6c3ac80](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/6c3ac80)
+
+## Debugging Example 4
 
 ### Problem
 ### Reproduction
