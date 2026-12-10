@@ -19,6 +19,7 @@ The same process could be carried out in the event of undesired or unexpected be
 [Raw response data](./DragRacer/Playtest/Drag%20Racer%20Playtest%20—%20Controls%20Feedback.xlsx)
 
 **Relevant Issues**
+- [Crash when shifting without clutch](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/21)
 - [Control Feel & Precision](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/22)
 - [Pressure controls not immediately obvious](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/23)
 - [Pedal identity unclear on first look](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/24)
@@ -104,4 +105,4 @@ Removed due to the base implamentation was all that was needed for the destructi
 ## Unit Testing
 
 **PR:** #35
-**Commit Hashes:** 
+**Commit Hashes:** [aaa00d4](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/35/changes/aaa00d4fd0787a1252b253fe1b496b65ea6e8147)
