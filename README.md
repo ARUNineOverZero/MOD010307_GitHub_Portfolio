@@ -2,12 +2,12 @@
 
 ## Microgame Programming Portfolio
 
-**Student ID:**  2413896  
+**Student ID:** 2413896  
 **Module:** MOD010307 Mobile Game Programming  
-**Engine / Version:** 6.3 LTS (60000.3.17f1)  
+**Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Programming Language:** C#  
 **Final Release / Tag:** **REMEMBER TO FILL THIS IN**  
-**Final Commit:**  **REMEMBER TO FILL THIS IN**  
+**Final Commit:** **REMEMBER TO FILL THIS IN**  
 
 ---
 
@@ -40,10 +40,10 @@ The repository history, branches and pull requests form part of the assessment e
 
 **Main technical focus:**  
 Player movement, navigation or aiming using input, vectors, delta time and game state.
- - Mobile analoguestick input using touch contact and drag
- - 2D physics based character movement using
- - delta time and fixed delta time updates
- - Simple state handling for picking up the tray and table delievery
+
+- Mobile analogue stick input using touch contact and drag
+- 2D physics-based character movement using delta time and fixed delta time updates
+- Simple state handling for picking up the tray and table delivery
 
 ### Primary student-authored scripts
 
@@ -55,16 +55,16 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 - [Tray](./MobileGameProject/Assets/Scripts/KitchenWaiter/Tray.cs)
 - [Waiter](./MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs)
 
-#### Supporting input / shared (used by this microgame)
+#### ./MobileGameProject/Assets/Scripts/Input/Virtual
 - [AnalogueStick](./MobileGameProject/Assets/Scripts/Input/Virtual/AnalogueStick.cs)
-- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
-- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
-- [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
-- [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs) 
 
 #### ./MobileGameProject/Assets/Scripts/Input
 - [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
 - [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
+
+#### ./MobileGameProject/Assets/Scripts
+- [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
+- [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs)
 
 ### Key pull requests
 
@@ -81,10 +81,11 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 
 **Main technical focus:**  
 Physics-based gameplay using forces, velocity, gravity, collisions, triggers or related systems.
- - Tilted gravity via rotated `Physics.gravity` so the ball rolls downward toward the bat
- - Flippers driven by torque on a `HingeJoint` `AddTorque` with `ForceMode.VelocityChange` for quick upward hits
- - Bat movement with `Rigidbody.MovePosition` following touch/pointer input
- - Ball velocity clamping and physics settings bounce threshold, solver iterations, fixed timestep to control roll, bounce and stability
+
+- Tilted gravity via rotated `Physics.gravity` so the ball rolls downward towards the bat
+- Flippers driven by torque on a `HingeJoint` (`AddTorque` with `ForceMode.VelocityChange`) for quick upward hits
+- Bat movement with `Rigidbody.MovePosition` following touch/pointer input
+- Ball velocity clamping and physics settings (bounce threshold, solver iterations, fixed timestep) to control roll, bounce and stability
 
 ### Primary student-authored scripts
 
@@ -128,13 +129,14 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions or reaction-based gameplay.
- - Vehicle state machine with Enter, Update, and Exit transitions driven by clutch thresholds and gear requests
-   - Idle State
-   - InGear State
-   - Shifting State
- - Gear shift sequencing that only succeeds when the clutch is engaged enough, otherwise the shift is rejected
- - Engine RPM, torque and speed calculations updated with delta time, based on throttle, clutch and current gear
- - Game timer (stopwatch) started on Begin and stopped on EndGame, with success or failure decided by whether the run is placed on the leaderboard
+
+- Vehicle state machine with Enter, Update and Exit transitions driven by clutch thresholds and gear requests
+  - Idle State
+  - InGear State
+  - Shifting State
+- Gear shift sequencing that only succeeds when the clutch is engaged enough; otherwise, the shift is rejected
+- Engine RPM, torque and speed calculations updated with delta time, based on throttle, clutch and current gear
+- Game timer (stopwatch) started on `Begin` and stopped on `EndGame`, with success or failure decided by whether the run places on the leaderboard
 
 ### Primary student-authored scripts
 
@@ -176,10 +178,11 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data.
- - 2D array grid `BlockColor[,]` for storing block colours, with indexers and row-fullness checks
- - Collections of predefined falling-block shapes `FallingBlock[][]` plus random selection and orientation
- - Flood-fill search using a recursive depth first search to collect and clear connected same colour groups
- - Line clearing algorithm that shifts rows upward and applies group gravity so remaining blocks fall and stack
+
+- 2D array grid `BlockColor[,]` for storing block colours, with indexers and row-fullness checks
+- Collections of predefined falling-block shapes `FallingBlock[][]` plus random selection and orientation
+- Flood-fill search using a recursive depth-first search to collect and clear connected same-colour groups
+- Line-clearing algorithm that shifts rows upward and applies group gravity so remaining blocks fall and stack
 
 ### Primary student-authored scripts
 
@@ -210,7 +213,7 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 
 See [Framework documentation](./Documentation/Framework.md).
 
-The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
+The framework documentation explains how the microgames are connected and identifies any permitted AI-supported development used to create, review or integrate the framework.
 
 ### Primary shared / framework scripts
 
@@ -236,16 +239,19 @@ The framework documentation should explain how the microgames are connected and 
 Editor-only tools used to accelerate content creation and scene setup. These are not part of the runtime framework but support development of the microgames and shared systems.
 
 ### Asset Scatter
+
 #### ./MobileGameProject/Assets/Editor/AssetScatter
 - [AssetScatterWindow](./MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs)
 
 ### Utilities
+
 #### ./MobileGameProject/Assets/Editor/Utilities
 - [EditorComponentUtility](./MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs)
 
 ### SplineNetwork Editor Tool
 
 #### Runtime support scripts
+
 ##### ./MobileGameProject/Assets/Scripts/SplineNetwork
 - [Spline](./MobileGameProject/Assets/Scripts/SplineNetwork/Spline.cs)
 - [SplineMath](./MobileGameProject/Assets/Scripts/SplineNetwork/SplineMath.cs)
@@ -256,6 +262,7 @@ Editor-only tools used to accelerate content creation and scene setup. These are
 - [CombineMesh](./MobileGameProject/Assets/Scripts/SplineNetwork/MeshUtils/CombineMesh.cs)
 
 #### Editor implementation
+
 ##### Core
 - [SplineEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditor.cs)
 - [SplineNodePrefabEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabEditor.cs)
@@ -283,7 +290,6 @@ Editor-only tools used to accelerate content creation and scene setup. These are
 - [SplineNodePrefabManipulator](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabManipulator.cs)
 - [SplineNodePrefabSelectionInfo](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelectionInfo.cs)
 - [SplineNodePrefabSelector](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs)
-
 
 ### Key editor pull requests
 

@@ -2,11 +2,11 @@
 
 ## Concept
 
-Connect Across is a block-stacking microgame. Coloured block shapes fall automatically. When a full horizontal line is formed it is removed and the blocks above fall down. As the game progresses the blocks fall faster. A special flashing destruction block can also appear. If any part of the destruction block lands on a block, all connected blocks of that colour are removed.
+Connect Across is a block-stacking microgame. Coloured block shapes fall automatically. When a full horizontal line is formed, it is removed and the blocks above fall down. As the game progresses, the blocks fall faster. A special flashing destruction block can also appear. If any part of the destruction block lands on a block, all connected blocks of that colour are removed.
 
 ## Player Action
 
-The primary touch moves the falling block left and right. A secondary touch to the left of the primary touch rotates the block counter-clockwise; a secondary touch to the right rotates it clockwise. The player can also rotate the block by tilting the phone. The tilt is calibrated to the phone’s orientation when the player presses ready.
+The primary touch moves the falling block left and right. A secondary touch to the left of the primary touch rotates the block counter-clockwise; a secondary touch to the right rotates it clockwise. The player can also rotate the block by tilting the phone. The tilt is calibrated to the phone’s orientation when the player presses Ready.
 
 ## Success / Failure
 
@@ -27,7 +27,7 @@ This microgame primarily demonstrates:
   - Line detection and removal
 - Random selection and sequencing of block shapes and colours
 - Event-driven communication between the falling block and the grid
-- Intergration with the shared microgame framework through `AMicrogameBehaviour`
+- Integration with the shared microgame framework through `AMicrogameBehaviour`
 
 ## Student-Authored Programming
 
@@ -68,43 +68,43 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L373-L405
 
-5. **Line Clearing**  
+4. **Line Clearing**  
 `ClearFullLines` checks each row with `IsRowFull`. Full rows are removed and the rows above are shifted down. The number of lines cleared is returned so the game can track progress.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L481-L504
 
-6. **Win / Lose**  
+5. **Win / Lose**  
 The game wins when `_linesCleared` reaches the required number. It loses if a block would be printed while any part of it is above the top of the grid.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/ConnectAcross/ConnectAcrossGame.cs#L189-L207
 
 ## Development Decisions
 
-**Flood Fill**
-A recursive flood fill was used to dind and clear the connected blocks of the same colour. The recursive version is short and easy to follow for the grid sized. On a large grid it could cause a stack overflow.
+**Flood Fill**  
+A recursive flood fill was used to find and clear the connected blocks of the same colour. The recursive version is short and easy to follow for this grid size. On a large grid, it could cause a stack overflow.
 
-**Reusable Buffers for Destruction and Gravity**
-Temporary lists we replaced with buffers so destroying blocks and applying gravity do not allocate memory each time. 
+**Reusable Buffers for Destruction and Gravity**  
+Temporary lists were replaced with buffers so destroying blocks and applying gravity do not allocate memory each time.
 
 ## Testing
 
-For Connect Across the following were checked:
+For Connect Across, the following were checked:
 - Line clearing and gravity after a clear.
 - Destruction block removing connected colours.
-- Win condition equired 3 lines cleared and lose condition blocks rest above the line before it prints.
+- Win condition (3 lines cleared) and lose condition (a block resting above the top line when printed).
 - Rotation from both secondary touch and tilt.
-- The constructor bug in `DestructionBlock` see debugging example in [Testing documentation](../../Testing.md).
+- The constructor bug in `DestructionBlock` (see Debugging Example 1 in [Testing documentation](../../Testing.md)).
 
 Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
 
-**Relevant feature branch:**
-`main` (Active)
-`development` (Active)
-`m/setup` (merged and deleted)
-`ca/Profiling` (merged and deleted)
-`ca/flippingTheRotationDirection`(merged and deleted)
+**Relevant branches:**
+- `main` (Active)
+- `development` (Active)
+- `m/setup` (merged and deleted)
+- `ca/Profiling` (merged and deleted)
+- `ca/flippingTheRotationDirection` (merged and deleted)
 
 **Relevant pull request(s):**
 - [PR #27 – ConnectAcross setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/27)
@@ -116,9 +116,9 @@ Do not reproduce information here if it is already clearly documented in the lin
 ## Current Limitations
 - Grid drawing creates one `SpriteRenderer` for each cell, which becomes more expensive on larger grids.
 - Flood fill is recursive and can cause a stack overflow on larger grids.
-- Tilt calibration is done on the ready press, which means if the player changes position it could stop working.
+- Tilt calibration is done when pressing Ready, which means it can stop working properly if the player changes position.
 
 ## Demonstration
 
-[Win Condition](./Video/WinCondition-1.mp4)
-[Lose Condition](./Video/LoseCondition-1.mp4)
+- [Win Condition](./Video/WinCondition-1.mp4)
+- [Lose Condition](./Video/LoseCondition-1.mp4)

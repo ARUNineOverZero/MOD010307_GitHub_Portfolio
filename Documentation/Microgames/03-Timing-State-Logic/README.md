@@ -1,19 +1,19 @@
-# Microgame: DragRacer
+# Microgame: Drag Racer
 
 ## Concept
 
-Drag Racer is a physics based racing microgame in which the player drives a car down a track that does straight forwards as fast as possible. The vehicle is fully physics driven and uses a state machine to handle idle, in-gear, and shifting. The player must manage the clutch, brake, accelerator, and gears while watching RPM and speed to reach the finish line in a time that places on the leaderboard.
+Drag Racer is a physics-based racing microgame in which the player drives a car down a track that goes straight forward as fast as possible. The vehicle is fully physics-driven and uses a state machine to handle idle, in-gear and shifting states. The player must manage the clutch, brake, accelerator and gears while watching RPM and speed to reach the finish line in a time that places on the leaderboard.
 
 ## Player Action
 
 The player controls the vehicle using on-screen pedals and a gear stick:
-- Accelerator, brake, and clutch are adjusted by dragging on the pedals.
-- Gears are changed by dragging the gear stick, while the clutch pedal pressure is above the minimum threshold.
+- Accelerator, brake and clutch are adjusted by dragging on the pedals.
+- Gears are changed by dragging the gear stick while the clutch pedal pressure is above the minimum threshold.
 
 ## Success / Failure
 
 **Success condition:**  
-Reach the end of the track in a time that places on the leaderboard, either the board is not full or the time is faster than the slowest entry. 
+Reach the end of the track in a time that places on the leaderboard (either the board is not full, or the time is faster than the slowest entry).
 
 **Failure condition:**  
 Finish with a time that does not place on the leaderboard.
@@ -21,27 +21,27 @@ Finish with a time that does not place on the leaderboard.
 ## Main Programming Focus
 
 This microgame primarily demonstrates:
-- Physics driven vehicle simulation
+- Physics-driven vehicle simulation
   - Motor torque and brake torque on driven wheels
-  - RPM calculation from throttle, clutch, and wheel speed
-  - State machine for idle, in-gear, and shifting
+  - RPM calculation from throttle, clutch and wheel speed
+  - State machine for idle, in-gear and shifting
 - Input routing for pedals and gear stick
 - Event-driven shift rejection
 - Leaderboard ranking and persistence
-- Intergration with the shared microgame framework through `AMicrogameBehaviour`
+- Integration with the shared microgame framework through `AMicrogameBehaviour`
 
 ## Student-Authored Programming
 
 | Script / File | Main Purpose |
 |---|---|
 | [DragRacerGame.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/DragRacerGame.cs) | Main controller. Starts the timer, handles finish, and checks leaderboard placement for win/lose |
-| [Vehicle.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs) | Physics vehicle with state machine, torque, RPM, and gear shifting |
-| [VehicleState.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs) | Base and concrete states (Idle, InGear, Shifting) |
-| [VehicleWheel.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/VehicleWheel.cs) | Wraps WheelCollider and updates visual wheel rotation |
-| [Pedal.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs) | Handles drag input and value for accelerator, brake, and clutch |
+| [Vehicle.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs) | Physics vehicle with state machine, torque, RPM and gear shifting |
+| [VehicleState.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs) | Base and concrete states (`Idle`, `InGear`, `Shifting`) |
+| [VehicleWheel.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/VehicleWheel.cs) | Wraps `WheelCollider` and updates visual wheel rotation |
+| [Pedal.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs) | Handles drag input and value for accelerator, brake and clutch |
 | [GearSelector.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/GearSelector.cs) | Drag-based gear stick that requests gear changes |
-| [LeaderboardManager.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs) | Saves, loads, ranks, and displays times |
-| [PlayerInputHandler.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/PlayerInputHandler.cs) | Drag Racer specific input handler |
+| [LeaderboardManager.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs) | Saves, loads, ranks and displays times |
+| [PlayerInputHandler.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/PlayerInputHandler.cs) | Drag Racer-specific input handler |
 | [EngGameTrigger.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/EngGameTrigger.cs) | Finish-line trigger that ends the run |
 | [CameraFollow.cs](../../../MobileGameProject/Assets/Scripts/DragRacer/CameraFollow.cs) | Follows the vehicle |
 
@@ -90,26 +90,26 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3
 
 `OnShiftRejected` is wired into `GearShifter.ResetToNeutral(Vehicle vehicle)`.
 
-![001](./../../../Evidence/Media/DragRacer/001.png)
+![001](../../../Evidence/Media/DragRacer/001.png)
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/DragRacer/UI/GearShifter.cs#L97-L102
 
-`GearSelector` stores the requested gear from the gear stick. `InGearState` reads `RequestedGear` each update. When the gear is not Neutral it looks up the ratio and calculates wheel torque (`engineTorque * ratio * FinalDrive * clutchFactor`), then passes that torque to `ApplyMotorTorque`. This is where the selected gear actually affects acceleration.
+`GearSelector` stores the requested gear from the gear stick. `InGearState` reads `RequestedGear` each update. When the gear is not Neutral, it looks up the ratio and calculates wheel torque (`engineTorque * ratio * FinalDrive * clutchFactor`), then passes that torque to `ApplyMotorTorque`. This is where the selected gear actually affects acceleration.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L45-L76
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/GearSelector.cs
 
 4. **Pedals and Input**  
-Each of the pedals (clutch, brake, and accelerator) stores a clamped `float` 0–1 `Value` which updates on a press and drag upwards input.
+Each of the pedals (clutch, brake and accelerator) stores a clamped `float` 0–1 `Value` that updates when pressed and dragged upwards.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L17-L18
 
-`SetValue()` triggers haptic feedback if `_haptics` is true and the `_hapticsLimit` is reached. `UpdateBar()` is triggered to update visual feedback.
+`SetValue()` triggers haptic feedback if `_haptics` is true and `_hapticsLimit` is reached. `UpdateBar()` is triggered to update visual feedback.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L29-L44
 
-`_Bar` is an image and `UpdateBar()` changes the anchor min and max on the Y axis.
+`_bar` is an image, and `UpdateBar()` changes its anchor min and max on the Y axis.
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L79-L82
 
@@ -149,32 +149,31 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63
 
 ## Development Decisions
 
-**State Machine for `Vehicle`**
-A small state machine was used instead of a large `Update()` method with `if` or `switch`. 
-This split up the code and simplified the process, allowing the `Vehicle.Update` to execute `VehicleState.Update()` without checking.
+**State Machine for `Vehicle`**  
+A small state machine was used instead of a large `Update()` method with `if` or `switch` statements. This split up the code and simplified the process, allowing `Vehicle.Update` to execute `VehicleState.Update()` without conditional checks.
 
 **Clutch threshold for shifting**  
-Shifts require the clutch to be above 0.75 except for Neutral.
-The threshold makes the control closer to a real manual car and creates a clear failure case, but it is less forgiving for players who have not used a clutch before.
+Shifts require the clutch to be above 0.75 except for Neutral. The threshold makes the control closer to a real manual car and creates a clear failure case, though it is less forgiving for players who have not used a clutch before.
 
 ## Testing
-For Drag Racer the following were checked:
+
+For Drag Racer, the following were checked:
 - Win and lose paths (time places vs time does not place).
-- Shifting with and without sufficient clutch including the crash that was fixed in [Issue #21 - Crash when shifting without clutch
-](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/21).
+- Shifting with and without sufficient clutch, including the crash that was fixed in [Issue #21 – Crash when shifting without clutch](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/21).
 - Pedal pressure feel and clarity.
 - Leaderboard ranking and placement unit tests in [PR #35 – Dr/unit testing](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/35).
 
 Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
-**Relevant feature branch:**
-`main` (Active)
-`development` (Active)
-`dr/setup` (merged and deleted)
-`dr/leaderboard` (merged and deleted)
-`feature/instructionSet`(merged and deleted)
-`dr/UnitTesting` (merged and deleted)
+
+**Relevant branches:**
+- `main` (Active)
+- `development` (Active)
+- `dr/setup` (merged and deleted)
+- `dr/leaderboard` (merged and deleted)
+- `feature/instructionSet` (merged and deleted)
+- `dr/UnitTesting` (merged and deleted)
 
 **Relevant pull request(s):**
 - [PR #18 – DR setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/18)
@@ -185,11 +184,11 @@ Detailed evidence should be recorded in [Testing documentation](../../Testing.md
 Do not reproduce information here if it is already clearly documented in the linked pull request.
 
 ## Current Limitations
-- No ghosted opponants of the person you are trying to beat.
-- Pedal pressure is mostly covered by the thumb even though the instruction panel does teach you how to use them.
+- No ghosted opponents showing the person you are trying to beat.
+- Pedal pressure is mostly covered by the thumb, even though the instruction panel teaches you how to use the pedals.
 
 ## Demonstration
 
-[Win - Placed](./Video/WinPlaced-1.mp4)
-[Win - Leaderboard not full](./Video/WinLeaderNotFull-1.mp4)
-[Lose - Time slower than 10th place](./Video/LoseNotInTime-1.mp4)
+- [Win – Placed](./Video/WinPlaced-1.mp4)
+- [Win – Leaderboard not full](./Video/WinLeaderNotFull-1.mp4)
+- [Lose – Time slower than 10th place](./Video/LoseNotInTime-1.mp4)
