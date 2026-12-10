@@ -155,15 +155,27 @@ A small state machine was used instead of a large `Update()` method with `if` or
 This split up the code and simplified the process, allowing the `Vehicle.Update` to execute `VehicleState.Update()` without checking.
 
 **Clutch threshold for shifting**  
-Shifts require the clutch to be above 0.75 except for Neutral.  
+Shifts require the clutch to be above 0.75 except for Neutral.
+The threshold makes the control closer to a real manual car and creates a clear failure case, but it is less forgiving for players who have not used a clutch before.
 
 ## Testing
-
+For Drag Racer the following were checked:
+- Win and lose paths (time places vs time does not place).
+- Shifting with and without sufficient clutch including the crash that was fixed in [Issue #21 - Crash when shifting without clutch
+](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/issues/21).
+- Pedal pressure feel and clarity.
+- Leaderboard ranking and placement unit tests in [PR #35 – Dr/unit testing](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/35).
 
 Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
 **Relevant feature branch:** `feature/...`
+`main` (Active)
+`development` (Active)
+`dr/setup` (merged and deleted)
+`dr/leaderboard` (merged and deleted)
+`feature/instructionSet`(merged and deleted)
+`dr/UnitTesting` (merged and deleted)
 
 **Relevant pull request(s):**
 - [PR #18 – DR setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/18)
@@ -174,8 +186,8 @@ Detailed evidence should be recorded in [Testing documentation](../../Testing.md
 Do not reproduce information here if it is already clearly documented in the linked pull request.
 
 ## Current Limitations
-- 
-- 
+- No ghosted opponants of the person you are trying to beat.
+- Pedal pressure is mostly covered by the thumb even though the instruction panel does teach you how to use them.
 
 ## Demonstration
 
