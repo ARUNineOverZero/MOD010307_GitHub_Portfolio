@@ -97,10 +97,30 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/DragRacer/UI/GearShifter.cs#L97-L102
 
 4. **Pedals and Input**
+Each of the `Pedals` clutch, brake, and accelerator stores a clamped `float` 0-1 `Value` which updates on a press and drag upwards input
 
-5. **Finish and Leaderboard**
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L17-L18
 
-6. **Framework Integration**
+`SetValue()` triggers a Haptic feedback if `_haptics` is true the `_hapticsLimit` is reached the `UpdateBar()` is trigged to update visual feedback.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L29-L44
+
+`_Bar` is an image and `UpdateBar()` cahnges the ancours min and max `y` axis.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Pedal.cs#L79-L82
+
+The `Vehicle` reads the values when applying torque and brake torque in the `ApplyMotorTorque(float motorTorque, float brakeTorque)` from the `VehicleState`s, or checking if the clutch it greater than or equale to the.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L27-L37
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L28
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L71
+
+1. **Finish and Leaderboard**
+
+
+2. **Framework Integration**
 
 ## Development Decisions
 
