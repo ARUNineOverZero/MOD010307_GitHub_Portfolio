@@ -2,6 +2,10 @@
 
 Editor-only tools used to accelerate content creation and scene setup. These are not part of the runtime framework but support development of the microgames and shared systems.
 
+Grok was used for research when creating the editor tools, starting with an editor extension cheat sheet that was originally used to help build the Spline Network.
+
+[Grok Generated Editor Cheat Sheet](./../Appendix/AIGeneratedResource/GrokDocumentationConversation.md)
+
 ## Asset Scatter
 
 **Purpose:**  
