@@ -60,7 +60,7 @@ Debugger hover showing a valid `FallingBlock` with its shape populated.
 Stepping through the code to inspect values.  
 ![007](./../Evidence/Testing/ConnectAcross/Images/001/007.png)
 
-Showing the line passes without error  
+Showing the line passes without error.  
 ![008](./../Evidence/Testing/ConnectAcross/Images/001/008.png)
 
 Adding the condition `_activeBlock is DestructionBlock` to the breakpoint so it breaks only if true.  
@@ -72,10 +72,10 @@ Debugger hover on a `DestructionBlock` showing `_shape` is `null`. Accessing `Co
 Stepping into the executing code to see where the error originates.  
 ![011](./../Evidence/Testing/ConnectAcross/Images/001/011.png)
 
-Using locals to investigate the `_shape` field.
+Using locals to investigate the `_shape` field.  
 ![012](./../Evidence/Testing/ConnectAcross/Images/001/012.png)
 
-Adding a breakpoint to the constructor of `DestructionBlock`  
+Adding a breakpoint to the constructor of `DestructionBlock`.  
 ![013](./../Evidence/Testing/ConnectAcross/Images/001/013.png)
 
 Looking at locals confirming `shape` has a value but `_shape`  does not, also `Columns` and `Rows` are throwing exceptions.  
@@ -84,7 +84,7 @@ Looking at locals confirming `shape` has a value but `_shape`  does not, also `C
 Fixed the constructor making `shape = shape;` which does nothing to `_shape = shape;` Stoped at breakpoint.  
 ![015](./../Evidence/Testing/ConnectAcross/Images/001/015.png)
 
-Stepping out to check the objects values after construction.
+Stepping out to check the objects values after construction.  
 ![016](./../Evidence/Testing/ConnectAcross/Images/001/016.png)
 
 Outside of the constructor on the line right after.  
