@@ -125,4 +125,9 @@ Do not reproduce information here if it is already clearly documented in the lin
 - 
 
 ## Demonstration
+
+
+![Win Condition](./Video/WinPlaced-1.mp4)
+![Win Condition](./Video/WinLeaderNotFull-1.mp4)
+![Win Condition](./Video/LoseNotInTime-1.mp4)
 `Evidence/Media/...`
