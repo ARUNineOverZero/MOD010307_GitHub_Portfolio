@@ -2,12 +2,12 @@
 
 ## Microgame Programming Portfolio
 
-**Student ID:**  2413896  
+**Student ID:** 2413896  
 **Module:** MOD010307 Mobile Game Programming  
-**Engine / Version:** 6.3 LTS (60000.3.17f1)  
+**Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Programming Language:** C#  
 **Final Release / Tag:** **REMEMBER TO FILL THIS IN**  
-**Final Commit:**  **REMEMBER TO FILL THIS IN**  
+**Final Commit:** **REMEMBER TO FILL THIS IN**  
 
 ---
 
@@ -31,29 +31,24 @@ The repository history, branches and pull requests form part of the assessment e
 
 ---
 
-## Creating the Unity Project
+## Core Programming Concepts – Mapping Table
 
-After cloning this repository:
-
-1. Open Unity Hub.
-2. Create a new Unity 6 project.
-3. Set the project name to `MobileGameProject`.
-4. Set the project location to the root folder of this repository.
-5. Unity should create the folder:
-
-   `MobileGameProject/`
-
-6. Confirm that the Unity project contains:
-
-   - `MobileGameProject/Assets/`
-   - `MobileGameProject/Packages/`
-   - `MobileGameProject/ProjectSettings/`
-
-7. Open the project in Unity and confirm that it runs correctly.
-8. Commit the newly created Unity project files to the repository.
-9. Delete this **Creating the Unity Project** section from the README once setup is complete.
-
-> The Unity project may use a different suitable name if preferred. It should be created directly within the root of this repository rather than inside an additional manually-created project folder.
+| Concept | Script | Evidence (line-range permalink) |
+|---|---|---|
+| Variables & data types | `Waiter.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs#L15-L21|
+| Methods & parameters | `Table.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Table.cs#L33-L52 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Table.cs#L27-L31 |
+| Conditions (selection) | `Block.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L75-L81 |
+| Classes & encapsulation | `PinballController.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/PinballController.cs#L6-L12 |
+| Arrays & collections | `Grid.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/Grid.cs#L33-L45 |
+| Loops (iteration) | `GridView .cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L103-L118 |
+| Vectors & maths | `Waiter.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs#L36-L62 |
+| Delta time | `Waiter.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs#L58 |
+| Physics, triggers & events | `Block.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L21 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/BallReturn.cs#L10-L17 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L73-L82 |
+| Inheritance & overrides | `LightBlock.cs` |  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs#L7 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs#L36-L53 |
+| Object lifecycle | `Ball.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L18-L39 |
+| Input system | `PlayerInputHandler.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs#L71-L126 |
+| State machines | `VehicleState.cs` and `Vehicle.cs` |  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L5-L100 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L82-L92|
+| Algorithms | `GridView.cs` | [See microgame README for the flood-fill and line-clear implementations](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L361-L371) |
 
 ---
 
@@ -66,10 +61,10 @@ After cloning this repository:
 
 **Main technical focus:**  
 Player movement, navigation or aiming using input, vectors, delta time and game state.
- - Mobile analoguestick input using touch contact and drag
- - 2D physics based character movement using
- - delta time and fixed delta time updates
- - Simple state handling for picking up the tray and table delievery
+
+- Mobile analogue stick input using touch contact and drag
+- 2D physics-based character movement using delta time and fixed delta time updates
+- Simple state handling for picking up the tray and table delivery
 
 ### Primary student-authored scripts
 
@@ -81,16 +76,16 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 - [Tray](./MobileGameProject/Assets/Scripts/KitchenWaiter/Tray.cs)
 - [Waiter](./MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs)
 
-#### Supporting input / shared (used by this microgame)
+#### ./MobileGameProject/Assets/Scripts/Input/Virtual
 - [AnalogueStick](./MobileGameProject/Assets/Scripts/Input/Virtual/AnalogueStick.cs)
-- [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
-- [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
-- [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
-- [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs) 
 
 #### ./MobileGameProject/Assets/Scripts/Input
 - [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
 - [IVector2Value](./MobileGameProject/Assets/Scripts/Input/IVector2Value.cs)
+
+#### ./MobileGameProject/Assets/Scripts
+- [GameManager](./MobileGameProject/Assets/Scripts/GameManager.cs)
+- [PlayArea](./MobileGameProject/Assets/Scripts/PlayArea.cs)
 
 ### Key pull requests
 
@@ -107,10 +102,11 @@ Player movement, navigation or aiming using input, vectors, delta time and game 
 
 **Main technical focus:**  
 Physics-based gameplay using forces, velocity, gravity, collisions, triggers or related systems.
- - Tilted gravity via rotated `Physics.gravity` so the ball rolls downward toward the bat
- - Flippers driven by torque on a `HingeJoint` `AddTorque` with `ForceMode.VelocityChange` for quick upward hits
- - Bat movement with `Rigidbody.MovePosition` following touch/pointer input
- - Ball velocity clamping and physics settings bounce threshold, solver iterations, fixed timestep to control roll, bounce and stability
+
+- Tilted gravity via rotated `Physics.gravity` so the ball rolls downward towards the bat
+- Flippers driven by torque on a `HingeJoint` (`AddTorque` with `ForceMode.VelocityChange`) for quick upward hits
+- Bat movement with `Rigidbody.MovePosition` following touch/pointer input
+- Ball velocity clamping and physics settings (bounce threshold, solver iterations, fixed timestep) to control roll, bounce and stability
 
 ### Primary student-authored scripts
 
@@ -154,13 +150,14 @@ Physics-based gameplay using forces, velocity, gravity, collisions, triggers or 
 
 **Main technical focus:**  
 Timing, sequencing, changing game states, rules, success/failure conditions or reaction-based gameplay.
- - Vehicle state machine with Enter, Update, and Exit transitions driven by clutch thresholds and gear requests
-   - Idle State
-   - InGear State
-   - Shifting State
- - Gear shift sequencing that only succeeds when the clutch is engaged enough, otherwise the shift is rejected
- - Engine RPM, torque and speed calculations updated with delta time, based on throttle, clutch and current gear
- - Game timer (stopwatch) started on Begin and stopped on EndGame, with success or failure decided by whether the run is placed on the leaderboard
+
+- Vehicle state machine with Enter, Update and Exit transitions driven by clutch thresholds and gear requests
+  - Idle State
+  - InGear State
+  - Shifting State
+- Gear shift sequencing that only succeeds when the clutch is engaged enough; otherwise, the shift is rejected
+- Engine RPM, torque and speed calculations updated with delta time, based on throttle, clutch and current gear
+- Game timer (stopwatch) started on `Begin` and stopped on `EndGame`, with success or failure decided by whether the run places on the leaderboard
 
 ### Primary student-authored scripts
 
@@ -202,10 +199,11 @@ Timing, sequencing, changing game states, rules, success/failure conditions or r
 
 **Main technical focus:**  
 Arrays, lists or other collections together with searching, sorting or ordered data.
- - 2D array grid `BlockColor[,]` for storing block colours, with indexers and row-fullness checks
- - Collections of predefined falling-block shapes `FallingBlock[][]` plus random selection and orientation
- - Flood-fill search using a recursive depth first search to collect and clear connected same colour groups
- - Line clearing algorithm that shifts rows upward and applies group gravity so remaining blocks fall and stack
+
+- 2D array grid `BlockColor[,]` for storing block colours, with indexers and row-fullness checks
+- Collections of predefined falling-block shapes `FallingBlock[][]` plus random selection and orientation
+- Flood-fill search using a recursive depth-first search to collect and clear connected same-colour groups
+- Line-clearing algorithm that shifts rows upward and applies group gravity so remaining blocks fall and stack
 
 ### Primary student-authored scripts
 
@@ -217,7 +215,6 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 - [GridView](./MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs)
 - [PlayerInputHandler](./MobileGameProject/Assets/Scripts/ConnectAcross/PlayerInputHandler.cs)
 - [ScreenBackground](./MobileGameProject/Assets/Scripts/ConnectAcross/ScreenBackground.cs)
-- [TestAccelerometerTilt](./MobileGameProject/Assets/Scripts/ConnectAcross/TestAccelerometerTilt.cs)
 
 #### ./MobileGameProject/Assets/Scripts/Input
 - [APlayerInputHandler](./MobileGameProject/Assets/Scripts/Input/APlayerInputHandler.cs)
@@ -237,7 +234,7 @@ Arrays, lists or other collections together with searching, sorting or ordered d
 
 See [Framework documentation](./Documentation/Framework.md).
 
-The framework documentation should explain how the microgames are connected and identify any permitted AI-supported development used to create, review or integrate the framework.
+The framework documentation explains how the microgames are connected and identifies any permitted AI-supported development used to create, review or integrate the framework.
 
 ### Primary shared / framework scripts
 
@@ -260,19 +257,24 @@ The framework documentation should explain how the microgames are connected and 
 
 # Editor Extensions
 
+See [Editor Extentsions documentation](./Documentation/EditorExtentsions.md).
+
 Editor-only tools used to accelerate content creation and scene setup. These are not part of the runtime framework but support development of the microgames and shared systems.
 
 ### Asset Scatter
+
 #### ./MobileGameProject/Assets/Editor/AssetScatter
 - [AssetScatterWindow](./MobileGameProject/Assets/Editor/AssetScatter/AssetScatterWindow.cs)
 
 ### Utilities
+
 #### ./MobileGameProject/Assets/Editor/Utilities
 - [EditorComponentUtility](./MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs)
 
 ### SplineNetwork Editor Tool
 
 #### Runtime support scripts
+
 ##### ./MobileGameProject/Assets/Scripts/SplineNetwork
 - [Spline](./MobileGameProject/Assets/Scripts/SplineNetwork/Spline.cs)
 - [SplineMath](./MobileGameProject/Assets/Scripts/SplineNetwork/SplineMath.cs)
@@ -283,6 +285,7 @@ Editor-only tools used to accelerate content creation and scene setup. These are
 - [CombineMesh](./MobileGameProject/Assets/Scripts/SplineNetwork/MeshUtils/CombineMesh.cs)
 
 #### Editor implementation
+
 ##### Core
 - [SplineEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineEditor.cs)
 - [SplineNodePrefabEditor](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabEditor.cs)
@@ -311,7 +314,6 @@ Editor-only tools used to accelerate content creation and scene setup. These are
 - [SplineNodePrefabSelectionInfo](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelectionInfo.cs)
 - [SplineNodePrefabSelector](./MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs)
 
-
 ### Key editor pull requests
 
 - [PR #11 – PB/spline network](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/11)
@@ -324,19 +326,17 @@ Editor-only tools used to accelerate content creation and scene setup. These are
 
 See [Testing documentation](./Documentation/Testing.md).
 
-Supporting screenshots, logs, recordings or other evidence may be stored in:
-
-`Evidence/Testing/`
-
 ---
 
 # Performance and Optimisation
 
 See [Performance investigation](./Documentation/Performance.md).
 
-Supporting profiler captures, measurements and related evidence may be stored in:
+---
 
-`Evidence/Performance/`
+# Media
+
+See [Media](Evidence/Media/README.md).
 
 ---
 
@@ -392,3 +392,24 @@ If physical-device testing was not possible, briefly state this here.
 The version identified above is the version submitted for assessment.
 
 Any commits made after this point are not part of the submitted assessment unless otherwise agreed with the Module Leader.
+
+---
+
+# Unlinked Markdown Files (For Review)
+
+The following `.md` files in this repository are not currently linked from any document:
+
+## Evidence, Appendix and Credits
+- [Evidence/Performance/README.md](./Evidence/Performance/README.md)
+- [Evidence/Testing/README.md](./Evidence/Testing/README.md)
+- [Evidence/Testing/ConnectAcross/Notes.md](./Evidence/Testing/ConnectAcross/Notes.md)
+- [MobileGameProject/CREDITS.md](./MobileGameProject/CREDITS.md)
+
+## Scratch / Helper Files
+- [script-links.md](./script-links.md)
+- [Something.md](./Something.md)
+
+## GitHub Templates (Normally Unlinked)
+- [.github/pull_request_template.md](./.github/pull_request_template.md)
+- [.github/ISSUE_TEMPLATE/bug_report.md](./.github/ISSUE_TEMPLATE/bug_report.md)
+- [.github/ISSUE_TEMPLATE/feature_request.md](./.github/ISSUE_TEMPLATE/feature_request.md)

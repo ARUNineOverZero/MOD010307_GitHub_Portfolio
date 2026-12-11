@@ -1,50 +1,52 @@
 # Microgame: Pinball Breakout
 
 ## Concept
-Pinball breakout is a combination of breakout place on a pinball board, which means it simulates that angled tilt of a pinball board. This means the balls velocity will eventually want to fall down, that's where the pinball flippers on the side of you bat comes in, using those you are able to generate more force back up to help you destroy the breakout blocks. To balance properly with breakout the ball's physics setting has a maximum bounce, meaning after just one good flick you keep a back and forth with the blocks at the top of the board. The player has threee balls to use one by one to destroy all of the blocks leading to a win, where as if all balls are lost, the game too is lost.
+
+Pinball Breakout combines Breakout with a pinball board, simulating the angled tilt of a pinball table. Because of this tilt, the ball's velocity will eventually pull it back downwards. The pinball flippers on the sides of your bat let you generate upward force to help destroy the Breakout blocks. To balance properly with Breakout, the ball's physics settings use maximum bounce, so after a single strong flick you can keep it bouncing back and forth against the blocks at the top of the board. The player has three balls to use one by one to destroy all of the blocks and win, whereas losing all balls results in a loss.
 
 ## Player Action
-The player moves the bat left and right by using the primary touch (first finger placed when no fingers are on the screen) when the player places a secondary touch left or right of the primary that will trigger the flipper on the side of their secondary touch in relation to the primary touch, releasing the secondary touch will deactivate the flipper.
+
+The player moves the bat left and right using the primary touch (the first finger placed when no other fingers are on the screen). Placing a secondary touch to the left or right of the primary touch triggers the flipper on that side relative to the primary touch, and releasing the secondary touch deactivates the flipper.
 
 ## Success / Failure
+
 **Success condition:**  
-Destroy all the blocks
+Destroy all the blocks.
 
 **Failure condition:**  
-Loose all balls 3 times
+Lose the ball 3 times.
 
 ## Main Programming Focus
-This microgame primarily demonstrates:
-- Physics driven gameplay
-  - Tilted gravity
-  - Velocity claping
-  - Torque on flippers
-  - Collision Events
-  - Trigger Events
-- Event driven communication between the `Block` and `PinballGame`
-- Collection management to determin the win condition
-   - `Block[] _blocks`
-   - `List<Block> _blockList`
-- Encapsulation of `Ball`, `Bat`, `Flipper`, and `Lives` behabiour into seperate components
-- Intergration with the shared microgame framework through `AMicrogameBehaviour`
 
-Examples might include movement, vectors, delta time, physics, collisions, timing, Boolean logic, collections, searching or sorting.
+This microgame primarily demonstrates:
+- Physics-driven gameplay
+  - Tilted gravity
+  - Velocity clamping
+  - Torque on flippers
+  - Collision events
+  - Trigger events
+- Event-driven communication between `Block` and `PinballGame`
+- Collection management to determine the win condition
+  - `Block[] _blocks`
+  - `List<Block> _blockList`
+- Encapsulation of `Ball`, `Bat`, `Flipper` and `Lives` behaviour into separate components
+- Integration with the shared microgame framework through `AMicrogameBehaviour`
 
 ## Student-Authored Programming
 
 | Script / File | Main Purpose |
 |---|---|
-| [PinballGame.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs) | Main game controller. Collects blocks, listens for collisions, manages lives, tracks win and lose condition |
-| [PhysicsSettings.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PhysicsSettings.cs) | Tilts global gravity and adjusts physics solver settings to change the scale to 1u to 1cm and 1mass is 1 gram|
-| [Ball.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Ball.cs) | Clamps ball velocity on X/Z and handles respawn |
-| [Flipper.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Flipper.cs) | Applies torque to the flipper Rigidbody based on press and release input |
+| [PinballGame.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs) | Main game controller. Collects blocks, listens for collisions, manages lives, and tracks win and lose conditions |
+| [PhysicsSettings.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PhysicsSettings.cs) | Tilts global gravity and adjusts physics solver settings to set the scale to 1 unit = 1 cm and 1 mass = 1 gram |
+| [Ball.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Ball.cs) | Clamps ball velocity on X and Z and handles respawn |
+| [Flipper.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Flipper.cs) | Applies torque to the flipper `Rigidbody` based on press and release input |
 | [Bat.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Bat.cs) | Moves the bat left/right following pointer input and holds references to the flippers |
-| [Block.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Block.cs) | Detects ball collisions, raises a UnityEvent, and animates the block downward |
-| [LightBlock.cs](../../../MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs) | Extends Block with a blinking light effect on hit |
+| [Block.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Block.cs) | Detects ball collisions, raises a `UnityEvent`, and animates the block downward |
+| [LightBlock.cs](../../../MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs) | Extends `Block` with a blinking light effect on hit |
 | [Lives.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Lives.cs) | Tracks remaining balls and hides visual life indicators |
 | [PinballController.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PinballController.cs) | Routes input to the bat and flippers |
-| [PlayerInputHandler.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs) | Pinball specific input handler that extends the shared input system |
-| [ColorBlocks.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Helpers/ColorBlocks.cs) | Helper that colours the LightBlocks in a radial gradient using the context menu|
+| [PlayerInputHandler.cs](../../../MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs) | Pinball-specific input handler that extends the shared input system |
+| [ColorBlocks.cs](../../../MobileGameProject/Assets/Scripts/Pinball/Helpers/ColorBlocks.cs) | Helper that colours `LightBlock`s in a radial gradient using the context menu |
 | [PerspectiveCameraFitter.cs](../../../MobileGameProject/Assets/Scripts/PerspectiveCameraFitter.cs) | Positions the camera so the play area stays fully visible on different phone aspect ratios |
 | [CameraTarget.cs](../../../MobileGameProject/Assets/Scripts/CameraTarget.cs) | Marks the play area that the camera fitter uses as its reference point |
 
@@ -52,72 +54,106 @@ This code was authored by me and was not generated by generative AI.
 
 ## How the Programming Works
 
-1. Tilted Gravity and World Scale
-`PhysicsSettings` sets `UnityEngine.Physics` setting in `Awake()` changing the the scale of unitys and gravity by 100 times. This allows me to simulate 1cm units within unity while treating 1mass on a `Rigidbody` as 1gram. `PhysicsSettings` also rotates the global direction of gravity by the `public Vector3 falseRotation = new Vector3(1f, 0f, 0f);` field, by tilting the gravity it allows me to constrain the y position on the balls rigidbody:
-
+1. **Tilted Gravity and World Scale**  
+`PhysicsSettings` sets `UnityEngine.Physics` settings in `Awake()`, scaling gravity by ~100× and applying a rotation via `falseRotation`. This treats 1 Unity unit as 1 cm and 1 mass as 1 gram while tilting gravity so the ball’s y-position can be constrained.  
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/3e1adcafd8b0db6c4f64eff0ad2ecbbf02d2fe31/MobileGameProject/Assets/Scripts/Pinball/PhysicsSettings.cs#L22-L31
 
-2. Ball Velocity Clamping and Respawn
-The `Ball` component clamps `Rigidbody.linearVelocity` every frame so the tilited gravity and player can not accelerate velocity to an unmanagable speed:
+2. **Ball Velocity Clamping and Respawn**  
+The `Ball` component clamps `Rigidbody.linearVelocity` on the x and z axes separately every frame so tilted gravity and the player cannot accelerate the ball to an unmanageable speed. Separate limits keep vertical speed constant rather than letting x-velocity consume force on the z-axis.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L20-L31  
 
-https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L20-L31
-
-There are seperate limits for both the x and z seperately mean I could speeds up and down remain constant rather than the x velocity eating all of the force in the z axis.
-
-RespawnBall() resets both linear and angular velocity and moves the ball back to its original position.
-
+`RespawnBall()` zeros linear and angular velocity and moves the ball back to its start position.  
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L34-L39
 
-3. Flipper Torque
-`Flipper` stores a bool `_isFlipped`, `OnPress()` sets it to true and `OnRelease()` sets it to false while `FixedUpdate()` triggers `Flip(float torqueAmount)` setting a torque amount based on _isFlipped being true or false. `Flip(float torqueAmount)` applys the force to the `Rigidbody`:
+3. **Flipper Torque**  
+`Flipper` stores a bool `_isFlipped`. `OnPress()` sets it true and `OnRelease()` sets it false. `FixedUpdate()` calls `Flip()` with positive or negative torque based on the flag; `Flip()` applies the torque to the `Rigidbody` along the hinge axis.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Flipper.cs#L18-L24  
 
-https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/cf10f27619d21a706459e29485546e43be3ad9d7/MobileGameProject/Assets/Scripts/Pinball/Flipper.cs#L18-L24
+The `[SerializeField] HingeJoint` is configured in the editor to limit rotation.  
+![Hinge Joint on the Flipper Prefab](../../../Evidence/Media/PinballBreakout/Images/001.png)
 
-`[SerializeField] private HingeJoint _hinge;` has been set up in the scene view to add limits to the rotation of the `Rigidbody`.
+4. **Bat Movement**  
+`Bat` receives a screen position via `UpdatePosition()` from `PinballController`. It casts a ray from the camera; on a hit it converts the world point to local space via the parent transform and passes the local x to `SetXLocalPosition()`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L37-L45  
 
-4. Bat Movement
+The local x is clamped between `_minX` and `_maxX` and stored as a world `_desiredPositionX`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L47-L54  
 
+`FixedUpdate()` moves the `Rigidbody` toward that position with `MovePosition` so the physics engine calculates the required velocity instead of teleporting.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L29-L35  
 
-5. Block Collision and Events
+`_desiredPositionX` is initialised in `Start()` so the bat does not jump to world zero.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/4dd22aed4e2ea42e01def30ec729f46fc34b416d/MobileGameProject/Assets/Scripts/Pinball/Bat.cs#L27
 
+5. **Block Collision and Events**  
+Each `Block`’s `OnCollisionEnter` checks for a `Ball` component. On contact, it:
+   1. Invokes the `UnityEvent<Block> OnBallCollided` (passing itself).
+   2. Calls `TriggerCoroutines()`.
+   3. Increments the contact counter.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L73-L82
 
-6. Win / Lose Tracking with Collections
+6. **Win / Lose Tracking with Collections**  
+`PinballGame` stores blocks in a `Block[]` and a `List<Block>`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L14-L15  
 
+They are retrieved with `GetComponentsInChildren<Block>()` on `_blockParent`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L25  
 
-7. Framework Integration
+It subscribes to every block’s `OnBallCollided` event in `Begin()`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L25-L28  
 
+The list is cleared then populated with `AddRange`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L30-L32  
 
+When a ball hits a block, `BlockDestroyed()` removes it; if the list is empty it calls `Win()`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L42-L47  
 
-Briefly explain the most important programming structures used in this microgame.
+When a ball enters the `BallReturn` trigger it calls `RespawnBall()` and invokes `OnBallReturn`.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/BallReturn.cs#L10-L17  
 
-Focus on how the programming creates observable game behaviour rather than describing every line of code.
+This is wired to `PinballGame.RemoveLife()`, which updates the visual lives and calls `Lose()` if none remain.  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L35-L40
 
-Relevant concepts may include variables and data types, methods and parameters, conditions and Boolean logic, classes and components, encapsulation, collections, loops, engine lifecycle methods, vectors, physics and events.
+7. **Framework Integration**  
+`PinballGame` inherits from `AMicrogameBehaviour` and overrides `Begin()` to wire events and fit the camera. Other behaviour stays in dedicated components (`Ball`, `Flipper`, `Bat`, `PhysicsSettings`).  
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L17-L33
 
 ## Development Decisions
-Briefly explain one or two important programming decisions, including alternatives, limitations or trade-offs where appropriate.
+
+**Tilted gravity instead of pure 2D physics**  
+Gravity is rotated by an angle of 1 degree on the `x` axis and the `Ball`'s `Rigidbody` is constrained on the `y` axis. This gives the `Ball` a constant downward force simulating a pinball board tilt, allowing it to have a Breakout-style bounce without bouncing against the backboard and glass of the machine.
+
+**`Rigidbody.MovePosition` for the `Bat`**  
+The bat moves using `MovePosition` in `FixedUpdate` rather than setting `transform.position` directly. This prevents the `Bat` from teleporting and allows the physics system to calculate the correct `linearVelocity` for any other `Rigidbody` that comes into contact with the `Bat`.
+
+**Framework timer removed**  
+The shared framework timer was removed so the lose condition could be driven entirely by remaining lives instead of a countdown.
 
 ## Testing
-All microgames were tested continuously during development rather than only at the end. After each meaningful change I ran the game and checked the Unity Console for errors or warnings.
 
-When an exception occurred I used the console link to jump to the relevant line. If the error message alone did not explain the problem, I placed breakpoints and stepped through the code (step into, step over, step out) while using watches and the Locals window to inspect variable values at that moment. Conditional breakpoints were used when I needed to stop only under specific conditions
+For Pinball Breakout, the following specific cases were tested once the win and lose conditions were in place:
 
-`Debug.Log` was used to output key values during play, and the Inspector was used to watch live values on components when a continuous log would have been too noisy. The same process was applied across all four microgames.
+- **Win condition** – Played a full game and destroyed every block. Confirmed `BlockDestroyed` removed each block from `_blockList` and that `Win()` was called when the list became empty.
+- **Lose condition** – Deliberately lost all three balls. Confirmed each drain triggered `BallReturn`, decremented the life count, updated the visual indicators, and called `Lose()` on the final life.
+- **Ball speed** – Let the ball run for an extended period against the top blocks. Verified the separate X and Z velocity clamps kept the ball controllable and prevented the earlier problem where high X speed killed Z momentum.
+- **Bat movement** – Moved the bat quickly from one side of the board to the other while the ball was in contact. Confirmed `MovePosition` pushed the ball cleanly without teleporting or clipping.
+- **Restart** – Ended a game (both win and lose) and started a new session. Confirmed block events were unsubscribed and re-subscribed correctly in `Begin` and that the camera re-fitted.
 
-Detailed evidence should be recorded in [Testing documentation](./../../../Evidence/Testing/README.md)
+Detailed evidence should be recorded in [Testing documentation](../../Testing.md).
 
 ## Development History
-**Relevant feature branch:** 
-`main` (Active)
-`development` (Active)
-`pb/setup` (merged and deleted)
-`pb/inputControls`(merged and deleted)
-`fix/pbBallSpeedAndBlockColour` (merged and deleted)
+
+**Relevant branches:**
+- `main` (Active)
+- `development` (Active)
+- `pb/setup` (merged and deleted)
+- `pb/inputControls` (merged and deleted)
+- `fix/pbBallSpeedAndBlockColour` (merged and deleted)
 
 **Relevant pull request(s):**
-- #17 – Initial setup
-- #29 – Input controls
-- #34 – Ball speed and block colour fixes
+- [#17 – Initial setup](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/17)
+- [#29 – Input controls](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/29)
+- [#34 – Ball speed and block colour fixes](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/pull/34)
 
 **Important commits:**
 - [514da90](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/514da90) — Added PhysicsSettings to scale the world to 1 unit = 1 cm and 1 mass = 1 g, with tilted gravity
@@ -130,14 +166,11 @@ Do not reproduce information here if it is already clearly documented in the lin
 
 ## Current Limitations
 - Gravity and solver settings are applied globally and only restored on destroy.
-- 'PhysicsSettings' limits the the backboard shape and angle tilt would prevent more interesting shaped backboars with different elevations.
-- 'Ball' velocity clamping could have been set using `ScriptableObject`  for different settings per ball 
+- `PhysicsSettings` limits the backboard shape, as the angled tilt prevents more interesting backboard shapes with different elevations.
+- `Ball` velocity clamping could have been set using a `ScriptableObject` for different settings per ball.
 
 ## Demonstration
 
-[Win Condition Video](./Video/WinCondition-1.mp4)
-Shows the ball clearing the remaining blocks and the game ending in a win.
-
-[Lose Condition Video](./Video/LoseCondition-1.mp4)
-Shows the ball being lost three times until no lives remain and the game ends in a loss.
+- [Win Condition Video](./Video/WinCondition-1.mp4) – Shows the ball clearing the remaining blocks and the game ending in a win.
+- [Lose Condition Video](./Video/LoseCondition-1.mp4) – Shows the ball being lost three times until no lives remain and the game ends in a loss.
 
