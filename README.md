@@ -31,6 +31,27 @@ The repository history, branches and pull requests form part of the assessment e
 
 ---
 
+## Core Programming Concepts – Mapping Table
+
+| Concept | Script | Evidence (line-range permalink) |
+|---|---|---|
+| Variables & data types | `Waiter.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs#L15-L21|
+| Methods & parameters | `Table.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Table.cs#L33-L52 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Table.cs#L27-L31 |
+| Conditions (selection) | `Block.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L75-L81 |
+| Classes & encapsulation | `PinballController.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/PinballController.cs#L6-L12 |
+| Arrays & collections | `Grid.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/Grid.cs#L33-L45 |
+| Loops (iteration) | `GridView .cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L103-L118 |
+| Vectors & maths | `Waiter.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs#L36-L62 |
+| Delta time | `Waiter.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/KitchenWaiter/Waiter.cs#L58 |
+| Physics, triggers & events | `Block.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L21 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/BallReturn.cs#L10-L17 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Block.cs#L73-L82 |
+| Inheritance & overrides | `LightBlock.cs` |  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs#L7 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/LightBlock.cs#L36-L53 |
+| Object lifecycle | `Ball.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L18-L39 |
+| Input system | `PlayerInputHandler.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs#L71-L126 |
+| State machines | `VehicleState.cs` and `Vehicle.cs` |  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L5-L100 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L82-L92|
+| Algorithms | `GridView.cs` | [See microgame README for the flood-fill and line-clear implementations](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L361-L371) |
+
+---
+
 # Microgames
 
 ## 1. Movement and Control
