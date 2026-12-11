@@ -116,3 +116,6 @@ Do not reproduce information here if it is already clearly documented in the lin
 
 ## Demonstration
 
+- [Win](./Video/WinCondition-1.mp4)
+- [Lose – Wrong Table lose](./Video/WrongTableLose-1.mp4)
+- [Lose – Out of time lose](./Video/OutOfTimeLose-1.mp4)
