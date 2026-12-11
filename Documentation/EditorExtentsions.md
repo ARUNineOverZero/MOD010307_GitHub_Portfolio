@@ -241,10 +241,22 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/213463ecd8931
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/213463ecd8931564eb709dd2dd2ccd5a674adfcc/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabDrawer.cs#L19-L50
 
 6. **Abstract base classes**  
+`AActions` provides a shared input handling for both the spline and node prefab editor. It racasts from the mouse click into the scene, with the option to snap the position to the grid which calls the abstract `CreateNodeAt` method so the concrete class can create a node or socket.
 
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f2cd96cd6676b1b54e7d3f4c4d420e800bee7670/MobileGameProject/Assets/Editor/SplineNetwork/AbstractModules/AActions.cs#L8-L45
+
+`Adrawer` provides a shared drawing helper. `DrawNodeSquare` draws a square in the scene view and `DrawWithOcclusion` draws an element twice, once for when its behind other geometry and once for when its infront to help with viewing it in a 3D space. A repaint request is also sent if the mouse moves or is dragged.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f2cd96cd6676b1b54e7d3f4c4d420e800bee7670/MobileGameProject/Assets/Editor/SplineNetwork/AbstractModules/ADrawer.cs#L10-L51
 
 7. **Mesh generation**
+`SplineMeshDrawer` check which segments are dirty and calls `SplineSegmentMeshBuilder` to build a mesh for each segement from the spline data.
 
+`CreateMeshObject` in `SplineActions` then uses `CreateMeshObject` to merge the node and segment meshes into a single mesh. A new `GameObject` is created with a `MeshFilter`, `MeshRenderer`, and `MeshCollider` to create an object in the scene and saves it to the asset database.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f2cd96cd6676b1b54e7d3f4c4d420e800bee7670/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L285-L305
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineMeshDrawer.cs#L91-L112
 
 ### Key Pull Requests
 
