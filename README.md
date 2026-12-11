@@ -6,8 +6,8 @@
 **Module:** MOD010307 Mobile Game Programming  
 **Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Programming Language:** C#  
-**Final Release / Tag:** v0.6.1
-**Final Commit:** 
+**Final Release / Tag:** [v0.6.1](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/releases/tag/v0.6.1)    
+**Final Commit:** [d1909c5c7f8527623cf820c335691d6c53181596](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/d1909c5c7f8527623cf820c335691d6c53181596)
 
 ---
 
@@ -400,8 +400,8 @@ If physical-device testing was not possible, briefly state this here.
 
 # Submission State
 
-**Git tag / release:** v0.6.1
-**Commit hash:**  
+**Final Release / Tag:** [v0.6.1](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/releases/tag/v0.6.1)    
+**Final Commit:** [d1909c5c7f8527623cf820c335691d6c53181596](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/commit/d1909c5c7f8527623cf820c335691d6c53181596)
 
 The version identified above is the version submitted for assessment.
 
