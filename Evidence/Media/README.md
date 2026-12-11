@@ -9,9 +9,15 @@ Gameplay recordings demonstrating the win and lose conditions for each microgame
 
 | Outcome | Condition | Video |
 | --- | --- | --- |
-| Win | Pick up the tray and deliver it to the correct table | _Not yet recorded_ |
-| Lose (Wrong table) | Deliver the tray to an incorrect table | _Not yet recorded_ |
-| Lose (Time out) | Run out of time before completing the delivery | _Not yet recorded_ |
+| Win | Pick up the tray and deliver it to the correct table |  [Win](./Video/WinCondition-1.mp4) |
+| Lose (Wrong table) | Deliver the tray to an incorrect table | [Lose – Out of time lose](./Video/OutOfTimeLose-1.mp4) |
+| Lose (Time out) | Run out of time before completing the delivery | [Lose – Out of time lose](./Video/OutOfTimeLose-1.mp4) |
+
+## Demonstration
+
+- [Win](./Video/WinCondition-1.mp4)
+- [Lose – Wrong Table lose](./Video/WrongTableLose-1.mp4)
+- [Lose – Out of time lose](./Video/OutOfTimeLose-1.mp4)
 
 ## 2. Pinball Breakout
 
