@@ -118,6 +118,17 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6
 `PinballGame` inherits from `AMicrogameBehaviour` and overrides `Begin()` to wire events and fit the camera. Other behaviour stays in dedicated components (`Ball`, `Flipper`, `Bat`, `PhysicsSettings`).  
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/d258f38adebf6b76e4a896675bf81a1a5e1cd5fb/MobileGameProject/Assets/Scripts/Pinball/PinballGame.cs#L17-L33
 
+## Code to Observable Behaviour
+
+| What the player sees | Program flow that produces it |
+|---|---|
+| The ball bounces off flippers and blocks with realistic physics | Unity’s physics engine applies forces; `Ball.Update` clamps the X/Z velocity so the ball does not become uncontrollably fast |
+| A block Lights up and lowers | `Block.OnCollisionEnter` detects a `Ball` -> raises the `OnBallCollided` UnityEvent -> `PinballGame` removes the block from its list and the block’s coroutine plays the visual feedback |
+| A block Lights up | `Block.OnTriggerEnter` detects a `Ball` |
+| All blocks are gone and the Win result appears | Each hit removes one entry from `_blockList`; when the list becomes empty `Win()` is called |
+| The ball falls below the bat, respawns, and a life indicator disappears | `BallReturn.OnTriggerEnter` calls `RespawnBall` and raises `OnBallReturned` -> `PinballGame` decrements lives and updates the UI |
+| No lives remain and the Lose result appears | After the life count reaches zero, `Lose()` is called |
+
 ## Development Decisions
 
 **Tilted gravity instead of pure 2D physics**  

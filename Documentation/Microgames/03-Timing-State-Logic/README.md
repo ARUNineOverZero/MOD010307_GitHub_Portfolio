@@ -146,6 +146,16 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/ce926f183fd63912aa34b5aea5b42af0659a116a/MobileGameProject/Assets/Scripts/DragRacer/LeaderboardManager.cs#L104-L109
 
+## Code to Observable Behaviour
+
+| What the player sees | Program flow that produces it |
+|---|---|
+| The car stays still until the clutch is released with a gear selected | `Vehicle` starts in `IdleState`; when clutch < 0.4 and gear ≠ Neutral it changes to `InGearState` and torque is applied |
+| RPM and speed gauges move in real time | `FixedUpdate` updates the current state’s `Update` method, which recalculates RPM from wheel speed and lerps the gauge values |
+| The car accelerates or decelerates according to the pedals and current gear | `InGearState` calculates wheel torque from engine torque × gear ratio × final drive × clutch factor and applies it or brake torque |
+| A gear change is rejected if the clutch is not pressed far enough | `TryShiftGear` checks clutch value; if too low it invokes `OnShiftRejected` gear stick returns to neutral  |
+| The timer stops and the leaderboard appears when the car crosses the finish line | `EndGameTrigger` detects the exit -> `EndGame` stops the stopwatch, checks whether the time places on the leaderboard, then calls `Win()` or `Lose()` |
+| A placing time shows the Win result; a non-placing time shows Lose | `IsCurrentTimePlaced` decides the outcome after the leaderboard is updated |
 
 ## Development Decisions
 

@@ -73,6 +73,18 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccd
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/874ef654f7ccdd9692c840cfc3212ba6bb82b813/MobileGameProject/Assets/Scripts/KitchenWaiter/KitchenWaiterGame.cs#L144-L158
 
+## Code to Observable Behaviour
+
+| What the player sees | Program flow that produces it |
+|---|---|
+| Tables appear at random positions when the game starts | `KitchenWaiterGame.Begin()` -> `LayoutTables()` instantiates 2–5 tables and places them with `GetTablePositions` so they do not overlap |
+| The target table number appears in the UI when the tray is picked up | `SetTrayPositionAndNumber` assigns a random number and the UI text is updated |
+| The waiter accelerates smoothly when the analogue stick is moved and coasts to a stop when it is released | `Waiter.FixedUpdate` reads the `IVector2Value`, adds acceleration × `fixedDeltaTime` or decelerates with `Vector2.MoveTowards`, then writes the result to `Rigidbody2D.linearVelocity` |
+| The waiter turns to face the direction it is travelling | When velocity is non-zero, `Mathf.Atan2` calculates the angle and `Quaternion.RotateTowards` rotates the transform |
+| The tray is picked up and the target number stays visible | Overlap with the tray calls `TryPickup` -> the tray is parented to the hand anchor and `_onItemHeld` updates the UI |
+| The correct table flashes green and the Win result appears | `Table.OnTriggerEnter2D` raises `onEnterTable` -> `EnterTable` compares numbers -> match calls `CorrectTableEntered` then `Win()` |
+| The Lose result appears | Same trigger path -> mismatch calls `IncorrectTableEntered` then `Lose()` |
+
 ## Development Decisions
 
 **Trigger events for delivery**  

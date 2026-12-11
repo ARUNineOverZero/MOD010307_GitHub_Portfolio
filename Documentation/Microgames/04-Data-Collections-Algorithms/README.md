@@ -78,6 +78,16 @@ The game wins when `_linesCleared` reaches the required number. It loses if a bl
 
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f0453da35ffc3a732ba1b4146ee067219f1687e9/MobileGameProject/Assets/Scripts/ConnectAcross/ConnectAcrossGame.cs#L189-L207
 
+## Code to Observable Behaviour
+
+| What the player sees | Program flow that produces it |
+|---|---|
+| A full horizontal row of blocks disappears and everything above it falls | `IsRowFull` iterates the 2-D array; if true, `ClearFullLines` shifts every row above down and empties the top row |
+| A destruction block removes a whole connected group of the same colour | On lock, the touched cells are collected and `FloodFillClear` recursively sets every matching neighbour to `Empty` |
+| Remaining blocks jump to the lowest point they can as a group and stack after a clear | `ApplyGroupGravity` collects connected groups, calculates the maximum drop distance, and moves the whole group down until it rests |
+| The line counter increases and the Win result appears after three lines | Each clear increments `_linesCleared`; when it reaches the threshold `Win()` is called and the UI updates |
+| A block that would be placed above the top of the grid ends the game | On lock, if any part of the block is above the top row the game immediately calls `Lose()` |
+
 ## Development Decisions
 
 **Flood Fill**  
