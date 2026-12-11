@@ -6,8 +6,8 @@
 **Module:** MOD010307 Mobile Game Programming  
 **Engine / Version:** Unity 6.3 LTS (6000.3.17f1)  
 **Programming Language:** C#  
-**Final Release / Tag:** **REMEMBER TO FILL THIS IN**  
-**Final Commit:** **REMEMBER TO FILL THIS IN**  
+**Final Release / Tag:** v0.6.1
+**Final Commit:** 
 
 ---
 
@@ -362,23 +362,37 @@ See [References and Credits](./Documentation/References-and-Credits.md).
 
 ## Emulator
 
-_Explain how the submitted project can be run using the emulator used during development._
+1. Open the Unity project (`MobileGameProject`) in Unity 6.3.
+2. Open the **MainMenu** scene (`Assets/Scenes/MainMenu.unity`).
+3. In the Game view, set the resolution to **1080 × 1920** (portrait) to match the mobile aspect ratio used during development.
+4. Press Play.
+5. From the main menu, select any of the four microgames. Each game starts on its Ready panel; press the on-screen button (or the corresponding input) to begin play.
+6. On a PC, mouse and keyboard simulate touch:
+   - Left mouse button / drag = primary touch and analogue stick movement
+   - Right mouse button = secondary touch (used by Pinball flippers and other multi-touch controls)
+   - Keyboard number keys 1–4 can be used where the project maps them to specific input actions (OnPointerPressed, OnDragRelease, etc.)
 
-For example:
-
-1. Open the Unity project.
-2. 
-3. 
+The shared framework handles navigation, so returning to the main menu or replaying a game works the same way in the editor as it does on a device.
 
 ## Physical Device
 
-_If physical-device testing was carried out, explain how the project can be built or run on the target device._
+Android builds were generated and tested on a physical device during development (particularly for the Kitchen Waiter movement system and later microgames).
 
-For example:
+To run on an Android device:
 
-1. 
-2. 
-3. 
+1. Open the Unity project and switch the build target to **Android** (File → Build Settings).
+2. Ensure the following scenes are included in the Build Settings scene list (MainMenu first):
+   - MainMenu
+   - GameOne
+   - GameTwo
+   - GameThree
+   - GameFour
+   - Empty
+3. Configure Player Settings as required (package name, minimum API level, etc.).
+4. Connect the device with USB debugging enabled.
+5. Use **Build and Run**, or build an APK and install it manually.
+
+Successful builds were confirmed to launch, navigate between games, and respond to touch input.
 
 If physical-device testing was not possible, briefly state this here.
 
@@ -386,7 +400,7 @@ If physical-device testing was not possible, briefly state this here.
 
 # Submission State
 
-**Git tag / release:**  
+**Git tag / release:** v0.6.1
 **Commit hash:**  
 
 The version identified above is the version submitted for assessment.
