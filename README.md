@@ -307,17 +307,11 @@ See [Testing documentation](./Documentation/Testing.md).
 
 Supporting screenshots, logs, recordings or other evidence may be stored in:
 
-`Evidence/Testing/`
-
 ---
 
 # Performance and Optimisation
 
 See [Performance investigation](./Documentation/Performance.md).
-
-Supporting profiler captures, measurements and related evidence may be stored in:
-
-`Evidence/Performance/`
 
 ---
 
