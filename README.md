@@ -48,7 +48,7 @@ The repository history, branches and pull requests form part of the assessment e
 | Object lifecycle | `Ball.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/Ball.cs#L18-L39 |
 | Input system | `PlayerInputHandler.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/Pinball/PlayerInputHandler.cs#L71-L126 |
 | State machines | `VehicleState.cs` and `Vehicle.cs` |  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/DragRacer/VehicleState.cs#L5-L100 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/DragRacer/Vehicle.cs#L82-L92|
-| Algorithms | `GridView.cs` | [See microgame README for the flood-fill and line-clear implementations](https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L361-L371) |
+| Algorithms | `GridView.cs` | https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/f1a21d7271666b0f34170513ca577b31a75446c8/MobileGameProject/Assets/Scripts/ConnectAcross/GridView.cs#L361 |
 
 ---
 
