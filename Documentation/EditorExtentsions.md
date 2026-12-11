@@ -59,11 +59,20 @@ Shared editor helpers.
 [EditorComponentUtility.cs](../MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs)
 
 **How it works:**  
-(Add a short explanation of what the utility provides.)
+Provides a reusable pupup that lists prefabs which contain a given component type. The popup can be filtered with a `Predicate` and includes a "none" option. Results are cached and stored alphabetically.
+
+
 
 ### How the Programming Works
 
+`DrawComponentsPopup<T>` searches the project for prefabs that have a component of type `T`. It builds a list of display names and shows them in an `EditorGUILayout.Popup`. The selected component is returned. An optional `Predicate<T>` can be passed to exclude some results.
 
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/Utilities/EditorComponentUtility.cs#L27-L48
+
+This was first used to select `SplineNodePrefab` assets in the spline network editor.
+
+On the `Spline` script while in edit mode and a node has been selected you are able to select a node prefab using this ComponentUtility.
+![001](./../Evidence/Media/EditorUtility/Images/001.png)
 
 ### Key Pull Requests
 
@@ -114,10 +123,65 @@ These scripts are not used at runtime, but they can exist at runtime so they do 
 - [SplineNodePrefabSelector.cs](../MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs)
 
 **How it works:**  
-(Add a short explanation of the modular editor structure — e.g. selectors, manipulators, drawers, and how they work together.)
+The pline network editor is split into small modules that are created by the `SplineEditor` and `SplineNodePrefabEditor`. Each module has a its own job, selecting, drawing, manipulating, or performing actions. This keeps the editor code organised and makes it easier to add or change behaviour without doing everything at once.
 
 ### How the Programming Works
 
+1. **Core editors**  
+`SplineEditor` and `SplineNodePrefabEditor` are custom editors. In `OnEnable` they create the models they need: 
+- `Drawer` 
+- `Selector` 
+- `Manipulator` 
+- `Actions` 
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditor.cs#L17-L22
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabEditor.cs#L22-L27
+
+On each scene and inspector update they call the relevant module for the specific task 
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditor.cs#L52-L71
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabEditor.cs#L52-L66
+
+2. **Selector**  
+`SplineSelector` detects which node or segment is under the mouse and handles selection changes. It also tracks hover state so the drawer can highlight the element under the cursor.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineSelector.cs#L48-L97
+
+`SplineNodePrefabSelector` works in the same way but for the sockets on the node prefab.
+`UpdateSocketHover` tests each socket with `DistToCircle`.
+`HandleSelectionInput` selects or toggles the hovered socket on click.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs#L26-L42
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabSelector.cs#L44-L67
+
+3. **Manipulator**  
+`SplineManipulator` moves and rotates the selected node(s) using Unity's built-in Move and rotate tools. Changes are applied to the spline data.
+
+`HandleMovement` and `HandleRotation` decide to move the nodes, move the handles or rotate a single node. The use `Handle.PositionHandle` and `Handles.RotationHandle`. the resulting delta is a written back to the nodes local position or rotation or to the segment's handle offset. Allchanges are recorded using `Undo.RecordObject`.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineManipulator.cs#L25-L41
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineManipulator.cs#L43-L111
+
+`SplineNodePrefabManipulator` moves the selected sockets on the node prefab using Unity's Move Tool.
+
+`HandleMovement` shose a `Handles.PositionHandle` at the selection pivot. The selta is converted to local space and writen back to each selected socket;s `localPosition`. `RefreshPibot` calculates the pivot as the world position of a single socket or average position of multiple sockets.
+
+https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabManipulator.cs#L26-L90
+
+4. **Actions**  
+
+
+5. **Drawers**  
+
+
+6. **Abstract base classes**  
+
+
+7. **Mesh generation**
 
 
 ### Key Pull Requests
