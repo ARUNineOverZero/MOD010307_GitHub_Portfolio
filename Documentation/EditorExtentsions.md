@@ -173,7 +173,59 @@ https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5
 https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/e36becb916fa5d8cc61f9a33bc7d303d327fd9e8/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabManipulator.cs#L26-L90
 
 4. **Actions**  
+`SplineActions` provides commands for the editing of the spline. These are triggered from the inspector or shortcuts.
 
+Main Operations:
+- `CreateNodeAt` adds a node at the world position based on the cursor location 
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L23-L34
+
+- `DeleteSelectedNodes` removes the selected nodes 
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L36-L46
+
+- `CreateSegmentBetweenSelected` adds a segment between two selected nodes
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L48-L64
+
+- `DeleteSegmentBetweenSelected`  removes a segment between two selected nodes
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L66-L81
+
+- `ResetHandles` resets handle offsets
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L93-L115
+
+- `SmoothHandles` smooths handle offsets
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L192-L217
+
+- `DropSelectedNodesToSurface` raycasts downward and moves nodes onto the surface below
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L117-L138
+
+- `CreateMeshObject` builds a combined mesh from the spline and creates a gameobject using it
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L285-L306
+
+- `Clear` remopves all nodes and segments
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineEditorModules/SplineActions.cs#L83-L91
+
+`SplineNodePrefabActions` provides the simular commands for sockets on a node prefab
+
+Main Operations:
+- `CreateNodeAt` adds a socket
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabActions.cs#L74-L84
+
+- `DeleteSelectedSockets` removes selected sockets
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabActions.cs#L86-L97
+
+- `ResetPivot` resets a socket’s local position and rotation to zero/identity and adjusts the mesh so it stays in place
+  
+  https://github.com/ARUNineOverZero/MOD010307_GitHub_Portfolio/blob/6557ec5b925153c7be38169da2198fb8124f12b1/MobileGameProject/Assets/Editor/SplineNetwork/SplineNodePrefabModules/SplineNodePrefabActions.cs#L19-L72
 
 5. **Drawers**  
 
